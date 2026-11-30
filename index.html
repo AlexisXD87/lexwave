@@ -50,27 +50,29 @@ ul,ol{margin:0;padding:0;list-style:none}
 .progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:2px;z-index:80;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p))}
 
 /* navegacion */
-.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;padding:10px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
-main{display:block;padding-top:76px}
-.nav-in{max-width:1200px;margin-inline:auto;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 14px;border-radius:999px;
-  background:rgba(7,9,19,.9);border:1px solid var(--line);transition:box-shadow .3s}
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;padding:12px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+main{display:block;padding-top:90px}
+.nav-in{max-width:1240px;margin-inline:auto;display:flex;align-items:center;gap:16px;padding:10px 10px 10px 16px;border-radius:999px;
+  background:#070913;border:1px solid var(--line);transition:box-shadow .3s}
 .nav.scrolled .nav-in{box-shadow:0 12px 40px -12px rgba(0,0,0,.8)}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.2rem;letter-spacing:-.02em;margin-right:auto}
-.tile{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:1.38rem;letter-spacing:-.02em;margin-right:auto}
+.tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;
   background:linear-gradient(160deg,#1a2342,#0a0e1f);border:1px solid rgba(255,255,255,.16);box-shadow:0 0 26px -8px rgba(139,92,246,.7)}
 .tile img{width:62%;height:auto;display:block}
 .wm-txt b{font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .links{display:none;position:relative;gap:2px}
-.links a{position:relative;z-index:1;text-decoration:none;white-space:nowrap;padding:8px 12px;border-radius:999px;font-size:.9rem;color:var(--mute);transition:color .25s}
+.links a{position:relative;z-index:1;text-decoration:none;white-space:nowrap;padding:10px 14px;border-radius:999px;font-size:1.03rem;color:var(--mute);transition:color .25s}
 .links a:hover,.links a.on{color:var(--fg)}
 .ind{position:absolute;top:0;bottom:0;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:0}
-.burger{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;padding:0}
-.menu{position:absolute;left:0;right:0;top:calc(100% + 8px);background:rgba(7,9,19,.96);border:1px solid var(--line);border-radius:24px;padding:12px;display:grid;gap:2px;
-  backdrop-filter:blur(20px);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.nav .btn-sm{padding:12px 21px;font-size:1.01rem}
+.nav .btn-sm svg{width:20px;height:20px}
+.burger{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;padding:0}
+.menu{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#070913;border:1px solid var(--line);border-radius:24px;padding:12px;display:grid;gap:2px;
+  animation:pop .3s cubic-bezier(.2,.8,.2,1)}
 .menu a{padding:12px 14px;border-radius:14px;text-decoration:none}
 .menu a.on{background:rgba(255,255,255,.07)}
 .menu .btn{margin-top:8px}
-@media(min-width:1040px){.links{display:flex}.burger{display:none}.menu{display:none}}
+@media(min-width:1180px){.links{display:flex}.burger{display:none}.menu{display:none}}
 
 /* botones */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
@@ -143,8 +145,8 @@ html.anim .words.in .w{transform:none}
 .tag{margin-top:18px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .hero .sub{margin-top:18px;font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--mute);max-width:56ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:40px;border:1px solid var(--line);border-radius:22px;background:rgba(13,17,32,.5);overflow:hidden}
-.metric{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border:1px solid var(--line);border-radius:22px;background:rgba(13,17,32,.5);overflow:hidden}
+.metric{padding:18px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
 .metric strong{display:block;font-size:1.65rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .metric span{display:block;margin-top:4px;font-size:.78rem;color:var(--mute);line-height:1.35}
 .wavefield{position:absolute;left:-16px;right:-16px;bottom:0;height:150px;overflow:hidden;pointer-events:none;opacity:.5;
@@ -154,11 +156,6 @@ html.anim .words.in .w{transform:none}
 .halo{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--c1),transparent 60%),radial-gradient(circle at 70% 70%,var(--c2),transparent 58%);opacity:.45}
 .tilt{position:relative}
 .fl{animation:floaty 7s ease-in-out infinite}
-.pchip{position:absolute;z-index:3;padding:9px 14px;border-radius:16px;background:rgba(13,17,32,.82);border:1px solid var(--line2);backdrop-filter:blur(12px);font-size:.78rem;display:flex;flex-direction:column;line-height:1.25}
-.pchip b{font-size:1.1rem;font-weight:600}
-.pchip.a{left:-6%;top:18%;animation:floaty 6s ease-in-out infinite}
-.pchip.b{right:-4%;bottom:16%;animation:floaty 8s ease-in-out -2s infinite}
-@media(max-width:560px){.pchip{display:none}}
 @media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
@@ -224,12 +221,19 @@ html.anim .words.in .w{transform:none}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .pil h3{font-size:1.5rem;margin:22px 0 10px}
 .pil p{color:var(--mute)}
-.weap{display:grid;grid-template-columns:272px minmax(0,1fr);gap:24px;margin-top:64px;align-items:stretch}
-.tabs{display:flex;flex-direction:column;gap:8px;position:sticky;top:92px}
-.tab{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;border-radius:20px;border:1px solid var(--line);background:rgba(13,17,32,.5);transition:all .3s}
-.tab .ico{width:40px;height:40px;border-radius:12px}
-.tab span{font-weight:500;font-size:.95rem;line-height:1.25}
-.tab.on{background:linear-gradient(120deg,rgba(139,92,246,.26),rgba(6,182,212,.14));border-color:rgba(167,139,250,.55);box-shadow:0 10px 40px -16px rgba(139,92,246,.7)}
+.weap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:56px}
+.tabs{position:relative;display:flex;align-items:stretch;gap:6px;padding:6px;border-radius:22px;background:rgba(13,17,32,.75);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab-ind{position:absolute;top:6px;bottom:6px;border-radius:16px;background:linear-gradient(120deg,rgba(139,92,246,.28),rgba(6,182,212,.16));border:1px solid rgba(167,139,250,.55);box-shadow:0 10px 30px -12px rgba(139,92,246,.75);transition:left .42s cubic-bezier(.2,.8,.2,1),width .42s cubic-bezier(.2,.8,.2,1),opacity .25s;pointer-events:none;z-index:0}
+.tab{position:relative;z-index:1;flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:10px;text-align:left;padding:11px 14px;border-radius:16px;border:1px solid transparent;background:transparent;color:var(--mute);transition:color .28s,transform .25s}
+.tab:hover{color:var(--fg)}
+.tab:active{transform:scale(.98)}
+.tab .ico{width:34px;height:34px;border-radius:10px;transition:background .3s,border-color .3s,color .3s,transform .3s}
+.tab .ico svg{width:18px;height:18px}
+.tab span{font-weight:500;font-size:.9rem;line-height:1.2;white-space:nowrap}
+.tab.on{color:var(--fg)}
+.tab.on .ico{background:linear-gradient(150deg,rgba(139,92,246,.42),rgba(6,182,212,.3));border-color:rgba(167,139,250,.65);color:#fff;transform:scale(1.04)}
+@media(max-width:1020px){.tab{flex:none}}
 .panel{container-type:inline-size;min-width:0}
 .pane{animation:paneIn .55s cubic-bezier(.2,.8,.2,1) both;display:grid;gap:22px}
 .pane h3{font-size:clamp(1.6rem,3vw,2.3rem)}
@@ -281,26 +285,35 @@ html.anim .words.in .w{transform:none}
 </style>
 <style>
 /* comparativa */
-.seg-w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:22px}
-.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:rgba(13,17,32,.55)}
-.cmp table{width:100%;min-width:900px;border-collapse:collapse;font-size:.92rem}
-.cmp th{text-align:left;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:16px 18px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
-.cmp td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:#cbd5e1;line-height:1.45}
-.cmp tr:last-child td{border-bottom:0}
-.cmp tbody tr{transition:background .25s}
-.cmp tbody tr:hover{background:rgba(255,255,255,.03)}
-.cmp td:first-child{font-weight:600;color:var(--fg);min-width:200px}
-.cmp td.lx{background:linear-gradient(90deg,rgba(139,92,246,.1),rgba(6,182,212,.05))}
-.win{display:inline-flex;padding:5px 12px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap;border:1px solid var(--line2)}
-.win.lex{background:var(--grad-soft);color:#040612;border-color:transparent}
-.win.tie{border-color:rgba(251,191,36,.55);color:var(--warn)}
+.tally-box{max-width:560px;margin-bottom:24px}
 .tally{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);gap:3px}
 .tally i{display:block;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .2s}
 .in .tally i,.tally.in i{transform:none}
-.tleg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:.84rem;color:var(--mute)}
-.tleg b{color:var(--fg)}
-.winc{display:grid;gap:10px}
-.winc h3{font-size:1.2rem}
+.tleg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:.86rem;color:var(--mute)}
+.tleg b{color:var(--fg);margin-right:2px}
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:rgba(13,17,32,.68);box-shadow:0 24px 80px -30px rgba(0,0,0,.75)}
+.cmp table{width:100%;min-width:780px;border-collapse:collapse;font-size:.94rem}
+.cmp thead th{text-align:center;font-size:.88rem;letter-spacing:-.01em;color:var(--fg);padding:18px 14px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;background:rgba(255,255,255,.025)}
+.cmp thead th:first-child{text-align:left;padding-left:22px}
+.cmp thead th.lx{background:linear-gradient(180deg,rgba(139,92,246,.22),rgba(139,92,246,.12));border-left:1px solid rgba(167,139,250,.22);border-right:1px solid rgba(167,139,250,.22)}
+.cmp td{padding:14px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;color:#cbd5e1}
+.cmp td:first-child{text-align:left;padding-left:22px;font-weight:500;color:var(--fg);min-width:250px}
+.cmp tr:last-child td{border-bottom:0}
+.cmp tbody tr{transition:background .22s}
+.cmp tbody tr:hover{background:rgba(255,255,255,.03)}
+.cmp td.lx{background:rgba(139,92,246,.085);border-left:1px solid rgba(167,139,250,.14);border-right:1px solid rgba(167,139,250,.14)}
+.st{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;transition:transform .2s}
+.cmp tbody tr:hover .st{transform:scale(1.08)}
+.st svg{width:14px;height:14px}
+.st.y{background:#22c55e;color:#031a0c;box-shadow:0 0 18px -4px rgba(34,197,94,.65)}
+.st.p{background:#f59e0b;color:#1f1202;box-shadow:0 0 16px -5px rgba(245,158,11,.55)}
+.st.n{background:#f43f5e;color:#24040b;box-shadow:0 0 16px -5px rgba(244,63,94,.5)}
+.mleg{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:18px;font-size:.86rem;color:#cbd5e1}
+.mleg span{display:inline-flex;align-items:center;gap:8px}
+.mleg i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.mleg i.y{background:#22c55e}.mleg i.p{background:#f59e0b}.mleg i.n{background:#f43f5e}
+.cmp-cap{margin-top:12px;font-size:.9rem;color:var(--mute);max-width:72ch}
+.cmp-cap b{color:var(--fg);font-weight:600}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
 .lst{display:grid;gap:12px;margin-top:18px}
 .lst li{display:flex;gap:12px;color:#cbd5e1}
@@ -312,21 +325,17 @@ html.anim .words.in .w{transform:none}
 .road{display:grid;gap:14px;margin-top:18px}
 
 /* historia */
-.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
 .story p{font-size:1.1rem;color:#cbd5e1;margin-bottom:18px;max-width:60ch}
 .story p b{color:var(--fg);font-weight:600}
-.sig{position:sticky;top:100px;padding:20px}
+.sig{padding:20px}
 .sig svg{width:100%;height:auto;display:block}
 .sig .cap{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--mute);margin-top:10px;letter-spacing:.06em;text-transform:uppercase}
 .sig path.ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 .in .sig path.ln,.sig.in path.ln{animation:draw 3.2s cubic-bezier(.4,.1,.2,1) .3s forwards}
-.mvv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:56px}
+.mvv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px;align-items:stretch}
 .mvv h3{font-size:1.4rem;margin:18px 0 10px}
-.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:6px}
-.vals h4{font-size:1.02rem;margin-bottom:6px}
-.vals p{font-size:.92rem;color:var(--mute)}
-@media(max-width:920px){.story{grid-template-columns:minmax(0,1fr)}.sig{position:static}.weap{grid-template-columns:minmax(0,1fr)}
-  .tabs{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.tab{flex:none}}
+@media(max-width:920px){.story{grid-template-columns:minmax(0,1fr)}.mvv{grid-template-columns:minmax(0,1fr)}}
 
 /* ecosistema */
 .eco{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -368,21 +377,17 @@ html.anim .words.in .w{transform:none}
 @media(max-width:900px){.dl{grid-template-columns:minmax(0,1fr)}}
 
 /* contacto */
-.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .ct h2{font-size:clamp(2rem,4vw,3.1rem);margin:18px 0}
-.ct p.lead{color:var(--mute);font-size:1.06rem;margin-bottom:26px}
-.copy{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(13,17,32,.6);margin-bottom:10px}
-.copy .ico{width:38px;height:38px;border-radius:12px}
-.copy small{display:block;color:var(--mute);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
-.copy code{font-family:inherit;font-size:.94rem;user-select:all;word-break:break-all}
-.copy button{margin-left:auto;border:1px solid var(--line2);background:none;border-radius:999px;padding:7px 14px;font-size:.8rem}
+.ct p.lead{color:var(--mute);font-size:1.06rem;margin-bottom:0}
 .fld{display:grid;gap:7px;margin-bottom:16px}
 .fld label,.fld legend{font-size:.82rem;color:var(--mute);letter-spacing:.04em}
 .fld .err{font-size:.8rem;color:#fda4af}
 fieldset.fld{border:0;padding:0;margin:0 0 16px}
-.rad{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rad{display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:8px}
+.rad span{position:relative;display:inline-flex}
 .rad input{position:absolute;opacity:0;pointer-events:none}
-.rad label{padding:9px 16px;border-radius:999px;border:1px solid var(--line2);font-size:.88rem;color:var(--fg);cursor:pointer;transition:all .25s}
+.rad label{display:inline-flex;align-items:center;justify-content:center;line-height:1.25;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);font-size:.88rem;color:var(--fg);cursor:pointer;transition:all .25s}
 .rad input:checked+label{background:#fff;color:#000;font-weight:600}
 .rad input:focus-visible+label{outline:2px solid var(--cyan-t);outline-offset:3px}
 .two-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
@@ -413,7 +418,7 @@ fieldset.fld{border:0;padding:0;margin:0 0 16px}
 .dbtn span{position:relative;display:inline-flex;gap:10px;align-items:center}
 /* ajustes responsive para celular (escritorio intacto) */
 html{background:var(--bg);overflow-x:clip}
-.dot,.burger,.copy button{flex:none}
+.dot,.burger{flex:none}
 a,button{-webkit-tap-highlight-color:transparent}
 @container (max-width:680px){
   .nd{flex:none;width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 14px}
@@ -421,16 +426,16 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 @media(max-width:768px){
   body{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
-  .nav{padding:8px max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}
-  .nav-in{gap:8px;padding:6px 6px 6px 10px}
-  .logo{gap:8px;font-size:1.05rem;min-width:0}
-  .tile{width:32px;height:32px;border-radius:10px}
-  .nav .btn-sm{padding:8px 12px;font-size:.8rem;gap:6px;flex:none}
-  .nav .btn-sm svg{width:15px;height:15px}
-  .burger{width:38px;height:38px}
+  .nav{padding:9px max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}
+  .nav-in{gap:8px;padding:7px 7px 7px 12px}
+  .logo{gap:9px;font-size:1.18rem;min-width:0}
+  .tile{width:37px;height:37px;border-radius:11px}
+  .nav .btn-sm{padding:9px 14px;font-size:.88rem;gap:6px;flex:none}
+  .nav .btn-sm svg{width:17px;height:17px}
+  .burger{width:44px;height:44px}
   .menu{border-radius:20px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.9)}
-  .menu a{padding:12px 14px;font-size:.95rem}
-  main{padding-top:66px}
+  .menu a{padding:12px 14px;font-size:.98rem}
+  main{padding-top:76px}
   .sec{padding-block:54px;scroll-margin-top:64px}
   .head{gap:12px;margin-bottom:28px}
   .head h2{font-size:clamp(1.65rem,7vw,2.3rem)}
@@ -450,7 +455,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   .cta{margin-top:22px;gap:10px}
   .metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px;border-radius:18px}
   .metric{padding:14px}
-  .metric:last-child:nth-child(odd){grid-column:1 / -1}
   .metric strong{font-size:1.4rem}
   .metric span{font-size:.74rem}
   .visual{padding-block:6px}
@@ -474,10 +478,12 @@ a,button{-webkit-tap-highlight-color:transparent}
   .pil h3{font-size:1.3rem;margin:14px 0 8px}
   .weap{margin-top:36px;gap:14px}
   .weap > div{min-width:0}
-  .tabs{gap:8px;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-  .tab{padding:10px 12px;gap:10px;border-radius:16px;scroll-snap-align:start}
-  .tab .ico{width:34px;height:34px;border-radius:10px}
-  .tab span{font-size:.86rem;white-space:nowrap}
+  .tabs{gap:4px;padding:5px;border-radius:18px;scroll-snap-type:x mandatory}
+  .tab-ind{top:5px;bottom:5px;border-radius:13px}
+  .tab{padding:9px 12px;gap:8px;border-radius:13px;scroll-snap-align:center}
+  .tab .ico{width:30px;height:30px;border-radius:9px}
+  .tab .ico svg{width:16px;height:16px}
+  .tab span{font-size:.84rem;white-space:nowrap}
   .pane{gap:16px}
   .pane h3{font-size:1.4rem;line-height:1.15}
   .bul li{font-size:.92rem;gap:10px}
@@ -496,13 +502,17 @@ a,button{-webkit-tap-highlight-color:transparent}
   .klyr{font-size:1.25rem}
 
   /* comparativa movil */
-  .seg-w{gap:14px;margin-bottom:18px}
-  .cmp{border-radius:18px;-webkit-overflow-scrolling:touch}
-  .cmp table{min-width:680px;font-size:.84rem}
-  .cmp th,.cmp td{padding:12px}
-  .cmp th:first-child,.cmp td:first-child{position:sticky;left:0;min-width:140px;max-width:160px;background:#0c1020;z-index:2;border-right:1px solid var(--line)}
-  .cmp th:first-child{background:#090d1a}
+  .tally-box{margin-bottom:18px}
   .tleg{gap:6px 14px;font-size:.8rem}
+  .cmp{border-radius:18px;-webkit-overflow-scrolling:touch}
+  .cmp table{min-width:640px;font-size:.82rem}
+  .cmp thead th,.cmp td{padding:11px 10px}
+  .cmp thead th:first-child,.cmp td:first-child{position:sticky;left:0;min-width:170px;max-width:190px;padding-left:14px;background:#0c1020;z-index:2;border-right:1px solid var(--line)}
+  .cmp thead th:first-child{background:#090d1a}
+  .st{width:23px;height:23px}
+  .st svg{width:12px;height:12px}
+  .mleg{gap:8px 18px;font-size:.8rem}
+  .cmp-cap{font-size:.84rem}
   .two{grid-template-columns:minmax(0,1fr);gap:14px}
 
   /* historia y ecosistema movil */
@@ -511,7 +521,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   .sig .cap{font-size:.66rem;letter-spacing:.04em}
   .mvv{margin-top:32px;gap:14px;grid-template-columns:minmax(0,1fr)}
   .mvv h3{font-size:1.25rem;margin:14px 0 8px}
-  .vals{grid-template-columns:minmax(0,1fr);gap:14px}
   .eco{gap:14px}
   .ec h3{font-size:1.35rem}
   .ec p{font-size:.92rem}
@@ -533,10 +542,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   /* contacto, footer y modal movil */
   .ct{gap:24px}
   .ct h2{font-size:1.7rem;margin:12px 0}
-  .ct p.lead{font-size:.95rem;margin-bottom:18px}
-  .copy{gap:10px;padding:10px 12px;border-radius:14px}
-  .copy code{font-size:.82rem}
-  .copy button{padding:6px 12px;font-size:.76rem}
+  .ct p.lead{font-size:.95rem}
   .inp{font-size:16px;padding:11px 14px}
   .rad label{padding:8px 13px;font-size:.82rem}
   .ct form .btn{width:100%}
@@ -554,11 +560,11 @@ a,button{-webkit-tap-highlight-color:transparent}
   .cta .btn{width:100%;white-space:normal;text-align:center;padding:13px 16px;font-size:.92rem}
 }
 @media(max-width:390px){
-  .nav .btn-sm{padding:7px 10px;font-size:.75rem}
+  .nav .btn-sm{padding:8px 11px;font-size:.8rem}
   .nav .btn-sm svg{display:none}
-  .logo{font-size:.98rem}
-  .tile{width:30px;height:30px}
-  .burger{width:36px;height:36px}
+  .logo{font-size:1.08rem}
+  .tile{width:34px;height:34px}
+  .burger{width:40px;height:40px}
 }
 </style>
 <div id="root"></div>
@@ -576,13 +582,12 @@ const DATA = {
     name: 'LexWave', version: '7.5', channel: 'Beta', size: '22.79 MB',
     android: 'Android 8.0 o superior', arch: 'arm64-v8a',
     /* Pega aqui el enlace real del APK (por ejemplo, una release de GitHub). Vacio = descarga simulada. */
-    downloadUrl: '',
+    downloadUrl: './LexWave.apk',
     /* Rutas de capturas reales (data: o https). Vacio = interfaz recreada en codigo. */
     screenshots: [],
     stack: 'Kotlin + Jetpack Compose · Material 3 · 120 Hz AMOLED',
     privacy: '0 anuncios · 0 rastreadores · Sin cuenta'
   },
-  contact: { github: 'github.com/TU-USUARIO/lexwave', email: 'TU-CORREO@dominio.com', community: 't.me/TU-COMUNIDAD' },
   nav: [
     ['inicio', 'Inicio'], ['caracteristicas', 'Características'], ['interfaz', 'Interfaz'], ['comparativa', 'Comparativa'],
     ['quienes-somos', 'Quiénes somos'], ['ecosistema', 'Ecosistema'], ['contacto', 'Contacto']
@@ -591,8 +596,7 @@ const DATA = {
     { to: 22.79, dec: 2, suf: ' MB', l: 'APK ligero con R8' },
     { to: 64, suf: '-bit', l: 'Motor DSP sin pausas' },
     { to: 125, suf: '+', l: 'Perfiles AutoEQ offline' },
-    { to: 0, from: 120, suf: ' ms', l: 'Cruce DJ Automix' },
-    { to: 27, suf: '/27', l: 'Pruebas automáticas pasadas' }
+    { to: 0, from: 120, suf: ' ms', l: 'Cruce DJ Automix' }
   ],
   tracks: [
     { t: 'Cauce nocturno', a: 'Artista de ejemplo', g: 'Pop', c: ['#8B5CF6', '#3B82F6'], sec: 207 },
@@ -634,20 +638,23 @@ const DATA = {
     { id: 'pod', ic: 'podcast', t: 'Podcasts y libros', d: 'Soporte RSS, destacados del día y un top del momento numerado.' },
     { id: 'lib', ic: 'bookmark', t: 'Biblioteca unificada', d: 'Playlists, listas inteligentes, importación, tu dispositivo, descargas y LexWave Wrapped mensual.' }
   ],
+  cmpCols: ['LexWave', 'Spotify', 'YT Music', 'Deezer', 'Apple/Tidal', 'Poweramp'],
   cmp: [
-    { k: 'Precio y propiedad real', lex: 'Gratis, sin anuncios y con archivos tuyos para siempre.', leg: 'De 6 a 15 USD al mes.', os: 'Dependencia de caché.', w: 'lex' },
-    { k: 'Calidad de sonido real (motor de audio)', lex: 'DSP de 64 bits, 125+ perfiles AutoEQ, ISO 226 y USB-C puro.', leg: 'Ecualizadores básicos.', os: 'Ecualizadores básicos alterados por Android.', w: 'lex' },
-    { k: 'Catálogo lossless en 1 clic', lex: 'Híbrido: Opus 160 kbps en línea; FLAC con archivos propios, Navidrome o Internet Archive.', leg: 'Catálogo lossless inmediato.', os: 'Sin ventaja clara.', w: 'leg' },
-    { k: 'Mezclas automáticas tipo DJ', lex: 'Doble motor de 0 ms con detector RMS, incluso en archivos locales.', leg: 'Sin ventaja clara.', os: 'Sin ventaja clara.', w: 'lex' },
-    { k: 'Funcionar sin internet (offline de verdad)', lex: 'Nació para esto: borrado real, etiquetas, 12 secciones y auto-descarga.', leg: 'Sin ventaja clara.', os: 'Sin ventaja clara.', w: 'lex' },
-    { k: 'Algoritmo de descubrimiento masivo', lex: '100% offline con Daily Mixes y cooldown de 12 pistas. No compite con datos de cientos de millones de cuentas.', leg: 'Datos de cientos de millones de cuentas.', os: 'Sin ventaja clara.', w: 'leg' },
-    { k: 'Mandar música a TV y bocinas (Cast / Connect)', lex: 'Aún sin Chromecast ni DLNA. Sí tiene Android Auto y Widgets.', leg: 'Cast y Connect.', os: 'Ventaja en este punto.', w: 'both' },
-    { k: 'Multiplataforma y nube', lex: 'Solo Android 64-bit, con respaldo manual .lexbackup.', leg: 'Multiplataforma y nube.', os: 'Ventaja en este punto.', w: 'both' },
-    { k: 'Letras y karaoke', lex: 'Gana en 120 Hz, offline y compensación Bluetooth.', leg: 'Traducción, romanización y bajar la voz (Apple).', os: 'Traducción y romanización.', w: 'tie' },
-    { k: 'Extras sociales', lex: 'Wrapped Stories, Reels y Detector FLAC. Aún sin sesiones grupales en vivo ni Discord o Last.fm.', leg: 'Sesiones grupales en vivo.', os: 'Discord y Last.fm.', w: 'both' },
-    { k: 'Estabilidad ante cambios externos (YouTube)', lex: 'Respaldos internos de clientes, pero lo mantiene un solo creador independiente.', leg: 'Equipos dedicados.', os: 'Sin ventaja clara.', w: 'leg' }
+    ['Sin suscripción ni anuncios', 'y', 'n', 'n', 'n', 'n', 'p'],
+    ['Archivos locales + streaming juntos', 'y', 'p', 'p', 'p', 'p', 'p'],
+    ['DSP 64-bit, AutoEQ y EQ por canción', 'y', 'p', 'n', 'p', 'n', 'y'],
+    ['USB-C Bit-Perfect confirmado', 'y', 'n', 'n', 'n', 'p', 'y'],
+    ['Detector forense de FLAC real', 'y', 'n', 'n', 'n', 'n', 'n'],
+    ['DJ Automix con Bass-Swap y Beatgrid', 'y', 'p', 'n', 'n', 'p', 'p'],
+    ['Karaoke + ajuste Bluetooth + .lrc local', 'y', 'p', 'p', 'p', 'p', 'p'],
+    ['Control de almacenamiento y borrado', 'y', 'n', 'n', 'n', 'n', 'p'],
+    ['Edición de etiquetas y renombrado', 'y', 'n', 'n', 'n', 'p', 'p'],
+    ['Servidor propio (Navidrome)', 'y', 'n', 'n', 'n', 'n', 'n'],
+    ['Wrapped mensual sin internet', 'y', 'p', 'p', 'p', 'p', 'n'],
+    ['Descargas tuyas, sin DRM', 'y', 'n', 'n', 'n', 'n', 'y'],
+    ['Catálogo lossless masivo (100M+)', 'p', 'n', 'n', 'y', 'y', 'p'],
+    ['Sincronización multi-dispositivo', 'p', 'y', 'y', 'y', 'y', 'n']
   ],
-  winLabel: { lex: 'LexWave', leg: 'Líderes legales', both: 'Legales y Metrolist', tie: 'Empate técnico' },
   limits: ['Solo Android arm64.', 'Sin Cast ni DLNA, y sin nube automática.', 'Letras sin traducción todavía.', 'Desarrollo independiente de un solo creador.'],
   roadmap: ['Soporte Google Cast / DLNA', 'Sincronización opcional (WebDAV / Syncthing)', 'Traducción y romanización de letras en vivo', 'Más arquitecturas y comunidad'],
   values: [
@@ -1003,7 +1010,7 @@ function Hero({ openDl }) {
       <${R} d=${520} className="metrics">${DATA.metrics.map(m => html`<div className="metric" key=${m.l}><strong><${Count} to=${m.to} dec=${m.dec || 0} from=${m.from || 0} suf=${m.suf}/></strong><span>${m.l}</span></div>`)}<//>
     </div>
     <${R} dir="s" d=${200} className="visual" style=${{ '--c1': c[0], '--c2': c[1] }}>
-      <div className="halo"></div><span className="pchip a"><span className="mute">Cruce DJ</span><b>0 ms</b></span><span className="pchip b"><span className="mute">Ruta de señal</span><b>USB-C Bit-Perfect</b></span>
+      <div className="halo"></div>
       <div className="tilt"><div className="fl"><${PhoneFrame}><${Player} onTrack=${setC}/><//></div></div>
     <//>
   </div></section>`;
@@ -1148,11 +1155,32 @@ function Details() {
 /* Armas */
 function Weapons() {
   const [k, setK] = useState(0); const W = DATA.weapons; const w = W[k];
+  const bar = useRef(null); const [ind, setInd] = useState({ l: 0, w: 0, o: 0 });
   useEffect(() => { const f = e => setK(e.detail); addEventListener('lw-tab', f); return () => removeEventListener('lw-tab', f); }, []);
-  const key = e => { if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); setK((k + 1) % W.length); } if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); setK((k + W.length - 1) % W.length); } };
+  useLayoutEffect(() => {
+    const m = () => {
+      const el = bar.current && bar.current.querySelector('[data-tab="' + k + '"]');
+      setInd(el ? { l: el.offsetLeft, w: el.offsetWidth, o: 1 } : { l: 0, w: 0, o: 0 });
+    };
+    m(); addEventListener('resize', m); addEventListener('load', m);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(m);
+    return () => { removeEventListener('resize', m); removeEventListener('load', m); };
+  }, [k]);
+  const pick = (i, el) => {
+    setK(i);
+    if (el && bar.current && bar.current.scrollWidth > bar.current.clientWidth) {
+      el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+    }
+  };
+  const key = e => {
+    if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); setK((k + 1) % W.length); }
+    if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); setK((k + W.length - 1) % W.length); }
+  };
   return html`<div className="weap" id="armas">
-    <${R} dir="l"><div className="tabs" role="tablist" aria-label="Armas letales" onKeyDown=${key}>${W.map((x, i) => html`<button key=${x.id} role="tab" aria-selected=${k === i} tabIndex=${k === i ? 0 : -1} className=${'tab' + (k === i ? ' on' : '')} onClick=${() => setK(i)}><span className="ico"><${Icon} n=${x.ic}/></span><span>${x.short}</span></button>`)}</div><//>
-    <${R} dir="r" className="panel"><div className="card" key=${w.id} style=${{ animation: 'paneIn .55s both' }}><div className="pane"><h3>${w.t}</h3>
+    <${R}><div className="tabs" ref=${bar} role="tablist" aria-label="Armas letales" onKeyDown=${key}>
+      <span className="tab-ind" style=${{ left: ind.l, width: ind.w, opacity: ind.o }}></span>
+      ${W.map((x, i) => html`<button key=${x.id} data-tab=${i} role="tab" aria-selected=${k === i} tabIndex=${k === i ? 0 : -1} className=${'tab' + (k === i ? ' on' : '')} onClick=${e => pick(i, e.currentTarget)}><span className="ico"><${Icon} n=${x.ic}/></span><span>${x.short}</span></button>`)}</div><//>
+    <${R} d=${80} className="panel"><div className="card" key=${w.id} style=${{ animation: 'paneIn .45s cubic-bezier(.2,.8,.2,1) both' }}><div className="pane"><h3>${w.t}</h3>
       ${w.id === 'dsp' && html`<div className="pg two"><div style=${{ display: 'grid', gap: 16, alignContent: 'start' }}><${Bul} items=${w.b}/><${Chips} items=${w.chips}/></div><${IsoSim}/></div>`}
       ${w.id === 'dj' && html`<${Bul} items=${w.b}/><${DJSim}/>`}
       ${w.id === 'hyb' && html`<${Bul} items=${w.b}/><${HybridSim}/>`}
@@ -1168,22 +1196,31 @@ function Features() {
 /* =====================================================================
    COMPARATIVA, HISTORIA, ECOSISTEMA, DESCARGA, CONTACTO, FOOTER
    ===================================================================== */
+function StatusDot({ s }) {
+  const lbl = s === 'y' ? 'Sí, completo' : s === 'p' ? 'Parcial o limitado' : 'No lo tiene';
+  const path = s === 'y' ? 'M5 12.5 10 17.5 19 7' : s === 'p' ? 'M6 12h12' : 'M17 7 7 17M7 7l10 10';
+  return html`<span className=${'st ' + s} role="img" aria-label=${lbl} title=${lbl}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d=${path}/></svg></span>`;
+}
 function Compare() {
-  const [full, setFull] = useState(false); const [ref, v] = useInView(); const C = DATA.cmp;
-  const nLex = C.filter(r => r.w === 'lex').length, nTie = C.filter(r => r.w === 'tie').length, nOth = C.length - nLex - nTie;
+  const [ref, v] = useInView();
+  const C = DATA.cmp;
+  const nLex = C.filter(r => r[1] === 'y' && !r.slice(2).includes('y')).length;
+  const nTie = C.filter(r => r[1] === 'y' && r.slice(2).includes('y')).length;
+  const nOth = C.length - nLex - nTie;
   return html`<section id="comparativa" className="sec"><div className="wrap">
-    <${Head} eyebrow="Transparencia radical" title="Comparativa honesta y hoja de ruta" sub="Sin maquillar la realidad: dónde arrasa LexWave hoy y dónde todavía nos falta crecer."/>
-    <${R}><div className="seg-w"><div className="seg" role="tablist" aria-label="Vista"><button role="tab" aria-selected=${!full} className=${!full ? 'on' : ''} onClick=${() => setFull(false)}>¿Dónde gana LexWave?</button><button role="tab" aria-selected=${full} className=${full ? 'on' : ''} onClick=${() => setFull(true)}>Comparativa completa (${C.length})</button></div>
-      <div ref=${ref} className=${v ? 'in' : ''} style=${{ flex: '1 1 320px', maxWidth: 520 }}><div className="tally" role="img" aria-label=${'LexWave gana ' + nLex + ', empate ' + nTie + ', ganan otros ' + nOth}>
+    <${Head} eyebrow="Comparativa" title="Comparativa honesta, función por función" sub="En calidad de audio, control real y privacidad, LexWave juega en otra liga frente a las plataformas tradicionales y los reproductores clásicos."/>
+    <div ref=${ref} className=${'tally-box ' + (v ? 'in' : '')}>
+      <div className="tally" role="img" aria-label=${'LexWave gana ' + nLex + ', empate ' + nTie + ', ganan otros ' + nOth}>
         <i style=${{ flex: nLex, background: 'var(--grad)' }}></i><i style=${{ flex: nTie, background: 'var(--warn)' }}></i><i style=${{ flex: nOth, background: '#475569' }}></i></div>
-        <div className="tleg"><span><b>${nLex}</b> gana LexWave</span><span><b>${nTie}</b> empate</span><span><b>${nOth}</b> ganan otros</span></div></div></div><//>
-    ${!full ? html`<div className="grid3" key="sum">${C.filter(r => r.w === 'lex').map((r, i) => html`<${R} key=${r.k} d=${i * 100}><div className="card spot winc" onPointerMove=${spot} style=${{ height: '100%' }}><span className="win lex" style=${{ justifySelf: 'start' }}>Gana LexWave</span><h3>${r.k}</h3><p style=${{ color: '#cbd5e1' }}>${r.lex}</p><p className="note">Líderes legales: ${r.leg}<br/>Open-source: ${r.os}</p></div><//>`)}</div>
-      <${R} className="note" style=${{ marginTop: 18 }}>Estas son las 4 categorías donde LexWave gana hoy. Las otras 7 están en la comparativa completa, incluidas las que perdemos.<//>`
-    : html`<${R} key="full"><div className="cmp" tabIndex="0" role="region" aria-label="Tabla comparativa"><table><thead><tr><th>Categoría</th><th>LexWave v7.5</th><th>Líderes legales</th><th>Open-source (Metrolist y similares)</th><th>¿Quién gana hoy?</th></tr></thead><tbody>
-      ${C.map(r => html`<tr key=${r.k}><td>${r.k}</td><td className="lx">${r.lex}</td><td>${r.leg}</td><td>${r.os}</td><td><span className=${'win ' + (r.w === 'lex' ? 'lex' : r.w === 'tie' ? 'tie' : '')}>${DATA.winLabel[r.w]}</span></td></tr>`)}</tbody></table></div><//>`}
-    <div className="two" style=${{ marginTop: 28 }}>
-      <${R} dir="l"><div className="card" style=${{ height: '100%' }}><span className="ico" style=${{ color: 'var(--warn)' }}><${Icon} n="alert"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Límites actuales</h3><p className="mute" style=${{ marginTop: 6 }}>Honestidad ante todo.</p><ul className="lst">${DATA.limits.map(l => html`<li key=${l}><${Icon} n="alert"/>${l}</li>`)}</ul></div><//>
-      <${R} dir="r" id="hoja-de-ruta"><div className="card" style=${{ height: '100%' }}><span className="ico"><${Icon} n="clock"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Hoja de ruta</h3><p className="mute" style=${{ marginTop: 6 }}>Lo que viene.</p><ul className="road">${DATA.roadmap.map(l => html`<li key=${l}>${l}</li>`)}</ul></div><//></div>
+      <div className="tleg"><span><b>${nLex}</b> gana LexWave</span><span><b>${nTie}</b> empate</span><span><b>${nOth}</b> ganan otros</span></div></div>
+    <${R}><div className="cmp" tabIndex="0" role="region" aria-label="Tabla comparativa de funciones"><table><thead><tr><th></th>
+      ${DATA.cmpCols.map((c, i) => html`<th key=${c} className=${i === 0 ? 'lx' : ''}>${i === 0 ? html`<span className="grad-t">${c}</span>` : c}</th>`)}</tr></thead><tbody>
+      ${DATA.cmp.map(row => html`<tr key=${row[0]}><td>${row[0]}</td>${row.slice(1).map((v, i) => html`<td key=${i} className=${i === 0 ? 'lx' : ''}><${StatusDot} s=${v}/></td>`)}</tr>`)}</tbody></table></div>
+      <div className="mleg"><span><i className="y"></i>Sí, completo</span><span><i className="p"></i>Parcial / limitado</span><span><i className="n"></i>No lo tiene</span></div>
+      <p className="cmp-cap">Las dos últimas filas muestran dónde las plataformas grandes aún tienen ventaja. En todo lo demás, <b>LexWave juega en otra liga</b>.</p><//>
+    <div className="two" style=${{ marginTop: 32 }}>
+      <${R} dir="l"><div className="card" style=${{ height: '100%' }}><span className="ico" style=${{ color: 'var(--warn)' }}><${Icon} n="alert"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Lo que aún estamos construyendo</h3><p className="mute" style=${{ marginTop: 6 }}>Transparencia total.</p><ul className="lst">${DATA.limits.map(l => html`<li key=${l}><${Icon} n="alert"/>${l}</li>`)}</ul></div><//>
+      <${R} dir="r" id="hoja-de-ruta"><div className="card" style=${{ height: '100%' }}><span className="ico"><${Icon} n="clock"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Hoja de ruta</h3><p className="mute" style=${{ marginTop: 6 }}>Lo que viene pronto.</p><ul className="road">${DATA.roadmap.map(l => html`<li key=${l}>${l}</li>`)}</ul></div><//></div>
   </div></section>`;
 }
 
@@ -1205,7 +1242,7 @@ function About() {
     <div className="mvv" id="mision">
       <${R}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="locate"/></span><h3>Misión</h3><p className="mute">Devolverle al oyente el control absoluto sobre su música y la fidelidad real de su audio, combinando ingeniería de nivel estudio con una experiencia offline-first libre de anuncios, suscripciones abusivas y rastreo.</p></div><//>
       <${R} d=${120}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="globe"/></span><h3>Visión</h3><p className="mute">Consolidar a LexWave como el referente independiente de audio híbrido en Android: una plataforma abierta, transparente y diseñada a partir de problemas reales, donde el usuario siempre es dueño de su biblioteca y de su sonido.</p></div><//>
-      <${R} d=${240} style=${{ gridColumn: '1 / -1' }}><div className="card"><span className="ico"><${Icon} n="spark"/></span><h3>Valores</h3><div className="vals" style=${{ marginTop: 14 }}>${DATA.values.map(([t, p]) => html`<div key=${t}><h4>${t}</h4><p>${p}</p></div>`)}</div></div><//>
+      <${R} d=${240}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="spark"/></span><h3>Valores</h3><p className="mute">Propiedad real para que tus archivos te pertenezcan siempre, transparencia técnica hasta en la ruta de señal y los FLAC falsos, privacidad por diseño sin cuentas ni rastreo, e ingeniería hecha para resolver molestias reales y nunca para rellenar un currículum.</p></div><//>
     </div></div></section>`;
 }
 
@@ -1235,27 +1272,53 @@ function Download({ openDl }) {
     <div><h3 style=${{ fontSize: '1.3rem', marginBottom: 16 }}>Evolución (changelog)</h3><${Changelog}/></div></div><//></div></section>`;
 }
 
-function CopyRow({ ic, label, val }) {
-  const [ok, setOk] = useState(false);
-  const cp = () => { const done = () => { setOk(true); setTimeout(() => setOk(false), 1600); }; try { navigator.clipboard.writeText(val).then(done).catch(() => {}); } catch (_) {} };
-  return html`<div className="copy"><span className="ico"><${Icon} n=${ic}/></span><div style=${{ minWidth: 0 }}><small>${label}</small><code>${val}</code></div><button onClick=${cp} aria-label=${'Copiar ' + label}>${ok ? 'Copiado' : 'Copiar'}</button></div>`;
-}
 function Contact() {
+  const TO = 'dominguezalexis520@gmail.com';
   const subs = ['Reportar bug', 'Sugerir función', 'Feedback de audio', 'Colaboración / Ecosistema'];
-  const [f, setF] = useState({ n: '', m: '', s: 0, t: '' }); const [er, setEr] = useState({}); const [sent, setSent] = useState(false);
-  const submit = e => { e.preventDefault(); const x = {}; if (!f.n.trim()) x.n = 'Escribe tu nombre.'; if (!/^\S+@\S+\.\S+$/.test(f.m)) x.m = 'Escribe un correo válido, por ejemplo nombre@correo.com.'; if (f.t.trim().length < 5) x.t = 'Cuéntanos un poco más (mínimo 5 caracteres).'; setEr(x); if (!Object.keys(x).length) setSent(true); };
+  const [f, setF] = useState({ n: '', m: '', s: 0, t: '' }); const [er, setEr] = useState({});
+  const [st, setSt] = useState('idle'); const [mailHref, setMailHref] = useState('');
+  const submit = async e => {
+    e.preventDefault();
+    const x = {};
+    if (!f.n.trim()) x.n = 'Escribe tu nombre.';
+    if (!/^\S+@\S+\.\S+$/.test(f.m)) x.m = 'Escribe un correo válido, por ejemplo nombre@correo.com.';
+    if (f.t.trim().length < 5) x.t = 'Cuéntanos un poco más (mínimo 5 caracteres).';
+    setEr(x);
+    if (Object.keys(x).length) return;
+    const subj = '[LexWave] ' + subs[f.s] + ' — ' + f.n.trim();
+    const body = 'Nombre: ' + f.n.trim() + '\nCorreo: ' + f.m.trim() + '\nTipo: ' + subs[f.s] + '\n\nMensaje:\n' + f.t.trim();
+    const href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    setMailHref(href);
+    if (location.protocol === 'http:' || location.protocol === 'https:') {
+      setSt('sending');
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/' + TO, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name: f.n.trim(), email: f.m.trim(), tipo: subs[f.s], message: f.t.trim(), _subject: subj, _replyto: f.m.trim(), _captcha: 'false' })
+        });
+        if (res.ok) { setSt('sent'); return; }
+      } catch (_) {}
+    }
+    window.location.href = href;
+    setSt('mailto');
+  };
   return html`<section id="contacto" className="sec"><div className="wrap ct">
     <${R} dir="l"><span className="eyebrow">Contacto y comunidad</span><h2>Prueba la beta. Cuéntanos qué encontraste.</h2>
-      <p className="lead">LexWave lo hace una sola persona y mejora con lo que reportas. Dime si algo cambia en el streaming, si un modelo de DAC o de audífono se porta raro, si te falta una función o si quieres conversar sobre el ecosistema.</p>
-      <${CopyRow} ic="code" label="GitHub" val=${DATA.contact.github}/><${CopyRow} ic="mail" label="Correo" val=${DATA.contact.email}/><${CopyRow} ic="users" label="Comunidad (Discord / Telegram)" val=${DATA.contact.community}/>
-      <p className="note" style=${{ marginTop: 6 }}>Enlaces de ejemplo: reemplázalos en DATA.contact.</p><//>
-    <${R} dir="r"><div className="card">${sent ? html`<div className="ok-c" role="status"><span className="ico"><${Icon} n="check"/></span><h3 style=${{ fontSize: '1.6rem' }}>Mensaje recibido en el prototipo</h3>
-        <p className="mute">Gracias, ${f.n}. Todavía no hay un servidor conectado, así que el mensaje no salió de esta página. Mientras tanto, escríbenos por los enlaces de la izquierda.</p><button className="btn btn-s" onClick=${() => { setSent(false); setF({ n: '', m: '', s: 0, t: '' }); }}>Enviar otro</button></div>`
+      <p className="lead">Construido con obsesión por el sonido y afinado con cada reporte. Cuéntanos cómo rinde en tu DAC o audífonos, propón nuevas funciones o platiquemos sobre el ecosistema.</p><//>
+    <${R} dir="r"><div className="card">${st === 'sent' || st === 'mailto' ? html`<div className="ok-c" role="status"><span className="ico"><${Icon} n="check"/></span>
+        <h3 style=${{ fontSize: '1.6rem' }}>${st === 'sent' ? 'Mensaje enviado' : 'Correo listo para enviar'}</h3>
+        <p className="mute">${st === 'sent'
+          ? 'Gracias, ' + f.n + '. Tu mensaje fue enviado directamente a ' + TO + '.'
+          : 'Gracias, ' + f.n + '. Se abrió tu aplicación de correo dirigida a ' + TO + ' con tu mensaje ya redactado.'}</p>
+        <div style=${{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          ${st === 'mailto' && html`<a className="btn btn-p" href=${mailHref}><${Icon} n="mail"/>Abrir correo</a>`}
+          <button className="btn btn-s" onClick=${() => { setSt('idle'); setF({ n: '', m: '', s: 0, t: '' }); }}>Enviar otro</button></div></div>`
       : html`<form onSubmit=${submit} noValidate><div className="two-f"><div className="fld"><label htmlFor="ct-n">Nombre</label><input id="ct-n" className="inp" value=${f.n} onChange=${e => setF({ ...f, n: e.target.value })} autoComplete="name" aria-invalid=${!!er.n}/>${er.n && html`<span className="err">${er.n}</span>`}</div>
         <div className="fld"><label htmlFor="ct-m">Correo</label><input id="ct-m" type="email" className="inp" value=${f.m} onChange=${e => setF({ ...f, m: e.target.value })} autoComplete="email" aria-invalid=${!!er.m}/>${er.m && html`<span className="err">${er.m}</span>`}</div></div>
         <fieldset className="fld"><legend>Tipo de mensaje</legend><div className="rad">${subs.map((s, i) => html`<span key=${s}><input type="radio" name="asunto" id=${'ct-s' + i} checked=${f.s === i} onChange=${() => setF({ ...f, s: i })}/><label htmlFor=${'ct-s' + i}>${s}</label></span>`)}</div></fieldset>
         <div className="fld"><label htmlFor="ct-t">Mensaje</label><textarea id="ct-t" className="inp" rows="5" value=${f.t} onChange=${e => setF({ ...f, t: e.target.value })} aria-invalid=${!!er.t} style=${{ resize: 'vertical' }}></textarea>${er.t && html`<span className="err">${er.t}</span>`}</div>
-        <button className="btn btn-p" type="submit"><${Icon} n="send"/>Enviar mensaje</button></form>`}</div><//>
+        <button className="btn btn-p" type="submit" disabled=${st === 'sending'}><${Icon} n="send"/>${st === 'sending' ? 'Enviando...' : 'Enviar mensaje'}</button></form>`}</div><//>
   </div></section>`;
 }
 
@@ -1266,13 +1329,13 @@ function Footer({ openDl }) {
     <div><h5>Producto</h5><ul>${L('caracteristicas', 'Características')}<li><a href="#armas" onClick=${e => { window.dispatchEvent(new CustomEvent('lw-tab', { detail: 0 })); go('armas', e); }}>Motor DSP</a></li>${L('comparativa', 'Comparativa')}<li><a href="#descargar" onClick=${e => { e.preventDefault(); openDl(); }}>Descargar Beta</a></li></ul></div>
     <div><h5>Proyecto</h5><ul>${L('quienes-somos', 'Historia')}${L('mision', 'Misión y Valores')}${L('hoja-de-ruta', 'Hoja de ruta')}</ul></div>
     <div><h5>Ecosistema</h5><ul>${['LexWave', 'Mercalex', 'LexCore Utilities', 'LexMind'].map(t => L('ecosistema', t))}</ul></div>
-    <div><h5>Contacto</h5><ul>${L('contacto', 'Escríbenos')}${L('contacto', 'GitHub y comunidad')}</ul></div></div>
+    <div><h5>Contacto</h5><ul>${L('contacto', 'Escríbenos')}</ul></div></div>
     <p className="legal">LexWave es un proyecto independiente en desarrollo activo. No tiene afiliación con Spotify, Apple Music, Tidal ni YouTube; los nombres se mencionan solo para comparar funciones.</p></div></footer>`;
 }
 
 /* modal de descarga */
 function Modal({ onClose }) {
-  const A = DATA.app; const [st, setSt] = useState('idle'); const [pr, setPr] = useState(0); const [cl, setCl] = useState(false); const ref = useRef(null); const iv = useRef(0);
+  const A = DATA.app; const [st, setSt] = useState('idle'); const [pr, setPr] = useState(0); const ref = useRef(null); const iv = useRef(0);
   useEffect(() => {
     const prev = document.activeElement; ref.current && ref.current.focus(); document.documentElement.style.overflow = 'hidden';
     const k = e => { if (e.key === 'Escape') onClose(); if (e.key === 'Tab' && ref.current) { const f = ref.current.querySelectorAll('a[href],button:not([disabled]),input'); if (!f.length) return; const a = f[0], z = f[f.length - 1];
@@ -1286,11 +1349,9 @@ function Modal({ onClose }) {
     <span className="badge"><i className="dot"></i>Versión en desarrollo / Preview pública</span><h3 id="md-t">Descargar LexWave</h3>
     <div className="chips" style=${{ marginTop: 10 }}><span className="chip vi">v${A.version}</span><span className="chip">${A.size}</span><span className="chip">Android 8.0+ (${A.arch})</span></div>
     <ol className="steps"><li>Descarga el archivo .apk desde este botón.</li><li>Si Android lo pide, permite instalar apps de orígenes desconocidos para tu navegador o gestor de archivos (Ajustes, Seguridad o Apps).</li><li>Abre el archivo descargado y confirma la instalación.</li><li>Abre LexWave y elige las carpetas con tu música.</li></ol>
-    ${A.downloadUrl ? html`<a className="btn btn-p dbtn" href=${A.downloadUrl} target="_blank" rel="noopener"><span><${Icon} n="download"/>Descargar APK v${A.version} (Beta)</span></a>`
+    ${A.downloadUrl ? html`<a className="btn btn-p dbtn" href=${A.downloadUrl} download="LexWave.apk" rel="noopener"><span><${Icon} n="download"/>Descargar APK v${A.version} (Beta)</span></a>`
       : html`<button className="btn btn-p dbtn" onClick=${start} disabled=${st !== 'idle'}><i style=${{ width: (st === 'idle' ? 0 : pr) + '%' }}></i><span>${st === 'idle' ? html`<${Icon} n="download"/>Descargar APK v${A.version} (Beta)` : st === 'load' ? 'Descargando ' + Math.round(pr) + '%' : html`<${Icon} n="check"/>Descarga simulada completa`}</span></button>`}
     ${st === 'done' && html`<p className="note" role="status" style=${{ marginTop: 10 }}>Esto es una simulación: el prototipo todavía no enlaza a un APK real.</p>`}
-    <button className="btn btn-s btn-sm" style=${{ marginTop: 14 }} aria-expanded=${cl} onClick=${() => setCl(!cl)}>${cl ? 'Ocultar' : 'Ver'} changelog (v5.1 a v7.5)<${Icon} n="chev"/></button>
-    ${cl && html`<ul className="steps" style=${{ marginTop: 14, counterReset: 'none' }}>${DATA.changelog.map(c => html`<li key=${c.v} style=${{ counterIncrement: 'none' }}><b style=${{ color: 'var(--cyan-t)', minWidth: 40 }}>v${c.v}</b><span>${c.t}</span></li>`)}</ul>`}
   </div></div>`;
 }
 
