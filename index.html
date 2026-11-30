@@ -1,0 +1,1149 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>LexWave</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+/* Concepto: landing AMOLED de una sola familia tipografica. Fondo negro, resplandor morado superior,
+   gradiente de marca violeta-azul-cian, secciones que se construyen con el scroll. */
+@property --c1{syntax:'<color>';inherits:true;initial-value:#8B5CF6}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#06B6D4}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{
+  --bg:#000000;--s1:#070913;--s2:#0D1120;--card:#111118;--card2:#161622;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+  --fg:#F8FAFC;--mute:#94A3B8;
+  --violet:#8B5CF6;--violet2:#9333EA;--blue:#3B82F6;--cyan:#06B6D4;--teal:#2DD4BF;
+  --violet-t:#A78BFA;--blue-t:#60A5FA;--cyan-t:#22D3EE;
+  --warn:#FBBF24;--ok:#34D399;--topglow:#180929;
+  --grad:linear-gradient(100deg,#8B5CF6 0%,#3B82F6 52%,#22D3EE 100%);
+  --grad-soft:linear-gradient(100deg,#A78BFA,#60A5FA,#22D3EE);
+  --font:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --sy:0;--p:0;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:70}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:2px solid var(--cyan-t);outline-offset:3px;border-radius:8px}
+.app{overflow-x:clip}
+.wrap{max-width:1200px;margin-inline:auto}
+.mute{color:var(--mute)}
+.grad-t{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* fondo ambiental */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(ellipse 90% 45% at 50% -8%,var(--topglow),transparent 70%)}
+.blob{position:absolute;border-radius:50%;opacity:.3}
+.b1{width:700px;height:700px;left:-260px;top:10vh;background:radial-gradient(circle,rgba(139,92,246,.7),transparent 65%)}
+.b2{width:660px;height:660px;right:-260px;top:46vh;background:radial-gradient(circle,rgba(6,182,212,.55),transparent 65%);opacity:.2}
+.progress{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:2px;z-index:80;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p))}
+
+/* navegacion */
+.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:60;padding:10px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+main{display:block;padding-top:76px}
+.nav-in{max-width:1200px;margin-inline:auto;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 14px;border-radius:999px;
+  background:rgba(7,9,19,.9);border:1px solid var(--line);transition:box-shadow .3s}
+.nav.scrolled .nav-in{box-shadow:0 12px 40px -12px rgba(0,0,0,.8)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.2rem;letter-spacing:-.02em;margin-right:auto}
+.tile{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(160deg,#1a2342,#0a0e1f);border:1px solid rgba(255,255,255,.16);box-shadow:0 0 26px -8px rgba(139,92,246,.7)}
+.tile img{width:62%;height:auto;display:block}
+.wm-txt b{font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:none;position:relative;gap:2px}
+.links a{position:relative;z-index:1;text-decoration:none;white-space:nowrap;padding:8px 12px;border-radius:999px;font-size:.9rem;color:var(--mute);transition:color .25s}
+.links a:hover,.links a.on{color:var(--fg)}
+.ind{position:absolute;top:0;bottom:0;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:0}
+.burger{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:transparent;display:grid;place-items:center;padding:0}
+.menu{position:absolute;left:0;right:0;top:calc(100% + 8px);background:rgba(7,9,19,.96);border:1px solid var(--line);border-radius:24px;padding:12px;display:grid;gap:2px;
+  backdrop-filter:blur(20px);animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+.menu a{padding:12px 14px;border-radius:14px;text-decoration:none}
+.menu a.on{background:rgba(255,255,255,.07)}
+.menu .btn{margin-top:8px}
+@media(min-width:1040px){.links{display:flex}.burger{display:none}.menu{display:none}}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:999px;border:1px solid transparent;font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--grad-soft);color:#040612;box-shadow:0 10px 40px -10px rgba(139,92,246,.7)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 48px -10px rgba(34,211,238,.55)}
+.btn-s{background:rgba(255,255,255,.03);border-color:var(--line2);color:var(--fg)}
+.btn-s:hover{background:rgba(255,255,255,.09)}
+.btn-sm{padding:10px 18px;font-size:.88rem}
+.btn svg{width:18px;height:18px}
+
+/* tipografia de seccion */
+.sec{padding-block:clamp(72px,10vw,128px);scroll-margin-top:70px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan-t);font-weight:600}
+.eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--grad)}
+.head{display:grid;gap:18px;max-width:780px;margin-bottom:clamp(36px,5vw,64px)}
+.head h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+.head p{color:var(--mute);font-size:1.08rem;max-width:62ch}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid var(--line2);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:500;color:var(--fg);background:rgba(255,255,255,.03)}
+.chip.cy{border-color:rgba(45,212,191,.5);color:var(--cyan-t)}
+.chip.vi{border-color:rgba(167,139,250,.5);color:var(--violet-t)}
+.chip svg{width:13px;height:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* tarjetas */
+.card{position:relative;background:linear-gradient(180deg,rgba(22,22,34,.85),rgba(13,17,32,.85));border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,32px);min-width:0}
+.spot{overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(139,92,246,.2),transparent 62%)}
+.spot:hover::before{opacity:1}
+.ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(139,92,246,.25),rgba(6,182,212,.18));border:1px solid var(--line2);color:var(--cyan-t);flex:none}
+.ico svg{width:22px;height:22px}
+svg.i{width:1em;height:1em;flex:none}
+
+/* revelado por scroll */
+html.anim .rv{opacity:0;transform:translateY(30px);transition:opacity .85s cubic-bezier(.2,.8,.2,1) var(--d,0ms),transform .85s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+html.anim .rv.l{transform:translateX(-36px)}
+html.anim .rv.r{transform:translateX(36px)}
+html.anim .rv.s{transform:scale(.94)}
+html.anim .rv.in{opacity:1;transform:none}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w{display:inline-block}
+html.anim .w{transform:translateY(112%);transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--b,0ms) + var(--i)*65ms)}
+html.anim .words.in .w{transform:none}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes drift{from{transform:rotate(0) scale(1)}to{transform:rotate(25deg) scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ang{to{--ang:360deg}}
+@keyframes bar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes wave{to{transform:translateX(-50%)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes paneIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes flow{from{transform:translateX(-12px);opacity:0}30%{opacity:1}to{transform:translateX(34px);opacity:0}}
+@keyframes flowY{from{transform:translateY(-12px);opacity:0}30%{opacity:1}to{transform:translateY(34px);opacity:0}}
+@keyframes lit{0%{box-shadow:0 0 0 0 rgba(139,92,246,0)}40%{box-shadow:0 0 28px 2px rgba(139,92,246,.55)}100%{box-shadow:0 0 0 0 rgba(139,92,246,0)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* hero */
+.hero{padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(40px,6vw,80px);position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;border:1px solid rgba(45,212,191,.4);background:rgba(6,182,212,.07);font-size:.8rem;color:var(--cyan-t);font-weight:500}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan-t);box-shadow:0 0 0 4px rgba(34,211,238,.18);animation:blink 1.8s infinite}
+.hero h1{font-size:clamp(2.5rem,6vw,4.7rem);letter-spacing:-.035em;margin-top:22px}
+.hero h1 .gl{display:inline-block}
+.tag{margin-top:18px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero .sub{margin-top:18px;font-size:clamp(1.02rem,1.5vw,1.2rem);color:var(--mute);max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:40px;border:1px solid var(--line);border-radius:22px;background:rgba(13,17,32,.5);overflow:hidden}
+.metric{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.metric strong{display:block;font-size:1.65rem;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.metric span{display:block;margin-top:4px;font-size:.78rem;color:var(--mute);line-height:1.35}
+.wavefield{position:absolute;left:-16px;right:-16px;bottom:0;height:150px;overflow:hidden;pointer-events:none;opacity:.5;
+}
+.wavefield svg{width:200%;height:100%;animation:wave 22s linear infinite}
+.visual{position:relative;display:grid;place-items:center;--c1:#8B5CF6;--c2:#06B6D4;transition:--c1 1.4s,--c2 1.4s}
+.halo{position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--c1),transparent 60%),radial-gradient(circle at 70% 70%,var(--c2),transparent 58%);opacity:.45}
+.tilt{position:relative}
+.fl{animation:floaty 7s ease-in-out infinite}
+.pchip{position:absolute;z-index:3;padding:9px 14px;border-radius:16px;background:rgba(13,17,32,.82);border:1px solid var(--line2);backdrop-filter:blur(12px);font-size:.78rem;display:flex;flex-direction:column;line-height:1.25}
+.pchip b{font-size:1.1rem;font-weight:600}
+.pchip.a{left:-6%;top:18%;animation:floaty 6s ease-in-out infinite}
+.pchip.b{right:-4%;bottom:16%;animation:floaty 8s ease-in-out -2s infinite}
+@media(max-width:560px){.pchip{display:none}}
+@media(max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+/* marco de telefono y pantallas de la app (todo en em, escala con el ancho de la pantalla) */
+.phone{position:relative;width:min(318px,78vw);aspect-ratio:9/19;border-radius:46px;padding:9px;
+  background:linear-gradient(160deg,#232a45,#0a0d18 55%);border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 50px 120px -30px rgba(139,92,246,.45),0 0 0 1px #000 inset}
+.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000;container-type:inline-size}
+.sc{position:absolute;inset:0;font-size:3.5cqw;line-height:1.3;color:#fff;display:flex;flex-direction:column;padding:1.7em 1.3em 0;
+  background:radial-gradient(130% 38% at 50% -6%,var(--topglow) 0%,#000 72%);animation:paneIn .5s both}
+.sc button{font-size:inherit;border:0;background:none;padding:0}
+.sh{display:flex;align-items:center;gap:.7em;margin-bottom:1em}
+.sh .tl{width:2.5em;height:2.5em;border-radius:.7em;background:linear-gradient(160deg,#1a2342,#0a0e1f);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.sh .tl img{width:66%;height:auto}
+.sh h4{font-size:1.9em;font-weight:600;letter-spacing:-.02em;margin-right:auto;line-height:1}
+.sh svg{width:1.5em;height:1.5em;color:#fff;flex:none}
+.pw{background:#fff;color:#000;border-radius:999px;padding:.7em 1.3em;font-weight:600;display:inline-flex;align-items:center;gap:.5em}
+.pd{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:.7em 1.2em;display:inline-flex;align-items:center;gap:.5em}
+.pc{border:1px solid rgba(45,212,191,.6);background:rgba(6,182,212,.12);color:#e8fffb;border-radius:999px;padding:.6em 1.1em;display:inline-flex;align-items:center;gap:.5em;font-weight:500}
+.pc svg,.pd svg,.pw svg{width:1.2em;height:1.2em}
+.cdk{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:1.5em;padding:1.1em}
+.bn{position:absolute;left:0;right:0;bottom:0;height:5.6em;background:#0c0b15;display:grid;grid-template-columns:repeat(4,1fr);padding:.7em .5em 0;border-top:1px solid rgba(255,255,255,.04)}
+.bn button{display:flex;flex-direction:column;align-items:center;gap:.25em;color:#a1a1b5;font-size:.86em;cursor:default}
+.bn svg{width:1.6em;height:1.6em}
+.bn .a{color:#fff}
+.bn .a i{background:rgba(88,28,135,.45);border-radius:999px;padding:.3em 1.4em}
+.bn i{display:grid;place-items:center;padding:.3em 1.4em}
+.thumb{border-radius:.8em;flex:none;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.row{display:flex;align-items:center;gap:.9em}
+.grow{flex:1;min-width:0}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dim{color:#a1a1b5}
+.art{position:relative;aspect-ratio:1;border-radius:1.6em;overflow:hidden;background:#04050c;isolation:isolate;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 .3em rgba(139,92,246,.18)}
+.art::before{content:"";position:absolute;inset:-30%;z-index:-1;background:radial-gradient(circle at 28% 30%,var(--c1),transparent 52%),radial-gradient(circle at 74% 70%,var(--c2),transparent 50%);animation:drift 12s ease-in-out infinite alternate}
+.art::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 1.3em,rgba(255,255,255,.07) 1.35em 1.45em)}
+.aura{position:absolute;inset:-8% -20% auto;height:60%;filter:blur(2.6em);opacity:.5;background:radial-gradient(circle at 30% 40%,var(--c1),transparent 60%),radial-gradient(circle at 75% 50%,var(--c2),transparent 58%);pointer-events:none}
+.pbar{height:.7em;border-radius:999px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.pbar i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:999px}
+.ctl{display:flex;align-items:center;justify-content:space-between;padding:0 .3em}
+.ctl svg{width:2.1em;height:2.1em}
+.ctl .big{width:5.6em;height:5.6em;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+.ctl .big svg{width:2.4em;height:2.4em}
+.seg3{display:flex;background:#111118;border-radius:999px;padding:.35em;border:1px solid rgba(255,255,255,.07)}
+.seg3 button{flex:1;padding:.75em .4em;border-radius:999px;color:#e5e5ee;font-weight:500;text-align:center;white-space:nowrap;cursor:pointer}
+.seg3 .a{background:var(--violet2);color:#fff;font-weight:600}
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:.9em;border-radius:999px;background:#26262f;outline:none;margin:.5em 0 0;accent-color:#9333EA}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:.45em;height:2.2em;border-radius:3px;background:#fff;cursor:pointer}
+.rng::-moz-range-thumb{width:.45em;height:2.2em;border-radius:3px;background:#fff;border:0;cursor:pointer}
+.gl-canvas{width:100%;display:block;border-radius:1.6em}
+
+/* showcase de pantallas */
+.show{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center}
+.shtabs{display:grid;gap:10px}
+.shtab{display:flex;gap:16px;align-items:flex-start;text-align:left;padding:16px 18px;border-radius:22px;border:1px solid var(--line);background:rgba(13,17,32,.5);transition:background .3s,border-color .3s,transform .3s}
+.shtab:hover{transform:translateX(4px)}
+.shtab.on{background:linear-gradient(120deg,rgba(139,92,246,.22),rgba(6,182,212,.12));border-color:rgba(167,139,250,.5)}
+.shtab h3{font-size:1.1rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.shtab p{font-size:.9rem;color:var(--mute);margin-top:4px;max-width:52ch}
+.shtab .ico{width:42px;height:42px;border-radius:13px}
+@media(max-width:920px){.show{grid-template-columns:minmax(0,1fr)}.show .vis{order:-1;justify-self:center}}
+
+/* pilares y armas */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.pil h3{font-size:1.5rem;margin:22px 0 10px}
+.pil p{color:var(--mute)}
+.weap{display:grid;grid-template-columns:272px minmax(0,1fr);gap:24px;margin-top:64px;align-items:stretch}
+.tabs{display:flex;flex-direction:column;gap:8px;position:sticky;top:92px}
+.tab{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px;border-radius:20px;border:1px solid var(--line);background:rgba(13,17,32,.5);transition:all .3s}
+.tab .ico{width:40px;height:40px;border-radius:12px}
+.tab span{font-weight:500;font-size:.95rem;line-height:1.25}
+.tab.on{background:linear-gradient(120deg,rgba(139,92,246,.26),rgba(6,182,212,.14));border-color:rgba(167,139,250,.55);box-shadow:0 10px 40px -16px rgba(139,92,246,.7)}
+.panel{container-type:inline-size;min-width:0}
+.pane{animation:paneIn .55s cubic-bezier(.2,.8,.2,1) both;display:grid;gap:22px}
+.pane h3{font-size:clamp(1.6rem,3vw,2.3rem)}
+.bul{display:grid;gap:12px;margin-top:6px}
+.bul li{display:flex;gap:12px;color:#cbd5e1;font-size:.98rem}
+.bul li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--grad);margin-top:.62em;flex:none}
+.pg{display:grid;gap:22px}
+@container (min-width:760px){.pg.two{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.sim{background:rgba(7,9,19,.85);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:14px;min-width:0}
+.sim h4{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sim svg text{font-family:var(--font);fill:var(--mute);font-size:11px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);max-width:100%}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:999px;font-size:.84rem;font-weight:500;color:var(--mute);transition:all .25s}
+.seg button.on{background:#fff;color:#000;font-weight:600}
+.sw{display:inline-flex;align-items:center;gap:12px;border:0;background:none;padding:0;font-weight:500}
+.sw i{width:50px;height:28px;border-radius:999px;background:rgba(255,255,255,.14);position:relative;transition:background .3s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sw[aria-checked=true] i{background:var(--grad)}
+.sw[aria-checked=true] i::after{transform:translateX(22px)}
+.note{font-size:.84rem;color:var(--mute);line-height:1.5}
+.verdict{padding:12px 14px;border-radius:14px;border:1px solid var(--line2);font-size:.92rem;display:flex;gap:10px;align-items:flex-start}
+.verdict.ok{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.07)}
+.verdict.bad{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.07)}
+.sp{display:flex;align-items:stretch}
+.nd{flex:1 1 0;min-width:0;padding:12px 8px;border-radius:16px;border:1px solid var(--line2);background:rgba(13,17,32,.9);text-align:center;font-size:.8rem;line-height:1.25;animation:paneIn .5s both,lit 1.4s both;animation-delay:calc(var(--i)*130ms)}
+.nd.sel{border-color:var(--violet-t);background:rgba(139,92,246,.16)}
+.nd b{display:block;font-weight:600;font-size:.84rem;margin-top:6px}
+.nd svg{width:20px;height:20px;color:var(--cyan-t)}
+.lk{flex:0 0 22px;align-self:center;height:2px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.lk::after{content:"";position:absolute;left:0;top:0;width:10px;height:2px;background:var(--grad);animation:flow 1.6s linear infinite}
+@container (max-width:680px){.sp{flex-direction:column}.lk{width:2px;height:20px;flex-basis:20px}.lk::after{width:2px;height:10px;animation-name:flowY}}
+.src{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;border:1px solid var(--line2);background:rgba(13,17,32,.9);text-align:left;width:100%;transition:all .3s}
+.src.on{border-color:rgba(45,212,191,.55);background:rgba(6,182,212,.08)}
+.src:not(.on){opacity:.5}
+.src b{display:block;font-size:.92rem;font-weight:600}
+.src small{display:block;color:var(--mute);font-size:.78rem;line-height:1.3}
+.q{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);animation:paneIn .4s both;font-size:.9rem}
+.q .tg{margin-left:auto}
+.inp{width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line2);background:#05060d;color:var(--fg);font:inherit;font-size:.94rem}
+.inp::placeholder{color:#64748b}
+.klyr{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.klyr span{background:linear-gradient(90deg,#fff var(--f,0%),#475569 var(--f,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stories{display:flex;gap:4px}
+.stories i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.stories i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(var(--f,0));transform-origin:0 50%;transition:transform .5s}
+.wg{border-radius:16px;background:linear-gradient(120deg,#1a1230,#0b1426);border:1px solid var(--line2);padding:10px 12px;display:flex;gap:10px;align-items:center}
+.wg .thumb{width:38px;height:38px}
+.wg.big{flex-direction:column;align-items:stretch;padding:14px}
+</style>
+<style>
+/* comparativa */
+.seg-w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:rgba(13,17,32,.55)}
+.cmp table{width:100%;min-width:900px;border-collapse:collapse;font-size:.92rem}
+.cmp th{text-align:left;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:16px 18px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+.cmp td{padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:#cbd5e1;line-height:1.45}
+.cmp tr:last-child td{border-bottom:0}
+.cmp tbody tr{transition:background .25s}
+.cmp tbody tr:hover{background:rgba(255,255,255,.03)}
+.cmp td:first-child{font-weight:600;color:var(--fg);min-width:200px}
+.cmp td.lx{background:linear-gradient(90deg,rgba(139,92,246,.1),rgba(6,182,212,.05))}
+.win{display:inline-flex;padding:5px 12px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap;border:1px solid var(--line2)}
+.win.lex{background:var(--grad-soft);color:#040612;border-color:transparent}
+.win.tie{border-color:rgba(251,191,36,.55);color:var(--warn)}
+.tally{display:flex;height:12px;border-radius:999px;overflow:hidden;background:rgba(255,255,255,.06);gap:3px}
+.tally i{display:block;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .2s}
+.in .tally i,.tally.in i{transform:none}
+.tleg{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:.84rem;color:var(--mute)}
+.tleg b{color:var(--fg)}
+.winc{display:grid;gap:10px}
+.winc h3{font-size:1.2rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.lst{display:grid;gap:12px;margin-top:18px}
+.lst li{display:flex;gap:12px;color:#cbd5e1}
+.lst svg{width:18px;height:18px;margin-top:3px;flex:none;color:var(--warn)}
+.road li{position:relative;padding-left:30px;color:#cbd5e1}
+.road li::before{content:"";position:absolute;left:5px;top:.45em;width:10px;height:10px;border-radius:50%;background:var(--grad)}
+.road li::after{content:"";position:absolute;left:9px;top:1.3em;bottom:-14px;width:2px;background:var(--line2)}
+.road li:last-child::after{display:none}
+.road{display:grid;gap:14px;margin-top:18px}
+
+/* historia */
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+.story p{font-size:1.1rem;color:#cbd5e1;margin-bottom:18px;max-width:60ch}
+.story p b{color:var(--fg);font-weight:600}
+.sig{position:sticky;top:100px;padding:20px}
+.sig svg{width:100%;height:auto;display:block}
+.sig .cap{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;color:var(--mute);margin-top:10px;letter-spacing:.06em;text-transform:uppercase}
+.sig path.ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.in .sig path.ln,.sig.in path.ln{animation:draw 3.2s cubic-bezier(.4,.1,.2,1) .3s forwards}
+.mvv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:56px}
+.mvv h3{font-size:1.4rem;margin:18px 0 10px}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:6px}
+.vals h4{font-size:1.02rem;margin-bottom:6px}
+.vals p{font-size:.92rem;color:var(--mute)}
+@media(max-width:920px){.story{grid-template-columns:minmax(0,1fr)}.sig{position:static}.weap{grid-template-columns:minmax(0,1fr)}
+  .tabs{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}.tab{flex:none}}
+
+/* ecosistema */
+.eco{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.eco::before{content:"";position:absolute;left:50%;top:6%;bottom:6%;width:2px;margin-left:-1px;background:linear-gradient(180deg,transparent,var(--violet),var(--cyan),transparent);opacity:.55;transform:scaleY(0);transform-origin:50% 0;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.eco::after{content:"";position:absolute;top:50%;left:6%;right:6%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--violet),var(--cyan),transparent);opacity:.55;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.8,.2,1) .2s}
+.eco.in::before{transform:none}.eco.in::after{transform:none}
+.hub{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--grad);z-index:2;box-shadow:0 0 0 6px rgba(139,92,246,.18),0 0 40px 6px rgba(34,211,238,.45)}
+.ec{position:relative;z-index:1;display:grid;gap:14px;background:linear-gradient(180deg,#11111a,#0a0b14)}
+.ec h3{font-size:1.7rem}
+.ec .top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ec.main{border-color:rgba(167,139,250,.45)}
+@media(max-width:820px){.eco{grid-template-columns:minmax(0,1fr)}.eco::after,.hub{display:none}}
+
+/* descarga */
+.dl{border:1px solid transparent;border-radius:32px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);
+  background:linear-gradient(#07080f,#07080f) padding-box,conic-gradient(from var(--ang),#8B5CF6,#3B82F6,#22D3EE,#FFFFFF,#8B5CF6) border-box;animation:ang 7s linear infinite;
+  box-shadow:0 40px 140px -50px rgba(139,92,246,.6)}
+.dl h2{font-size:clamp(2rem,4vw,3rem);margin:18px 0 10px}
+.spec{display:grid;gap:0;margin:24px 0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.spec div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.92rem}
+.spec div:last-child{border:0}
+.spec dt{color:var(--mute);margin:0}
+.spec dd{margin:0}
+.cl{position:relative;display:grid;gap:10px;padding-left:22px}
+.cl::before{content:"";position:absolute;left:5px;top:10px;bottom:10px;width:2px;background:var(--grad);transform:scaleY(0);transform-origin:50% 0;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.cl.in::before{transform:none}
+.cl-i{position:relative;border:1px solid var(--line);border-radius:18px;background:rgba(13,17,32,.6)}
+.cl-i::before{content:"";position:absolute;left:-21px;top:20px;width:10px;height:10px;border-radius:50%;background:#000;border:2px solid var(--violet-t)}
+.cl-i.open::before{background:var(--cyan-t);border-color:var(--cyan-t)}
+.cl-h{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:0;background:none;text-align:left}
+.ver{font-weight:700;color:var(--cyan-t);min-width:44px}
+.ttl{flex:1;font-size:.94rem;line-height:1.3}
+.cl-h svg{width:18px;height:18px;transition:transform .3s;color:var(--mute)}
+.open .cl-h svg{transform:rotate(180deg)}
+.cl-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.open .cl-b{grid-template-rows:1fr}
+.cl-bi{overflow:hidden}
+.cl-bi div{padding:0 16px 14px}
+@media(max-width:900px){.dl{grid-template-columns:minmax(0,1fr)}}
+
+/* contacto */
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.ct h2{font-size:clamp(2rem,4vw,3.1rem);margin:18px 0}
+.ct p.lead{color:var(--mute);font-size:1.06rem;margin-bottom:26px}
+.copy{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(13,17,32,.6);margin-bottom:10px}
+.copy .ico{width:38px;height:38px;border-radius:12px}
+.copy small{display:block;color:var(--mute);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+.copy code{font-family:inherit;font-size:.94rem;user-select:all;word-break:break-all}
+.copy button{margin-left:auto;border:1px solid var(--line2);background:none;border-radius:999px;padding:7px 14px;font-size:.8rem}
+.fld{display:grid;gap:7px;margin-bottom:16px}
+.fld label,.fld legend{font-size:.82rem;color:var(--mute);letter-spacing:.04em}
+.fld .err{font-size:.8rem;color:#fda4af}
+fieldset.fld{border:0;padding:0;margin:0 0 16px}
+.rad{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.rad input{position:absolute;opacity:0;pointer-events:none}
+.rad label{padding:9px 16px;border-radius:999px;border:1px solid var(--line2);font-size:.88rem;color:var(--fg);cursor:pointer;transition:all .25s}
+.rad input:checked+label{background:#fff;color:#000;font-weight:600}
+.rad input:focus-visible+label{outline:2px solid var(--cyan-t);outline-offset:3px}
+.two-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.ok-c{display:grid;gap:14px;justify-items:start;animation:pop .5s both}
+.ok-c .ico{background:rgba(52,211,153,.14);color:var(--ok);border-color:rgba(52,211,153,.5)}
+@media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
+
+/* footer y modal */
+.foot{border-top:1px solid var(--line);padding-block:56px 40px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:32px}
+.fg h5{margin:0 0 14px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.fg li{margin-bottom:9px}
+.fg a{text-decoration:none;color:#cbd5e1;font-size:.94rem;transition:color .2s}
+.fg a:hover{color:#fff}
+.fg .tg{color:var(--mute);margin:14px 0 0;max-width:30ch}
+.legal{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:.82rem;color:var(--mute);max-width:90ch}
+@media(max-width:900px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}}
+.ov{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:pop .3s both}
+.md{width:min(560px,100%);max-height:100%;overflow:auto;border-radius:28px;background:#0b0c16;border:1px solid var(--line2);padding:clamp(20px,4vw,32px);box-shadow:0 40px 120px -20px rgba(139,92,246,.5);position:relative}
+.md h3{font-size:1.7rem;margin:14px 0 6px}
+.xb{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:none;display:grid;place-items:center;padding:0}
+.xb svg{width:18px;height:18px}
+.steps{display:grid;gap:10px;margin:18px 0;counter-reset:s}
+.steps li{display:flex;gap:12px;color:#cbd5e1;font-size:.92rem;counter-increment:s}
+.steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:rgba(139,92,246,.25);display:grid;place-items:center;font-size:.78rem;font-weight:600;flex:none;margin-top:1px}
+.dbtn{position:relative;overflow:hidden;width:100%}
+.dbtn i{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.35);transition:width .1s linear}
+.dbtn span{position:relative;display:inline-flex;gap:10px;align-items:center}
+</style>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+/* =====================================================================
+   DATOS. Edita aqui la version, el enlace real del APK, las capturas
+   reales, el changelog, la comparativa y el ecosistema.
+   ===================================================================== */
+const MARK = 'data:image/webp;base64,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';
+const DATA = {
+  app: {
+    name: 'LexWave', version: '7.5', channel: 'Beta', size: '22.79 MB',
+    android: 'Android 8.0 o superior', arch: 'arm64-v8a',
+    /* Pega aqui el enlace real del APK (por ejemplo, una release de GitHub). Vacio = descarga simulada. */
+    downloadUrl: '',
+    /* Rutas de capturas reales (data: o https). Vacio = interfaz recreada en codigo. */
+    screenshots: [],
+    stack: 'Kotlin + Jetpack Compose · Material 3 · 120 Hz AMOLED',
+    privacy: '0 anuncios · 0 rastreadores · Sin cuenta'
+  },
+  contact: { github: 'github.com/TU-USUARIO/lexwave', email: 'TU-CORREO@dominio.com', community: 't.me/TU-COMUNIDAD' },
+  nav: [
+    ['inicio', 'Inicio'], ['caracteristicas', 'Características'], ['interfaz', 'Interfaz'], ['comparativa', 'Comparativa'],
+    ['quienes-somos', 'Quiénes somos'], ['ecosistema', 'Ecosistema'], ['contacto', 'Contacto']
+  ],
+  metrics: [
+    { to: 22.79, dec: 2, suf: ' MB', l: 'APK ligero con R8' },
+    { to: 64, suf: '-bit', l: 'Motor DSP sin pausas' },
+    { to: 125, suf: '+', l: 'Perfiles AutoEQ offline' },
+    { to: 0, from: 120, suf: ' ms', l: 'Cruce DJ Automix' },
+    { to: 27, suf: '/27', l: 'Pruebas automáticas pasadas' }
+  ],
+  tracks: [
+    { t: 'Cauce nocturno', a: 'Artista de ejemplo', g: 'Pop', c: ['#8B5CF6', '#3B82F6'], sec: 207 },
+    { t: 'Costa sin ruido', a: 'Estudio Norte', g: 'Indie', c: ['#EC4899', '#8B5CF6'], sec: 187 },
+    { t: 'Marea de cobre', a: 'Voces del Valle', g: 'Electrónica', c: ['#06B6D4', '#2563EB'], sec: 241 }
+  ],
+  pillars: [
+    { ic: 'headphones', t: 'Suena mejor', p: 'Motor de audio de nivel estudio que se adapta a tus audífonos, a tu volumen y a tu oído.' },
+    { ic: 'folder', t: 'Es realmente tuya', p: 'Archivos reales (FLAC, ALAC, MP3, WAV, Opus). Editas etiquetas y portadas dentro del archivo, borrado físico real y respaldos portables. Nada desaparece si dejas de pagar.' },
+    { ic: 'lock', t: 'Piensa sin espiarte', p: 'Cero rastreadores, cero anuncios, sin cuentas obligatorias. Daily Mixes, Ritmos y estadísticas se calculan localmente en tu teléfono.' }
+  ],
+  weapons: [
+    { id: 'dsp', ic: 'cpu', short: 'Motor DSP de 64 bits', t: 'Motor DSP de 64 bits y USB-C Bit-Perfect',
+      b: ['Del Modo Fácil al Ecualizador Paramétrico Pro, con soporte AutoEQ/Squig y un catálogo offline de 125+ audífonos (curva Harman).',
+          'Compensación fisiológica de graves a bajo volumen (ISO 226:2023).',
+          'Auto-Preamp EBU R128/ReplayGain y limitador True-Peak (-0.50 dBTP, THD+N < 0.15%) para subir graves sin saturar jamás.',
+          'Salida pura USB-C Bit-Perfect (Android 14+), compatible con DACs CS43131, ES9281, CX31993 y Apple USB-C. Incluye Audio Espacial Cine 3D y Restaurador de brillo para archivos comprimidos.'],
+      chips: ['AutoEQ / Squig', '125+ perfiles', 'Curva Harman', 'ISO 226:2023', 'EBU R128', '-0.50 dBTP', 'USB-C Bit-Perfect', 'Cine 3D'] },
+    { id: 'dj', ic: 'disc', short: 'DJ Automix real', t: 'DJ Automix real, 0 ms de pausa',
+      b: ['Doble reproductor ping-pong (deck0 / deck1) que escucha la energía real de la pista con un detector RMS en vivo, en lugar de cortar a ciegas.',
+          'Tres transiciones automáticas, sincronizadas con el Sleep Timer.'] },
+    { id: 'hyb', ic: 'layers', short: 'Híbrido serio', t: 'Híbrido serio: offline, streaming y tu servidor',
+      b: ['Cuatro fuentes unificadas en las mismas playlists y la misma cola, además de podcasts y radio global en FLAC.',
+          'Importa playlists pegando enlaces de Spotify, YouTube Music, Deezer o Apple Music, y archivos .m3u o .csv.',
+          'Gestión real de biblioteca: 12 secciones navegables, acciones por lote, descarga automática al repetir una canción 3 veces, edición incrustada con TagLib y borrado físico verificado.'] },
+    { id: 'tr', ic: 'activity', short: 'Transparencia total', t: 'Transparencia total: detector de FLAC falso y ruta de señal',
+      b: ['Análisis espectral FFT de 4096 puntos (Blackman-Harris) que avisa si un supuesto archivo Hi-Res es en realidad un MP3 inflado, cortado en ~16 kHz.',
+          'Ruta de señal en vivo para ver qué entra, qué se procesa y cómo sale hacia tus audífonos.'] },
+    { id: 'det', ic: 'mic', short: 'Detalles quirúrgicos', t: 'Detalles quirúrgicos de uso diario',
+      b: ['Karaoke a 120 Hz palabra por palabra (Enhanced LRC, .lrc locales, LRCLIB) con compensación de retraso Bluetooth.',
+          'Inteligencia offline: Daily Mixes, Ritmos (Energía vs. Noche), no repite en las últimas 12 canciones, filtro anti-audios largos (>12 min) en aleatorio, Dislike atómico y LexWave Wrapped mensual en 6 Stories exportables a PNG.',
+          'Compatible con Android Auto y Widgets AMOLED (4x1 y 4x2).'] }
+  ],
+  screens: [
+    { id: 'player', ic: 'play', t: 'Reproductor', d: 'Resplandor difuminado con los colores de la portada, pill con la ruta de señal, botones en cápsula y acceso rápido al Mix.' },
+    { id: 'eq', ic: 'sliders', t: 'Ecualizador inteligente', d: 'General, Equipos y Canciones. Modo Fácil, 10 Bandas o Paramétrico, con anti-saturación activa y botón Comparar.' },
+    { id: 'home', ic: 'home', t: 'Pantalla principal', d: 'Elige el ambiente y fluye la cola con una vibra: Energía y Ritmo, o Noche y Calma.' },
+    { id: 'radio', ic: 'globe', t: 'Radio global FLAC', star: true, d: 'Un globo con emisoras de todo el mundo, filtros por país y FLAC, y calidad sin pérdida en vivo.' },
+    { id: 'pod', ic: 'podcast', t: 'Podcasts y libros', d: 'Soporte RSS, destacados del día y un top del momento numerado.' },
+    { id: 'lib', ic: 'bookmark', t: 'Biblioteca unificada', d: 'Playlists, listas inteligentes, importación, tu dispositivo, descargas y LexWave Wrapped mensual.' }
+  ],
+  cmp: [
+    { k: 'Precio y propiedad real', lex: 'Gratis, sin anuncios y con archivos tuyos para siempre.', leg: 'De 6 a 15 USD al mes.', os: 'Dependencia de caché.', w: 'lex' },
+    { k: 'Calidad de sonido real (motor de audio)', lex: 'DSP de 64 bits, 125+ perfiles AutoEQ, ISO 226 y USB-C puro.', leg: 'Ecualizadores básicos.', os: 'Ecualizadores básicos alterados por Android.', w: 'lex' },
+    { k: 'Catálogo lossless en 1 clic', lex: 'Híbrido: Opus 160 kbps en línea; FLAC con archivos propios, Navidrome o Internet Archive.', leg: 'Catálogo lossless inmediato.', os: 'Sin ventaja clara.', w: 'leg' },
+    { k: 'Mezclas automáticas tipo DJ', lex: 'Doble motor de 0 ms con detector RMS, incluso en archivos locales.', leg: 'Sin ventaja clara.', os: 'Sin ventaja clara.', w: 'lex' },
+    { k: 'Funcionar sin internet (offline de verdad)', lex: 'Nació para esto: borrado real, etiquetas, 12 secciones y auto-descarga.', leg: 'Sin ventaja clara.', os: 'Sin ventaja clara.', w: 'lex' },
+    { k: 'Algoritmo de descubrimiento masivo', lex: '100% offline con Daily Mixes y cooldown de 12 pistas. No compite con datos de cientos de millones de cuentas.', leg: 'Datos de cientos de millones de cuentas.', os: 'Sin ventaja clara.', w: 'leg' },
+    { k: 'Mandar música a TV y bocinas (Cast / Connect)', lex: 'Aún sin Chromecast ni DLNA. Sí tiene Android Auto y Widgets.', leg: 'Cast y Connect.', os: 'Ventaja en este punto.', w: 'both' },
+    { k: 'Multiplataforma y nube', lex: 'Solo Android 64-bit, con respaldo manual .lexbackup.', leg: 'Multiplataforma y nube.', os: 'Ventaja en este punto.', w: 'both' },
+    { k: 'Letras y karaoke', lex: 'Gana en 120 Hz, offline y compensación Bluetooth.', leg: 'Traducción, romanización y bajar la voz (Apple).', os: 'Traducción y romanización.', w: 'tie' },
+    { k: 'Extras sociales', lex: 'Wrapped Stories, Reels y Detector FLAC. Aún sin sesiones grupales en vivo ni Discord o Last.fm.', leg: 'Sesiones grupales en vivo.', os: 'Discord y Last.fm.', w: 'both' },
+    { k: 'Estabilidad ante cambios externos (YouTube)', lex: 'Respaldos internos de clientes, pero lo mantiene un solo creador independiente.', leg: 'Equipos dedicados.', os: 'Sin ventaja clara.', w: 'leg' }
+  ],
+  winLabel: { lex: 'LexWave', leg: 'Líderes legales', both: 'Legales y Metrolist', tie: 'Empate técnico' },
+  limits: ['Solo Android arm64.', 'Sin Cast ni DLNA, y sin nube automática.', 'Letras sin traducción todavía.', 'Desarrollo independiente de un solo creador.'],
+  roadmap: ['Soporte Google Cast / DLNA', 'Sincronización opcional (WebDAV / Syncthing)', 'Traducción y romanización de letras en vivo', 'Más arquitecturas y comunidad'],
+  values: [
+    ['Propiedad real', 'Tus archivos te pertenecen para siempre.'],
+    ['Transparencia técnica', 'Te mostramos la ruta de señal real y hasta si un FLAC es falso. También te decimos lo que aún falta por construir.'],
+    ['Privacidad por diseño', 'Sin cuentas forzadas ni venta de hábitos de escucha.'],
+    ['Ingeniería contra la mediocridad', 'Cada función existe para resolver una molestia real, nunca para rellenar un currículum.']
+  ],
+  eco: [
+    { n: 'LexWave', tag: 'App destacada', kind: 'Audio Android', ic: 'music', main: true, st: 'Beta v7.5',
+      p: 'El reproductor audiófilo offline-first con motor DSP de 64 bits, DJ Automix 0 ms y control total de biblioteca.', chips: ['DSP 64-bit', 'DJ Automix', 'Offline-first'] },
+    { n: 'Mercalex', tag: 'El primer gran reto', kind: 'Marketplace web', ic: 'store',
+      p: 'Nacido de probar hasta dónde podía llegar un proyecto ambicioso construido sobre la marcha. Más de 100,000 líneas de código y alrededor de un centenar de rutas organizadas por estado, ciudad, tienda y producto.', chips: ['100,000+ líneas', '~100 rutas'] },
+    { n: 'LexCore Utilities', tag: 'El fin del estrés por tareas simples', kind: 'Utilidades web', ic: 'wrench',
+      p: 'Creado por el hartazgo de anuncios invasivos, cobros absurdos y quema innecesaria de tokens de IA para tareas básicas. Concentra en un solo lugar, sin fricciones: conversión limpia de archivos (como Word a Markdown sin romper tablas), gestión de PDFs, transferencias sin cable, migración de Spotify, transcripción ilimitada y extracción multimedia.', chips: ['Word a Markdown', 'PDFs', 'Transcripción', 'Migración de Spotify'] },
+    { n: 'LexMind', tag: 'Sistema de estudio a la medida', kind: 'EdTech web', ic: 'cap',
+      p: 'Inició como repositorio personal para dominar materias de la FCA UACH con apps ligeras interactivas (flashcards, mapas visuales, visores de diapositivas, ejercicios prácticos y simuladores de examen) y evolucionó a un centro público unificado para ahorrar horas de estudio a otros estudiantes.', chips: ['Flashcards', 'Simuladores de examen', 'Mapas visuales'] }
+  ],
+  changelog: [
+    { v: '7.5', t: 'Súper DJ y Apariencia', c: ['Detector RMS', 'Colores dinámicos', 'Cooldown 12', 'Anti-largos'] },
+    { v: '7.4', t: 'Navegación y colas estrictas', c: [] },
+    { v: '7.3', t: 'DJ Automix 0 ms', c: ['Ping-pong de dos decks', 'Echo-Out Drop'] },
+    { v: '7.2', t: 'Importación de playlists, Sleep Timer, gestos y descargas inteligentes', c: ['Importación de playlists', 'Sleep Timer', 'Gestos', 'Descargas inteligentes'] },
+    { v: '7.1', t: 'Almacenamiento unificado', c: ['Borrado real', '12 secciones', 'Acciones por lote'] },
+    { v: '7.0', t: 'Rediseño visual', c: ['EQ en 3 pestañas', 'Perfil de artista', 'Wrapped Stories'] },
+    { v: '6.0', t: 'Modularización', c: ['Android Auto', 'Widgets', 'Multi-DAC USB-C'] },
+    { v: '5.1', t: 'Auditoría y remediación de seguridad y estabilidad', c: ['16 hallazgos corregidos'] }
+  ]
+};
+
+/* =====================================================================
+   UTILIDADES, ICONOS Y HOOKS
+   ===================================================================== */
+const { useState, useEffect, useLayoutEffect, useRef } = React;
+const html = htm.bind(React.createElement);
+const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const HAS_IO = 'IntersectionObserver' in window;
+if (HAS_IO && !REDUCED) document.documentElement.classList.add('anim');
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+const noise = x => { const s = Math.sin(x * 12.9898) * 43758.5453; return s - Math.floor(s) - 0.5; };
+const fmtT = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+const IC = {
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', pause: '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/>',
+  next: '<path d="M5 5.5v13l9.5-6.5z" fill="currentColor"/><path d="M18.5 5v14"/>', prev: '<path d="M19 5.5v13L9.5 12z" fill="currentColor"/><path d="M5.5 5v14"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>', chev: '<path d="m6 9 6 6 6-6"/>', chevr: '<path d="m9 6 6 6-6 6"/>', back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+  headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><path d="M4 15h3v5H5.5A1.5 1.5 0 0 1 4 18.5zM20 15h-3v5h1.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  disc: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>', activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  home: '<path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  podcast: '<circle cx="12" cy="11" r="2"/><path d="M8 15a5 5 0 1 1 8 0M5.5 18a9 9 0 1 1 13 0M12 13v8"/>', bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  store: '<path d="m3 9 1-5h16l1 5M4 9v11h16V9M9 20v-6h6v6"/>', wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+  cap: '<path d="m22 10-10-5L2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>', shield: '<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  bars: '<path d="M6 20V10M12 20V4M18 20v-7" stroke-width="3.4"/>', wifi: '<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/>',
+  zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', moon: '<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',
+  send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>', alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M18 20a6 6 0 0 0-3-5"/>',
+  like: '<path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 4H19a2 2 0 0 1 2 2.3l-1.2 6.5a2 2 0 0 1-2 1.7H7"/>',
+  dislike: '<path d="M7 13V4H4v9zM7 13l4 8c2 0 3-1.5 2.5-4H19a2 2 0 0 0 2-2.3l-1.2-6.5a2 2 0 0 0-2-1.7H7"/>',
+  shuffle: '<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>', repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
+  lyrics: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h5"/>', plus: '<path d="M12 5v14M5 12h14"/>', dots: '<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>', radio: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="m7 8 10-5M7 13h5"/>',
+  heart: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>', spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+  archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>', phone: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  rss: '<path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.5" fill="currentColor"/>', book: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+  locate: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>', grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  thumb: '<path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1.5 2.5 4H19a2 2 0 0 1 2 2.3l-1.2 6.5a2 2 0 0 1-2 1.7H7" fill="currentColor"/>',
+  save: '<path d="M4 6h12M4 11h12M4 16h7M18 14v6M15 17h6"/>', usb: '<path d="M12 21V6M9 9l3-4 3 4M8 14l-3-2v-2M16 17l3-2v-3"/><circle cx="5" cy="9" r="1.2"/><rect x="15" y="9" width="2.4" height="2.4"/>'
+};
+function Icon({ n, className = 'i', sw = 1.8 }) {
+  return html`<svg className=${className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth=${sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{ __html: IC[n] || '' }}/>`;
+}
+
+function useInView(opts, once = true) {
+  const ref = useRef(null); const [v, setV] = useState(!HAS_IO || REDUCED);
+  useEffect(() => {
+    const el = ref.current; if (!el || !HAS_IO || REDUCED) return;
+    const io = new IntersectionObserver(es => {
+      const on = es.some(e => e.isIntersecting);
+      if (on) { setV(true); if (once) io.disconnect(); } else if (!once) setV(false);
+    }, { threshold: (opts && opts.threshold) || 0.12, rootMargin: '0px 0px -6% 0px' });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  return [ref, v];
+}
+function useLoop(ms, active, hold = 700) {
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (!active || REDUCED) { setT(REDUCED ? 0.6 : 0); return; }
+    let raf, s = 0;
+    const f = n => { if (!s) s = n; setT(Math.min(1, ((n - s) % (ms + hold)) / ms)); raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf);
+  }, [ms, active]);
+  return t;
+}
+function useScrollVars() {
+  useEffect(() => {
+    let raf = 0; const st = document.documentElement.style;
+    const upd = () => { raf = 0; const y = window.scrollY; const h = document.documentElement.scrollHeight - innerHeight;
+      st.setProperty('--sy', y.toFixed(0)); st.setProperty('--p', (h > 0 ? y / h : 0).toFixed(4)); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(upd); };
+    upd(); addEventListener('scroll', on, { passive: true }); addEventListener('resize', on);
+    return () => { removeEventListener('scroll', on); removeEventListener('resize', on); };
+  }, []);
+}
+function useActive(ids) {
+  const [a, setA] = useState(ids[0]);
+  useEffect(() => {
+    if (!HAS_IO) return;
+    const els = ids.map(i => document.getElementById(i)).filter(Boolean);
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setA(e.target.id); }), { rootMargin: '-35% 0px -60% 0px' });
+    els.forEach(e => io.observe(e)); return () => io.disconnect();
+  }, []);
+  return a;
+}
+function go(id, e) {
+  if (e) e.preventDefault();
+  const el = document.getElementById(id); if (!el) return;
+  el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  try { history.replaceState(null, '', '#' + id); } catch (_) {}
+}
+const spot = e => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', (e.clientX - r.left) + 'px'); e.currentTarget.style.setProperty('--my', (e.clientY - r.top) + 'px'); };
+
+/* componentes base */
+function R({ as: T = 'div', d = 0, dir = '', className = '', style, children, ...rest }) {
+  const [ref, v] = useInView();
+  return html`<${T} ref=${ref} className=${'rv ' + dir + ' ' + (v ? 'in ' : '') + className} style=${{ '--d': d + 'ms', ...(style || {}) }} ...${rest}>${children}<//>`;
+}
+function Words({ text, as: T = 'h2', className = '', delay = 0 }) {
+  const [ref, v] = useInView({ threshold: 0.3 });
+  return html`<${T} ref=${ref} className=${'words ' + (v ? 'in ' : '') + className}>${text.split(' ').map((w, i) =>
+    html`<${React.Fragment} key=${i}><span className="wm"><span className="w" style=${{ '--i': i, '--b': delay + 'ms' }}>${w}</span></span>${' '}<//>`)}<//>`;
+}
+function Head({ eyebrow, title, sub }) {
+  return html`<div className="head"><${R}><span className="eyebrow">${eyebrow}</span><//><${Words} text=${title}/>${sub && html`<${R} d=${150} as="p">${sub}<//>`}</div>`;
+}
+function Count({ to, dec = 0, from = 0, suf = '' }) {
+  const [ref, v] = useInView({ threshold: 0.4 }); const [n, setN] = useState(REDUCED ? to : from);
+  useEffect(() => {
+    if (!v || REDUCED) return; let raf, t0 = 0; const dur = 1500;
+    const step = t => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / dur); setN(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
+  }, [v]);
+  return html`<span ref=${ref} aria-label=${to.toFixed(dec) + suf}>${n.toFixed(dec)}${suf}</span>`;
+}
+function Mark({ tile = true, cls = 'tile' }) {
+  return tile ? html`<span className=${cls}><img src=${MARK} alt=""/></span>` : html`<img src=${MARK} alt="" style=${{ width: '100%', height: 'auto' }}/>`;
+}
+function Brand() {
+  return html`<a className="logo" href="#inicio" onClick=${e => go('inicio', e)} aria-label="LexWave, inicio"><${Mark}/><span className="wm-txt">Lex<b>Wave</b></span></a>`;
+}
+
+/* navegacion */
+function Nav({ openDl }) {
+  const ids = DATA.nav.map(n => n[0]).concat(['descargar']);
+  const active = useActive(ids); const [open, setOpen] = useState(false); const [sc, setSc] = useState(false);
+  const box = useRef(null); const [ind, setInd] = useState({ l: 0, w: 0, o: 0 });
+  useEffect(() => { const f = () => setSc(window.scrollY > 12); f(); addEventListener('scroll', f, { passive: true }); return () => removeEventListener('scroll', f); }, []);
+  useLayoutEffect(() => {
+    const m = () => { const el = box.current && box.current.querySelector('[data-id="' + active + '"]'); setInd(el ? { l: el.offsetLeft, w: el.offsetWidth, o: 1 } : { l: 0, w: 0, o: 0 }); };
+    m(); addEventListener('resize', m); addEventListener('load', m); return () => { removeEventListener('resize', m); removeEventListener('load', m); };
+  }, [active]);
+  const nav = (id, e) => { setOpen(false); go(id, e); };
+  return html`<header className=${'nav' + (sc ? ' scrolled' : '')}>
+    <div className="nav-in"><${Brand}/>
+      <nav className="links" ref=${box} aria-label="Principal"><span className="ind" style=${{ left: ind.l, width: ind.w, opacity: ind.o }}></span>
+        ${DATA.nav.map(([id, l]) => html`<a key=${id} data-id=${id} href=${'#' + id} className=${active === id ? 'on' : ''} onClick=${e => nav(id, e)}>${l}</a>`)}</nav>
+      <button className="btn btn-p btn-sm" onClick=${openDl}><${Icon} n="download"/>Descargar Beta</button>
+      <button className="burger" aria-label=${open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded=${open} onClick=${() => setOpen(!open)}><${Icon} n=${open ? 'x' : 'menu'} className="i" /></button>
+    </div>
+    ${open && html`<div className="nav-in" style=${{ position: 'relative', padding: 0, border: 0, background: 'none', display: 'block' }}><div className="menu">
+      ${DATA.nav.map(([id, l]) => html`<a key=${id} href=${'#' + id} className=${active === id ? 'on' : ''} onClick=${e => nav(id, e)}>${l}</a>`)}</div></div>`}
+  </header>`;
+}
+
+/* =====================================================================
+   PANTALLAS DE LA APP (recreadas en codigo, sin barras del sistema)
+   ===================================================================== */
+const PhoneFrame = ({ children }) => html`<div className="phone"><div className="scr">${children}</div></div>`;
+const SH = ({ title, logo, icons = ['wifi', 'search', 'bars', 'gear'] }) => html`<div className="sh">
+  <span className="tl"><img src=${MARK} alt=""/></span>
+  ${logo ? html`<h4 style=${{ fontSize: '2em' }}>Lex<span className="grad-t">wave</span></h4>` : html`<h4>${title}</h4>`}
+  ${icons.map(i => html`<${Icon} key=${i} n=${i} sw=${i === 'bars' ? 0 : 2}/>`)}</div>`;
+const BN = ({ a }) => html`<div className="bn">${[['home', 'Principal'], ['compass', 'Explorar'], ['podcast', 'Podcasts'], ['bookmark', 'Biblioteca']].map(([i, l]) =>
+  html`<button key=${l} className=${a === l ? 'a' : ''} tabIndex="-1"><i><${Icon} n=${i}/></i>${l}</button>`)}</div>`;
+const Cap = ({ ic, children, cls = 'pd', ...r }) => html`<span className=${cls} ...${r}>${ic && html`<${Icon} n=${ic}/>`}${children}</span>`;
+
+function Player({ onTrack }) {
+  const T = DATA.tracks; const [i, setI] = useState(0); const [play, setPlay] = useState(true); const [p, setP] = useState(0.16);
+  const [bp, setBp] = useState(false); const [like, setLike] = useState(0);
+  useEffect(() => { if (onTrack) onTrack(T[i].c); }, [i]);
+  useEffect(() => {
+    if (!play) return;
+    const id = setInterval(() => setP(x => { if (x >= 1) { setI(k => (k + 1) % T.length); return 0.02; } return x + 0.004; }), 50);
+    return () => clearInterval(id);
+  }, [play]);
+  const tr = T[i];
+  return html`<div className="sc" style=${{ '--c1': tr.c[0], '--c2': tr.c[1] }}><div className="aura"></div>
+    <div className="row" style=${{ justifyContent: 'space-between', marginBottom: '.9em', position: 'relative' }}><${Icon} n="chev" sw=${2.2}/><span className="dim">${tr.g}</span><${Icon} n="dots"/></div>
+    <div className="art" style=${{ width: '86%', margin: '0 auto' }}></div>
+    <h4 style=${{ fontSize: '1.9em', margin: '.9em 0 .5em', position: 'relative' }}>${tr.t}</h4>
+    <button className="pd" onClick=${() => setBp(!bp)} aria-label="Cambiar ruta de señal" style=${{ fontSize: '.8em', alignSelf: 'flex-start', position: 'relative', maxWidth: '100%' }}>
+      <${Icon} n="bars" sw=${0}/><span className="ell">${bp ? 'USB-C • FLAC 24-bit • Bit-Perfect • Ruta de Señal' : 'LDAC / A2DP • OPUS 48 kHz • Ruta de Señal'}</span></button>
+    <div className="dim" style=${{ margin: '.5em 0 .8em', fontSize: '1.15em', position: 'relative' }}>${tr.a}</div>
+    <div className="row" style=${{ gap: '.6em', position: 'relative' }}>
+      <span className="pd" style=${{ gap: '.9em' }}><button aria-label="Me gusta" onClick=${() => setLike(like === 1 ? 0 : 1)} style=${{ color: like === 1 ? 'var(--cyan-t)' : '#fff' }}><${Icon} n="like"/></button><button aria-label="No me gusta" onClick=${() => setLike(like === -1 ? 0 : -1)} style=${{ color: like === -1 ? '#fda4af' : '#fff' }}><${Icon} n="dislike"/></button></span>
+      <${Cap} ic="lyrics">Letra<//><${Cap} ic="save">Guardar<//></div>
+    <div style=${{ margin: '1.1em 0 .4em', position: 'relative' }}><div className="pbar"><i style=${{ width: (p * 100) + '%' }}></i></div>
+      <div className="row dim" style=${{ justifyContent: 'space-between', marginTop: '.5em', fontSize: '.9em' }}><span>${fmtT(p * tr.sec)}</span><span>${fmtT(tr.sec)}</span></div></div>
+    <div className="ctl" style=${{ position: 'relative' }}><${Icon} n="shuffle"/>
+      <button aria-label="Anterior" onClick=${() => { setI((i + T.length - 1) % T.length); setP(0); }} style=${{ color: '#fff' }}><${Icon} n="prev"/></button>
+      <button className="big" aria-label=${play ? 'Pausar' : 'Reproducir'} onClick=${() => setPlay(!play)}><${Icon} n=${play ? 'pause' : 'play'}/></button>
+      <button aria-label="Siguiente" onClick=${() => { setI((i + 1) % T.length); setP(0); }} style=${{ color: '#fff' }}><${Icon} n="next"/></button><${Icon} n="repeat"/></div>
+    <div style=${{ textAlign: 'center', marginTop: '.9em', position: 'relative' }}><i style=${{ display: 'block', width: '3em', height: '.3em', background: '#555', borderRadius: 9, margin: '0 auto .7em' }}></i>Mix de ${tr.t}</div></div>`;
+}
+
+const EqRow = ({ n, t, hz, desc, v, set }) => html`<div className="cdk" style=${{ marginBottom: '.8em' }}><div className="row"><b className="grow" style=${{ fontWeight: 500, fontSize: '1.08em' }}>${n}. ${t}</b><span style=${{ background: 'rgba(88,28,135,.5)', borderRadius: 99, padding: '.35em .9em', fontWeight: 600 }}>${v > 0 ? '+' : ''}${v.toFixed(1)}</span></div>
+    <div style=${{ color: '#A855F7', margin: '.3em 0', fontSize: '.92em' }}>${hz}</div><div className="dim" style=${{ fontSize: '.92em' }}>${desc}</div>
+    <input className="rng" type="range" min="-6" max="6" step="0.1" value=${v} onChange=${e => set(parseFloat(e.target.value))} aria-label=${t}/></div>`;
+function EQScreen() {
+  const [tab, setTab] = useState(0); const [mode, setMode] = useState(0); const [cmp, setCmp] = useState(false); const [g1, setG1] = useState(3.2); const [g2, setG2] = useState(-0.2);
+  const curve = k => { let d = ''; for (let x = 0; x <= 300; x += 6) { const u = x / 300; const g = g1 * Math.exp(-Math.pow((u - .1) / .2, 2)) + g2 * Math.exp(-Math.pow((u - .3) / .18, 2)) + 1.1 * Math.sin(u * 9 + k);
+    d += (x ? 'L' : 'M') + x + ' ' + (38 - g * 3.4 * (k ? .6 : 1)).toFixed(1); } return d; };
+  return html`<div className="sc" style=${{ background: '#050508', padding: '1.5em 1em 0' }}>
+    <div className="row" style=${{ marginBottom: '1em' }}><${Icon} n="back" sw=${2.2}/><div className="grow"><b style=${{ fontSize: '1.7em', fontWeight: 600 }}>Ecualizador</b><div className="dim ell" style=${{ fontSize: '.85em' }}>Audífonos inalámbricos</div></div><${Cap} cls="pd" style=${{ padding: '.5em .8em' }}>?<//><${Cap} cls="pw" ic="save">Guardar<//></div>
+    <div className="seg3" style=${{ marginBottom: '.8em' }}>${['General', 'Equipos', 'Canciones'].map((l, k) => html`<button key=${l} className=${tab === k ? 'a' : ''} onClick=${() => setTab(k)}>${l}</button>`)}</div>
+    <div className="cdk" style=${{ marginBottom: '.8em' }}><div className="row" style=${{ marginBottom: '.6em' }}><${Cap} cls="pc" ic="shield">Anti-saturación: Activo<//><button className="pd" onClick=${() => setCmp(!cmp)} style=${{ background: cmp ? '#fff' : undefined, color: cmp ? '#000' : '#fff' }} aria-pressed=${cmp}><${Icon} n="activity"/>Comparar</button></div>
+      <svg viewBox="0 0 300 76" style=${{ width: '100%', display: 'block' }} aria-label="Curva del ecualizador"><line x1="0" x2="300" y1="38" y2="38" stroke="rgba(255,255,255,.12)"/>
+        ${cmp && html`<path d="M0 38H300" stroke="#fff" strokeDasharray="4 4" fill="none" opacity=".6"/>`}<path d=${curve(0)} fill="none" stroke="#A855F7" strokeWidth="2.2"/><path d=${curve(2)} fill="none" stroke="#2DD4BF" strokeWidth="1.6" opacity=".8"/></svg>
+      <div className="row dim" style=${{ justifyContent: 'space-between', fontSize: '.78em', marginTop: '.3em' }}><span>Graves (Bajos)</span><span>Voces (Centro)</span><span>Agudos (Brillo)</span></div></div>
+    <div className="seg3" style=${{ marginBottom: '.8em' }}>${['Fácil', '10 Bandas', 'Paramétrico'].map((l, k) => html`<button key=${l} className=${mode === k ? 'a' : ''} onClick=${() => setMode(k)}>${l}</button>`)}</div>
+    <${EqRow} n=${1} t="Sub-bajos (Golpe profundo)" hz="31 Hz – 62 Hz" desc="Sube el golpe y vibración del bombo sin tapar la voz." v=${g1} set=${setG1}/>
+    <${EqRow} n=${2} t="Cuerpo y Bajo (Calidez)" hz="125 Hz – 250 Hz" desc="Da fuerza al bajo y guitarras. Si suena opaco, bájalo un poco." v=${g2} set=${setG2}/></div>`;
+}
+
+const Art = ({ c, s = '4.6em', r = '.8em' }) => html`<span className="thumb" style=${{ width: s, height: s, borderRadius: r, '--c1': c[0], '--c2': c[1], background: 'linear-gradient(135deg,' + c[0] + ',' + c[1] + ')' }}></span>`;
+function HomeScreen() {
+  const rows = [['Luz de mediodía', 'Colectivo Sur', ['#3B82F6', '#1E3A8A']], ['Camino largo', 'Marea Alta', ['#F97316', '#7C2D12']], ['Piel de neón', 'Ana Roble', ['#06B6D4', '#312E81']], ['Hacia el mar', 'Faro Blanco', ['#8B5CF6', '#0F172A']]];
+  return html`<div className="sc"><${SH} logo=${true} icons=${['search', 'bars', 'gear']}/>
+    <div className="row" style=${{ marginBottom: '.9em' }}><div className="grow"><b style=${{ fontSize: '1.55em', fontWeight: 600 }}>Elige el ambiente</b><div className="dim" style=${{ fontSize: '.9em' }}>Elige una vibra para tu fila</div></div><${Cap} cls="pc" ic="activity">Fluir cola<//></div>
+    <div className="row" style=${{ gap: '.8em', marginBottom: '1.2em', overflow: 'hidden', marginRight: '-1.3em' }}>
+      <div className="cdk" style=${{ flex: 'none', width: '78%', background: 'linear-gradient(160deg,rgba(124,45,18,.35),#0e0e16)', borderColor: 'rgba(249,115,22,.35)' }}><div className="row" style=${{ justifyContent: 'space-between' }}><span className="pd" style=${{ background: 'rgba(249,115,22,.22)', borderColor: 'rgba(249,115,22,.5)', color: '#fdba74' }}><${Icon} n="zap"/>ENERGÍA</span><span className="pd" style=${{ padding: '.6em' }}><${Icon} n="play"/></span></div><b style=${{ display: 'block', fontSize: '1.4em', margin: '.8em 0 .2em', fontWeight: 600 }}>Energía y Ritmo</b><span className="dim">Ritmo rápido e intenso para entrenar</span></div>
+      <div className="cdk" style=${{ flex: 'none', width: '78%', background: 'linear-gradient(160deg,rgba(88,28,135,.4),#0e0e16)', borderColor: 'rgba(168,85,247,.4)' }}><span className="pd" style=${{ background: 'rgba(147,51,234,.25)', borderColor: 'rgba(168,85,247,.5)', color: '#d8b4fe' }}><${Icon} n="moon"/>NOCTURNO</span><b style=${{ display: 'block', fontSize: '1.4em', margin: '.8em 0 .2em', fontWeight: 600 }}>Noche y Calma</b><span className="dim">Música suave para relajarte de noche</span></div></div>
+    <div className="row" style=${{ marginBottom: '.8em' }}><b className="grow" style=${{ fontSize: '1.5em', fontWeight: 600 }}>Selección rápida</b><${Cap}>Reproducir todo<//></div>
+    ${rows.map(([t, a, c]) => html`<div key=${t} className="row" style=${{ marginBottom: '.9em' }}><${Art} c=${c}/><div className="grow"><div className="ell" style=${{ fontSize: '1.15em' }}>${t}</div><div className="dim ell" style=${{ fontSize: '.92em' }}>${a} • Indie</div></div><${Icon} n="dots"/></div>`)}
+    <${BN} a="Principal"/></div>`;
+}
+
+function Globe() {
+  const cv = useRef(null); const [wr, vis] = useInView({ threshold: 0.1 }, false);
+  useEffect(() => {
+    const c = cv.current; if (!c) return; const ctx = c.getContext('2d'); const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = c.clientWidth, H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.scale(dpr, dpr);
+    const cl = [[40, -100, 60, 20], [-15, -60, 40, 15], [50, 12, 55, 11], [5, 20, 45, 17], [35, 90, 70, 24], [-25, 135, 16, 9]]; const land = [], st = [];
+    cl.forEach(([la, lo, n, sp], k) => { for (let i = 0; i < n; i++) land.push([la + noise(i * 3 + k * 50) * sp * 1.6, lo + noise(i * 7 + k * 91) * sp * 2.2]); });
+    for (let i = 0; i < 70; i++) { const b = cl[i % cl.length]; st.push([b[0] + noise(i * 5.3) * b[3] * 1.2, b[1] + noise(i * 9.1) * b[3] * 1.6]); }
+    const R = Math.min(W, H) * 0.42, cx = W / 2, cy = H / 2 + 4; let rot = 0, raf = 0;
+    const P = (la, lo) => { const a = la * Math.PI / 180, b = (lo + rot) * Math.PI / 180; return [cx + R * Math.cos(a) * Math.sin(b), cy - R * Math.sin(a), Math.cos(a) * Math.cos(b)]; };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      const g = ctx.createRadialGradient(cx - R * .3, cy - R * .3, R * .1, cx, cy, R); g.addColorStop(0, '#12406a'); g.addColorStop(1, '#050c1f');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(34,211,238,.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = 'rgba(94,200,255,.12)'; ctx.lineWidth = 1;
+      for (let lo = -180; lo < 180; lo += 30) { ctx.beginPath(); let s = 0; for (let la = -90; la <= 90; la += 6) { const p = P(la, lo); if (p[2] > 0) { s ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); s = 1; } else s = 0; } ctx.stroke(); }
+      for (let la = -60; la <= 60; la += 30) { ctx.beginPath(); let s = 0; for (let lo = -180; lo <= 180; lo += 6) { const p = P(la, lo); if (p[2] > 0) { s ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); s = 1; } else s = 0; } ctx.stroke(); }
+      ctx.fillStyle = 'rgba(80,160,190,.55)'; land.forEach(([la, lo]) => { const p = P(la, lo); if (p[2] > 0.05) ctx.fillRect(p[0] - 1.4, p[1] - 1.4, 2.8, 2.8); });
+      st.forEach(([la, lo], i) => { const p = P(la, lo); if (p[2] > 0.05) { ctx.fillStyle = 'rgba(34,211,238,' + (0.55 + 0.4 * Math.sin(Date.now() / 500 + i)).toFixed(2) + ')'; ctx.shadowColor = '#22D3EE'; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(p[0], p[1], 2.4, 0, 7); ctx.fill(); ctx.shadowBlur = 0; } });
+    };
+    draw(); if (REDUCED || !vis) return;
+    const f = () => { rot += 0.18; draw(); raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf);
+  }, [vis]);
+  return html`<div ref=${wr}><canvas ref=${cv} className="gl-canvas" style=${{ height: '19em', background: 'radial-gradient(circle at 50% 40%,#0b1b36,#040814)', border: '1px solid rgba(34,211,238,.25)' }} role="img" aria-label="Globo con emisoras de todo el mundo"></canvas></div>`;
+}
+function RadioScreen() {
+  const [c, setC] = useState(0); const [fl, setFl] = useState(true);
+  return html`<div className="sc"><${SH} title="Explorar"/>
+    <div className="row" style=${{ gap: '.6em', marginBottom: '.9em' }}><${Cap} cls="pd" ic="compass" style=${{ flex: 1, justifyContent: 'center', padding: '.9em' }}>Descubrir<//><${Cap} cls="pw" ic="radio" style=${{ flex: 1, justifyContent: 'center', padding: '.9em' }}>Radio<//></div>
+    <div style=${{ position: 'relative' }}><${Globe}/><span className="pd" style=${{ position: 'absolute', left: '.8em', top: '.8em', background: 'rgba(5,10,25,.8)' }}><${Icon} n="globe"/>542 · Mundo</span>
+      <span className="pd" style=${{ position: 'absolute', right: '.8em', bottom: '.8em', background: 'rgba(5,10,25,.8)', fontSize: '.9em' }}><i style=${{ width: '.6em', height: '.6em', borderRadius: '50%', background: '#34D399' }}></i>FLAC<i style=${{ width: '.6em', height: '.6em', borderRadius: '50%', background: '#22D3EE' }}></i>Live</span></div>
+    <div className="row" style=${{ gap: '.5em', margin: '.8em 0 .6em', overflow: 'hidden' }}>${['Mundo', 'México', 'EE.UU.', 'España'].map((l, k) => html`<button key=${l} onClick=${() => setC(k)} className=${c === k ? 'pw' : 'pd'} style=${{ borderRadius: '.9em', cursor: 'pointer' }}>${l}</button>`)}</div>
+    <div className="row" style=${{ gap: '.5em', overflow: 'hidden', marginBottom: '.7em' }}><button className="pc" onClick=${() => setFl(!fl)} aria-pressed=${fl} style=${{ opacity: fl ? 1 : .55, cursor: 'pointer' }}><${Icon} n="activity"/>FLAC</button><${Cap} ic="heart">Favoritas<//><${Cap}>Género<//></div>
+    <b style=${{ fontSize: '1.35em', fontWeight: 600 }}>Emisoras · ${['Mundo', 'México', 'EE.UU.', 'España'][c]}</b>
+    ${['Radio Costa — Principal', 'Radio Costa — Calma'].map(n => html`<div key=${n} className="row" style=${{ marginTop: '.8em' }}><span className="thumb" style=${{ width: '3.6em', height: '3.6em', background: '#171722' }}></span><div className="grow"><div className="ell" style=${{ fontSize: '1.1em' }}>${n}</div><div style=${{ color: '#5eead4', fontSize: '.92em' }}>USA • FLAC 960k</div></div><${Icon} n="heart"/></div>`)}
+    <${BN} a="Explorar"/></div>`;
+}
+
+function PodScreen() {
+  const [tb, setTb] = useState(0);
+  const top = [['Cuentos de Sobremesa', 'Estudio Brasa', 369, ['#F97316', '#DC2626']], ['Relatos del Faro', 'Voz de Costa', 676, ['#52525B', '#18181B']], ['La Hora Muerta', 'Dúo Cuarzo', 770, ['#22D3EE', '#2563EB']]];
+  return html`<div className="sc"><${SH} title=${tb ? 'Libros' : 'Podcasts'}/>
+    <div className="row" style=${{ gap: '.6em', marginBottom: '1em' }}><button className=${tb === 0 ? 'pw' : 'pd'} onClick=${() => setTb(0)} style=${{ flex: 1, justifyContent: 'center', padding: '.9em' }}><${Icon} n="podcast"/>Podcasts</button><button className=${tb === 1 ? 'pw' : 'pd'} onClick=${() => setTb(1)} style=${{ flex: 1, justifyContent: 'center', padding: '.9em' }}><${Icon} n="book"/>Libros</button><${Cap} style=${{ padding: '.8em' }}><${Icon} n="menu"/><//><${Cap} cls="pc" style=${{ padding: '.8em' }}><${Icon} n="rss"/><//></div>
+    <b style=${{ fontSize: '1.6em', fontWeight: 600, display: 'block', marginBottom: '.6em' }}>Destacados hoy</b>
+    <div className="cdk row" style=${{ gap: '1em', background: 'linear-gradient(130deg,rgba(15,52,80,.7),#101020)' }}><${Art} c=${['#F97316', '#DC2626']} s="9em" r="1em"/><div className="grow"><span className="pc" style=${{ background: 'rgba(45,212,191,.2)', border: 0 }}>Comedy</span><div style=${{ fontSize: '1.3em', fontWeight: 600, margin: '.4em 0 .1em' }}>Cuentos de Sobremesa</div><div className="dim">Estudio Brasa</div><div className="row" style=${{ marginTop: '.5em' }}><span className="pw" style=${{ flex: 1, justifyContent: 'center' }}><${Icon} n="play"/></span><span className="pd" style=${{ padding: '.6em' }}><${Icon} n="plus"/></span></div></div></div>
+    <div className="row" style=${{ margin: '1.2em 0 .6em' }}><b className="grow" style=${{ fontSize: '1.6em', fontWeight: 600 }}>Top del momento</b><span className="dim">Ranking</span></div>
+    ${top.map(([t, p, e, c], k) => html`<div key=${t} className="row" style=${{ marginBottom: '.8em' }}><b style=${{ color: '#22D3EE', fontSize: '1.4em', width: '.9em' }}>${k + 1}</b><${Art} c=${c} s="4.6em"/><div className="grow"><div className="ell" style=${{ fontSize: '1.15em' }}>${t}</div><div className="dim ell" style=${{ fontSize: '.92em' }}>${p} • ${e} ep.</div></div><span className="pd" style=${{ padding: '.6em', borderRadius: '50%' }}><${Icon} n="plus"/></span></div>`)}
+    <${BN} a="Podcasts"/></div>`;
+}
+
+function LibScreen() {
+  const [ch, setCh] = useState(0);
+  const items = [['2024 Recap', 'Importada desde YouTube Music', ['#7C3AED', '#0EA5E9'], null], ['Me gusta', '0 canciones que te gustan', ['#EC4899', '#9333EA'], 'thumb'], ['En este dispositivo', '70 escaneadas • Carpetas', ['#4338CA', '#3730A3'], 'phone'], ['Descargas', '70 canciones', ['#27272A', '#18181B'], 'check'], ['LexWave Wrapped Mensual', 'Tu resumen musical', ['#C026D3', '#7E22CE'], 'compass']];
+  return html`<div className="sc"><${SH} title="Biblioteca"/>
+    <div className="row" style=${{ gap: '.5em', overflow: 'hidden', marginBottom: '.8em' }}>${['Playlists', 'Canciones', 'Álbumes', 'Artistas'].map((l, k) => html`<button key=${l} onClick=${() => setCh(k)} className=${ch === k ? 'pw' : 'pd'} style=${{ borderRadius: '.9em', cursor: 'pointer' }}>${l}</button>`)}</div>
+    <div className="row dim" style=${{ justifyContent: 'space-between', marginBottom: '.9em' }}><span>Actividad reciente</span><${Icon} n="grid"/></div>
+    <div className="row" style=${{ marginBottom: '.9em' }}><${Icon} n="spark" style=${{ color: '#22D3EE' }}/><b className="grow" style=${{ fontSize: '1.4em', fontWeight: 600 }}>Listas inteligentes</b><${Cap} cls="pc">Ver<//></div>
+    <div className="row" style=${{ marginBottom: '.8em' }}><b className="grow" style=${{ fontSize: '1.4em', fontWeight: 600 }}>Tus playlists</b><${Cap} cls="pc" ic="download">Importar<//></div>
+    ${items.map(([t, s, c, ic]) => html`<div key=${t} className="row" style=${{ marginBottom: '.8em' }}><span className="thumb" style=${{ width: '4.4em', height: '4.4em', display: 'grid', placeItems: 'center', background: 'linear-gradient(135deg,' + c[0] + ',' + c[1] + ')' }}>${ic && html`<${Icon} n=${ic} className="i" />`}</span><div className="grow"><div className="ell" style=${{ fontSize: '1.12em' }}>${t}</div><div className="dim ell" style=${{ fontSize: '.9em' }}>${s}</div></div><${Icon} n="chevr"/></div>`)}
+    <span className="pw" style=${{ position: 'absolute', right: '1.2em', bottom: '6.6em', padding: '.9em 1.5em', boxShadow: '0 8px 30px rgba(0,0,0,.6)' }}><${Icon} n="plus"/>Nueva</span>
+    <${BN} a="Biblioteca"/></div>`;
+}
+const SCREEN = { player: Player, eq: EQScreen, home: HomeScreen, radio: RadioScreen, pod: PodScreen, lib: LibScreen };
+
+/* hero */
+function WaveField() {
+  let d = ''; for (let x = 0; x <= 2400; x += 20) d += (x ? 'L' : 'M') + x + ' ' + (80 + Math.sin(x / 600 * Math.PI * 2) * 34).toFixed(1);
+  let d2 = ''; for (let x = 0; x <= 2400; x += 20) d2 += (x ? 'L' : 'M') + x + ' ' + (80 + Math.sin(x / 300 * Math.PI * 2 + 1) * 18).toFixed(1);
+  return html`<div className="wavefield" aria-hidden="true"><svg viewBox="0 0 2400 160" preserveAspectRatio="none"><defs><linearGradient id="wfg" x1="0" x2="1"><stop offset="0" stopColor="#8B5CF6"/><stop offset=".5" stopColor="#3B82F6"/><stop offset="1" stopColor="#22D3EE"/></linearGradient></defs>
+    <path d=${d} fill="none" stroke="url(#wfg)" strokeWidth="2"/><path d=${d2} fill="none" stroke="url(#wfg)" strokeWidth="1" opacity=".6"/></svg></div>`;
+}
+function Hero({ openDl }) {
+  const [c, setC] = useState(['#8B5CF6', '#06B6D4']); const [hr, hv] = useInView({ threshold: .2 });
+  return html`<section id="inicio" className="hero"><${WaveField}/><div className="wrap hero-grid" style=${{ position: 'relative' }}>
+    <div style=${{ minWidth: 0 }}>
+      <${R}><span className="badge"><i className="dot"></i>En desarrollo · v7.5 Beta para Android (arm64)</span><//>
+      <h1 className=${'words ' + (hv ? 'in' : '')} ref=${hr}>${'El reproductor audiófilo que no muere'.split(' ').map((w, i) => html`<${React.Fragment} key=${i}><span className="wm"><span className="w" style=${{ '--i': i, '--b': '150ms' }}>${w}</span></span>${' '}<//>`)}
+        <span className="wm gl"><span className="w grad-t" style=${{ '--i': 6, '--b': '150ms' }}>cuando pierdes señal.</span></span></h1>
+      <${R} d=${250} className="tag">Tu música, tuya de verdad<//>
+      <${R} d=${320} as="p" className="sub">Calidad de estudio en 64 bits, mezclas tipo DJ sin pausas, streaming híbrido y control total de tus archivos locales. Gratis, sin anuncios, sin cuentas y 100% privado.<//>
+      <${R} d=${420} className="cta"><button className="btn btn-p" onClick=${openDl}><${Icon} n="download"/>Descargar APK v7.5 (22.79 MB)</button>
+        <a className="btn btn-s" href="#caracteristicas" onClick=${e => go('caracteristicas', e)}>Ver por qué suena mejor<${Icon} n="arrow"/></a><//>
+      <${R} d=${520} className="metrics">${DATA.metrics.map(m => html`<div className="metric" key=${m.l}><strong><${Count} to=${m.to} dec=${m.dec || 0} from=${m.from || 0} suf=${m.suf}/></strong><span>${m.l}</span></div>`)}<//>
+    </div>
+    <${R} dir="s" d=${200} className="visual" style=${{ '--c1': c[0], '--c2': c[1] }}>
+      <div className="halo"></div><span className="pchip a"><span className="mute">Cruce DJ</span><b>0 ms</b></span><span className="pchip b"><span className="mute">Ruta de señal</span><b>USB-C Bit-Perfect</b></span>
+      <div className="tilt"><div className="fl"><${PhoneFrame}><${Player} onTrack=${setC}/><//></div></div>
+    <//>
+  </div></section>`;
+}
+
+/* showcase interactivo */
+function Showcase() {
+  const [k, setK] = useState(0); const S = DATA.screens; const Cmp = SCREEN[S[k].id];
+  return html`<section id="interfaz" className="sec"><div className="wrap">
+    <${Head} eyebrow="Interfaz real a 120 Hz" title="Conoce la interfaz real a 120 Hz" sub="Seis pantallas de la app, con la misma jerarquía y atmósfera. Toca los controles dentro del teléfono: responden."/>
+    <div className="show"><div className="shtabs" role="tablist" aria-label="Pantallas de la app">${S.map((s, i) => html`<${R} key=${s.id} d=${i * 70} dir="l"><button role="tab" aria-selected=${k === i} className=${'shtab' + (k === i ? ' on' : '')} onClick=${() => setK(i)} style=${{ width: '100%' }}>
+      <span className="ico"><${Icon} n=${s.ic}/></span><span><h3>${s.t}${s.star && html`<span className="chip cy">Destacada</span>`}</h3><p>${s.d}</p></span></button><//>`)}</div>
+      <${R} dir="r" className="vis"><div style=${{ position: 'relative' }}><${PhoneFrame}><${Cmp} key=${S[k].id}/><//></div><//></div>
+  </div></section>`;
+}
+
+/* =====================================================================
+   PILARES, ARMAS LETALES Y SIMULADORES
+   ===================================================================== */
+const Chips = ({ items, cls = '' }) => html`<div className="chips">${items.map(c => html`<span key=${c} className=${'chip ' + cls}>${c}</span>`)}</div>`;
+const Bul = ({ items }) => html`<ul className="bul">${items.map(b => html`<li key=${b}>${b}</li>`)}</ul>`;
+
+function Pillars() {
+  return html`<div className="grid3">${DATA.pillars.map((p, i) => html`<${R} key=${p.t} d=${i * 110}><div className="card spot pil" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n=${p.ic}/></span><h3>${p.t}</h3><p>${p.p}</p></div><//>`)}</div>`;
+}
+
+/* DSP: compensacion ISO 226 ilustrativa */
+function IsoSim() {
+  const [vol, setVol] = useState(25); const G = 11 * Math.pow(1 - vol / 100, 1.6);
+  const X = f => 44 + (Math.log10(f) - Math.log10(20)) / 3 * 456, Y = g => 190 - g / 12 * 172; let d = '';
+  for (let i = 0; i <= 80; i++) { const f = 20 * Math.pow(1000, i / 80); d += (i ? 'L' : 'M') + X(f).toFixed(1) + ' ' + Y(G / (1 + Math.pow(f / 180, 2))).toFixed(1); }
+  return html`<div className="sim"><h4>Compensación de graves por volumen <span className="chip">Ilustrativo</span></h4>
+    <svg viewBox="0 0 520 215" role="img" aria-label="Curva de compensación de graves"><defs><linearGradient id="isog" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#8B5CF6" stopOpacity=".5"/><stop offset="1" stopColor="#8B5CF6" stopOpacity="0"/></linearGradient></defs>
+      ${[0, 3, 6, 9, 12].map(g => html`<g key=${g}><line x1="44" x2="500" y1=${Y(g)} y2=${Y(g)} stroke="rgba(255,255,255,.08)"/><text x="38" y=${Y(g) + 4} textAnchor="end">+${g}</text></g>`)}
+      ${[[20, '20 Hz'], [100, '100'], [1000, '1 kHz'], [10000, '10 kHz'], [20000, '20 kHz']].map(([f, l]) => html`<text key=${l} x=${X(f)} y="208" textAnchor="middle">${l}</text>`)}
+      <path d=${d + 'L500 190L44 190Z'} fill="url(#isog)"/><path d=${d} fill="none" stroke="#A78BFA" strokeWidth="2.5" strokeLinecap="round" style=${{ transition: 'd .2s' }}/><text x="46" y="12">dB</text></svg>
+    <div style=${{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}><label htmlFor="iso-vol" style=${{ fontWeight: 500 }}>Volumen</label>
+      <input id="iso-vol" className="rng" type="range" min="0" max="100" value=${vol} onChange=${e => setVol(+e.target.value)} style=${{ flex: 1, minWidth: 140, margin: 0, height: 8 }}/>
+      <span className="chip vi" style=${{ minWidth: 120, justifyContent: 'center' }}>+${(G * .9).toFixed(1)} dB a 60 Hz</span></div>
+    <p className="note">Forma ilustrativa. La compensación real sigue ISO 226:2023 y depende de tu nivel de escucha.</p></div>`;
+}
+
+/* DJ Automix */
+const TRN = [
+  { id: 'bass', n: 'Bass-Swap con beatmatch', dur: '9 a 14 s', secs: 12, xl: 'Graves de la pista entrante', d: 'Las dos pistas se alinean a tempo. En el punto exacto del compás los graves de la pista saliente se cortan y entran los de la nueva, sin que se pisen.',
+    A: t => 1 - smooth((t - .35) / .5), B: t => smooth((t - .15) / .5), X: t => smooth((t - .48) / .04) },
+  { id: 'echo', n: 'Echo-Out Drop', dur: '~3 s', secs: 3, xl: 'Eco de la pista saliente', d: 'La pista saliente se apaga con un eco que se desvanece y la nueva entra de golpe en el drop. Sirve para cortar rápido entre temas de energía distinta.',
+    A: t => clamp(Math.exp(-4.5 * t) + .2 * Math.max(0, Math.sin(t * Math.PI * 6)) * Math.exp(-2.5 * t), 0, 1), B: t => smooth((t - .55) / .08), X: t => .6 * Math.max(0, Math.sin(t * Math.PI * 6)) * Math.exp(-2.5 * t) },
+  { id: 'bridge', n: 'Puente Creativo Súper DJ', dur: '8 a 11 s', secs: 9.5, xl: 'Filtro y reverb', d: 'Un puente más largo: filtros y reverb suavizan la salida mientras la pista nueva entra. Útil entre géneros muy distintos.',
+    A: t => 1 - smooth((t - .15) / .6), B: t => smooth((t - .35) / .55), X: t => Math.pow(Math.sin(Math.PI * t), 2) }
+];
+function DJSim() {
+  const [k, setK] = useState(0); const [ref, vis] = useInView({ threshold: .1 }, false); const T = TRN[k]; const t = useLoop(T.secs * 450, vis);
+  const X = u => 40 + u * 465, Y = v => 170 - v * 156; const path = f => { let d = ''; for (let i = 0; i <= 90; i++) { const u = i / 90; d += (i ? 'L' : 'M') + X(u).toFixed(1) + ' ' + Y(f(u)).toFixed(1); } return d; };
+  const lv = f => Math.round(f(t) * 100);
+  return html`<div className="sim" ref=${ref}><h4>Selector de transición</h4>
+    <div className="seg" role="tablist" aria-label="Transiciones">${TRN.map((x, i) => html`<button key=${x.id} role="tab" aria-selected=${k === i} className=${k === i ? 'on' : ''} onClick=${() => setK(i)}>${x.n}</button>`)}</div>
+    <svg viewBox="0 0 520 200" role="img" aria-label=${'Curvas de volumen de ' + T.n}>
+      ${[0, .5, 1].map(v => html`<g key=${v}><line x1="40" x2="505" y1=${Y(v)} y2=${Y(v)} stroke="rgba(255,255,255,.08)"/><text x="34" y=${Y(v) + 4} textAnchor="end">${v * 100}%</text></g>`)}
+      ${[0, .5, 1].map(u => html`<text key=${u} x=${X(u)} y="192" textAnchor=${u === 0 ? 'start' : u === 1 ? 'end' : 'middle'}>${(u * T.secs).toFixed(u === 0 || T.secs % 2 === 0 ? 0 : 1)} s</text>`)}
+      <g key=${T.id}><path d=${path(T.A)} pathLength="1" fill="none" stroke="#A78BFA" strokeWidth="3" strokeLinecap="round" strokeDasharray="1" style=${{ animation: 'draw 1s ease forwards' }}/>
+        <path d=${path(T.B)} pathLength="1" fill="none" stroke="#22D3EE" strokeWidth="3" strokeLinecap="round" strokeDasharray="1" style=${{ animation: 'draw 1s .15s ease forwards', strokeDashoffset: 1 }}/>
+        <path d=${path(T.X)} fill="none" stroke="#fff" strokeWidth="1.6" strokeDasharray="5 5" opacity=".7"/></g>
+      <line x1=${X(t)} x2=${X(t)} y1="10" y2="172" stroke="#fff" strokeWidth="1.5" opacity=".8"/><circle cx=${X(t)} cy=${Y(T.B(t))} r="4.5" fill="#22D3EE"/><circle cx=${X(t)} cy=${Y(T.A(t))} r="4.5" fill="#A78BFA"/></svg>
+    <div style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 10 }}>
+      ${[['deck0', 'Saliente', '#A78BFA', T.A], ['deck1', 'Entrante', '#22D3EE', T.B]].map(([n, l, c, f]) => html`<div key=${n} style=${{ padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 14 }}><div style=${{ display: 'flex', justifyContent: 'space-between', fontSize: '.8rem' }}><b>${n}</b><span className="mute">${l} · RMS ${lv(f)}%</span></div><div style=${{ height: 6, background: 'rgba(255,255,255,.08)', borderRadius: 9, marginTop: 8, overflow: 'hidden' }}><i style=${{ display: 'block', height: '100%', width: lv(f) + '%', background: c }}></i></div></div>`)}</div>
+    <div className="chips"><span className="chip vi">Duración ${T.dur}</span><span className="chip">Línea punteada: ${T.xl}</span><span className="chip cy">Sincronizado con Sleep Timer</span></div>
+    <p style=${{ color: '#cbd5e1' }}>${T.d}</p></div>`;
+}
+
+/* Hibrido */
+const SRC = [
+  { id: 'local', ic: 'folder', n: 'Archivos locales', s: 'FLAC, ALAC, MP3, WAV y Opus' }, { id: 'stream', ic: 'wifi', n: 'Streaming gratis resiliente', s: 'Opus 160 kbps' },
+  { id: 'server', ic: 'server', n: 'Servidor propio', s: 'Navidrome / OpenSubsonic · AES-256-GCM en Android Keystore' }, { id: 'arch', ic: 'archive', n: 'Internet Archive', s: 'Conciertos y FLAC público con pre-escucha' }];
+const QUE = [['Cauce nocturno', 'local', 'FLAC'], ['Costa sin ruido', 'stream', 'OPUS 160'], ['Directo en vivo, 1987', 'arch', 'FLAC'], ['Marea de cobre', 'server', 'FLAC'], ['Ruta 12 en vacío', 'local', 'MP3'], ['Eco de invierno', 'stream', 'OPUS 160'], ['Sesión abierta', 'arch', 'FLAC'], ['Camino largo', 'server', 'ALAC']];
+function HybridSim() {
+  const [on, setOn] = useState({ local: 1, stream: 1, server: 1, arch: 1 }); const [url, setUrl] = useState('');
+  const det = (() => { const u = url.toLowerCase(); if (!u.trim()) return ''; if (u.includes('spotify')) return 'Spotify'; if (u.includes('music.youtube') || u.includes('youtube')) return 'YouTube Music'; if (u.includes('deezer')) return 'Deezer'; if (u.includes('apple')) return 'Apple Music'; if (u.endsWith('.m3u')) return 'archivo .m3u'; if (u.endsWith('.csv')) return 'archivo .csv'; return '?'; })();
+  const q = QUE.filter(r => on[r[1]]);
+  return html`<div className="sim"><h4>Una sola cola, cuatro fuentes <span className="chip">Ejemplo</span></h4>
+    <div className="pg two"><div style=${{ display: 'grid', gap: 8 }}>${SRC.map(s => html`<button key=${s.id} className=${'src' + (on[s.id] ? ' on' : '')} aria-pressed=${!!on[s.id]} onClick=${() => setOn({ ...on, [s.id]: on[s.id] ? 0 : 1 })}><span className="ico" style=${{ width: 38, height: 38, borderRadius: 12 }}><${Icon} n=${s.ic}/></span><span><b>${s.n}</b><small>${s.s}</small></span></button>`)}</div>
+      <div style=${{ display: 'grid', gap: 6, alignContent: 'start' }}>${q.length ? q.map(r => html`<div className="q" key=${r[0]}><${Icon} n="music"/><span>${r[0]}</span><span className="chip tg">${SRC.find(s => s.id === r[1]).n.split(' ')[0]} · ${r[2]}</span></div>`) : html`<p className="note">Activa al menos una fuente para ver la cola.</p>`}</div></div>
+    <div className="fld" style=${{ margin: 0 }}><label htmlFor="imp">Importar playlist (simulación)</label><input id="imp" className="inp" value=${url} onChange=${e => setUrl(e.target.value)} placeholder="Pega un enlace de Spotify, YouTube Music, Deezer o Apple Music, o un .m3u / .csv"/>
+      ${det && html`<span className=${'chip ' + (det === '?' ? '' : 'cy')} style=${{ justifySelf: 'start' }} role="status">${det === '?' ? 'No reconozco ese enlace todavía' : 'Detectado: ' + det + '. Se importaría como playlist local'}</span>`}</div>
+    <${Chips} items=${['Podcasts', 'Radio global en FLAC', '12 secciones', 'Acciones por lote', 'Auto-descarga tras 3 repeticiones', 'TagLib', 'Borrado físico verificado']}/></div>`;
+}
+
+/* Ruta de senal */
+const NODES = [['folder', 'Fuente', 'Archivos locales, streaming, tu servidor o Internet Archive.'], ['cpu', 'Decodificador', 'Decodifica FLAC, ALAC, MP3, WAV u Opus y lo pasa al motor DSP de 64 bits.'],
+  ['sliders', 'EQ / AutoEQ', 'Aplica el perfil de tu audífono (125+ offline) o tu ecualizador paramétrico.'], ['activity', 'ISO 226', 'Compensa los graves cuando escuchas a bajo volumen.'],
+  ['bars', 'Preamp', 'Auto-Preamp con EBU R128 / ReplayGain para no pasarte de nivel.'], ['shield', 'Limitador True-Peak', '-0.50 dBTP con THD+N menor a 0.15%, para subir graves sin saturar.'], ['usb', 'Salida', '']];
+function SignalPath() {
+  const [bp, setBp] = useState(false); const [sel, setSel] = useState(0); const [ref, vis] = useInView({ threshold: .2 });
+  const list = bp ? [0, 1, 6] : [0, 1, 2, 3, 4, 5, 6]; const info = i => i === 6 ? (bp ? 'USB-C Bit-Perfect: el audio llega al DAC sin procesar, tal como está en el archivo (Android 14+).' : 'Salida por LDAC (o la que uses). Pasa por todo el procesamiento anterior.') : NODES[i][2];
+  const cur = list.includes(sel) ? sel : 0;
+  return html`<div className="sim" ref=${ref}><h4>Ruta de señal en vivo</h4>
+    <button className="sw" role="switch" aria-checked=${bp} onClick=${() => setBp(!bp)}><i></i><span>Modo USB-C Bit-Perfect</span></button>
+    <div className="sp" key=${String(bp) + vis}>${list.map((n, i) => html`<${React.Fragment} key=${n}>${i > 0 && html`<span className="lk"></span>`}<button className=${'nd' + (cur === n ? ' sel' : '')} style=${{ '--i': i, background: undefined }} onClick=${() => setSel(n)}><${Icon} n=${n === 6 ? (bp ? 'usb' : 'wifi') : NODES[n][0]}/><b>${n === 6 ? (bp ? 'USB-C Bit-Perfect' : 'Salida LDAC') : NODES[n][1]}</b></button><//>`)}</div>
+    <div className="verdict" role="status"><${Icon} n="info" /><span>${info(cur)}${bp ? ' EQ, ISO 226, Preamp y limitador quedan fuera de la ruta.' : ''}</span></div></div>`;
+}
+
+/* Detector de FLAC falso */
+function FlacSim() {
+  const [m, setM] = useState('cmp'); const X = f => 44 + f / 22 * 456, Y = db => 14 + (-db) / 120 * 160;
+  const sp = kind => { let d = ''; for (let i = 0; i <= 160; i++) { const f = i / 160 * 22; let db = -26 - 2.1 * f + noise(i * 7.1 + (kind ? 3 : 0)) * 9;
+    if (kind && f > 16) { const k = Math.min(1, (f - 16) / .5); db = db * (1 - k) + (-106 + noise(i * 13) * 4) * k; } else if (!kind && f > 20) db -= (f - 20) * 6;
+    d += (i ? 'L' : 'M') + X(f).toFixed(1) + ' ' + Y(db).toFixed(1); } return d; };
+  const show = { real: m !== 'fake', fake: m !== 'real' };
+  return html`<div className="sim"><h4>Detector de FLAC falso <span className="chip">FFT 4096 · Blackman-Harris</span></h4>
+    <div className="seg" role="tablist" aria-label="Archivo">${[['cmp', 'Comparar'], ['real', 'FLAC real'], ['fake', 'MP3 inflado']].map(([id, l]) => html`<button key=${id} role="tab" aria-selected=${m === id} className=${m === id ? 'on' : ''} onClick=${() => setM(id)}>${l}</button>`)}</div>
+    <svg viewBox="0 0 520 215" role="img" aria-label="Espectro de frecuencias">
+      ${[0, -40, -80, -120].map(db => html`<g key=${db}><line x1="44" x2="500" y1=${Y(db)} y2=${Y(db)} stroke="rgba(255,255,255,.08)"/><text x="38" y=${Y(db) + 4} textAnchor="end">${db}</text></g>`)}
+      ${[0, 4, 8, 12, 16, 20].map(f => html`<text key=${f} x=${X(f)} y="208" textAnchor="middle">${f} kHz</text>`)}
+      ${show.real && html`<path key=${'r' + m} d=${sp(0)} pathLength="1" fill="none" stroke="#22D3EE" strokeWidth="1.8" strokeDasharray="1" style=${{ animation: 'draw 1.6s ease forwards' }}/>`}
+      ${show.fake && html`<path key=${'f' + m} d=${sp(1)} pathLength="1" fill="none" stroke="#FBBF24" strokeWidth="1.8" strokeDasharray="1" style=${{ animation: 'draw 1.6s .2s ease forwards' }}/>`}
+      <line x1=${X(16)} x2=${X(16)} y1="14" y2="174" stroke="#fff" strokeDasharray="4 4" opacity=".55"/><text x=${X(16) + 6} y="26" style=${{ fill: '#fff' }}>~16 kHz</text></svg>
+    <div className="chips">${show.real && html`<span className="chip cy">Cian: FLAC real</span>`}${show.fake && html`<span className="chip" style=${{ borderColor: 'rgba(251,191,36,.55)', color: 'var(--warn)' }}>Ámbar: MP3 inflado</span>`}</div>
+    <div className=${'verdict ' + (m === 'fake' ? 'bad' : m === 'real' ? 'ok' : '')} role="status"><${Icon} n=${m === 'fake' ? 'alert' : 'check'}/><span>${m === 'fake' ? 'Posible FLAC falso: el contenido se corta de golpe en ~16 kHz, el sello de un MP3 convertido.' : m === 'real' ? 'FLAC real: la energía baja de forma suave y llega hasta cerca de 22 kHz.' : 'Compara los dos espectros. Un archivo Hi-Res verdadero no se corta de golpe a mitad del rango.'}</span></div></div>`;
+}
+
+/* Detalles */
+function Karaoke() {
+  const [ref, vis] = useInView({ threshold: .1 }, false); const t = useLoop(5000, vis, 900); const [cd, setCd] = useState(1); const [fine, setFine] = useState(0);
+  const C = [['Juego', 80], ['LDAC', 180], ['SBC', 220]]; const comp = C[cd][1] + Math.round(fine * 1000); const W = 'Cada señal vuelve a tus manos'.split(' ');
+  const pos = clamp(t + comp / 5000, 0, 1) * W.length;
+  return html`<div className="sim" ref=${ref}><h4>Karaoke a 120 Hz <span className="chip">Palabra por palabra</span></h4>
+    <p className="klyr" aria-label=${W.join(' ')}>${W.map((w, i) => html`<${React.Fragment} key=${i}><span style=${{ '--f': clamp(pos - i, 0, 1) * 100 + '%' }}>${w}</span>${' '}<//>`)}</p>
+    <div style=${{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}><div className="seg" role="group" aria-label="Códec Bluetooth">${C.map(([n, ms], i) => html`<button key=${n} className=${cd === i ? 'on' : ''} onClick=${() => setCd(i)}>${n} ${ms} ms</button>`)}</div>
+      <div className="seg" role="group" aria-label="Ajuste fino"><button aria-label="Restar 0.1 segundos" onClick=${() => setFine(Math.max(-.5, +(fine - .1).toFixed(1)))}>-0.1 s</button><button className="on" style=${{ minWidth: 70, cursor: 'default' }}>${fine > 0 ? '+' : ''}${fine.toFixed(1)} s</button><button aria-label="Sumar 0.1 segundos" onClick=${() => setFine(Math.min(.5, +(fine + .1).toFixed(1)))}>+0.1 s</button></div></div>
+    <p className="note">La letra se adelanta <b style=${{ color: '#fff' }}>${comp} ms</b> para caer justo sobre el audio, que llega con retraso por Bluetooth.</p></div>`;
+}
+function Details() {
+  const [s, setS] = useState(0); useEffect(() => { const id = setInterval(() => setS(x => (x + 1) % 7), 1500); return () => clearInterval(id); }, []);
+  return html`<div style=${{ display: 'grid', gap: 18 }}><${Karaoke}/>
+    <div className="pg two"><div className="sim"><h4>LexWave Wrapped mensual</h4><div className="stories" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(i => html`<i key=${i} style=${{ '--f': s > i ? 1 : 0 }}></i>`)}</div><p className="note">6 Stories exportables a PNG, calculadas en tu teléfono.</p>
+        <${Chips} items=${['Daily Mixes', 'Ritmos: Energía vs. Noche', 'No repite las últimas 12', 'Anti-audios largos (>12 min)', 'Dislike atómico']}/></div>
+      <div className="sim"><h4>Android Auto y Widgets AMOLED</h4>
+        <div className="wg"><span className="thumb" style=${{ '--c1': '#8B5CF6', '--c2': '#06B6D4' }}></span><div style=${{ flex: 1, minWidth: 0, fontSize: '.85rem' }}><b>Cauce nocturno</b><div className="mute">Widget 4x1</div></div><${Icon} n="play"/></div>
+        <div className="wg big"><div style=${{ display: 'flex', gap: 10, alignItems: 'center' }}><span className="thumb" style=${{ width: 56, height: 56, '--c1': '#EC4899', '--c2': '#8B5CF6' }}></span><div style=${{ fontSize: '.85rem' }}><b>Costa sin ruido</b><div className="mute">Widget 4x2</div></div></div><div style=${{ height: 5, borderRadius: 9, background: 'rgba(255,255,255,.14)' }}><i style=${{ display: 'block', width: '42%', height: '100%', background: '#fff', borderRadius: 9 }}></i></div></div></div></div></div>`;
+}
+
+/* Armas */
+function Weapons() {
+  const [k, setK] = useState(0); const W = DATA.weapons; const w = W[k];
+  useEffect(() => { const f = e => setK(e.detail); addEventListener('lw-tab', f); return () => removeEventListener('lw-tab', f); }, []);
+  const key = e => { if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); setK((k + 1) % W.length); } if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); setK((k + W.length - 1) % W.length); } };
+  return html`<div className="weap" id="armas">
+    <${R} dir="l"><div className="tabs" role="tablist" aria-label="Armas letales" onKeyDown=${key}>${W.map((x, i) => html`<button key=${x.id} role="tab" aria-selected=${k === i} tabIndex=${k === i ? 0 : -1} className=${'tab' + (k === i ? ' on' : '')} onClick=${() => setK(i)}><span className="ico"><${Icon} n=${x.ic}/></span><span>${x.short}</span></button>`)}</div><//>
+    <${R} dir="r" className="panel"><div className="card" key=${w.id} style=${{ animation: 'paneIn .55s both' }}><div className="pane"><h3>${w.t}</h3>
+      ${w.id === 'dsp' && html`<div className="pg two"><div style=${{ display: 'grid', gap: 16, alignContent: 'start' }}><${Bul} items=${w.b}/><${Chips} items=${w.chips}/></div><${IsoSim}/></div>`}
+      ${w.id === 'dj' && html`<${Bul} items=${w.b}/><${DJSim}/>`}
+      ${w.id === 'hyb' && html`<${Bul} items=${w.b}/><${HybridSim}/>`}
+      ${w.id === 'tr' && html`<${Bul} items=${w.b}/><${SignalPath}/><${FlacSim}/>`}
+      ${w.id === 'det' && html`<${Bul} items=${w.b}/><${Details}/>`}</div></div><//></div>`;
+}
+function Features() {
+  return html`<section id="caracteristicas" className="sec"><div className="wrap">
+    <${Head} eyebrow="Características" title="Tres pilares y cinco armas letales" sub="Cada función existe para resolver una molestia real. Toca los simuladores: lo que ves es cómo piensa el motor."/>
+    <${Pillars}/><${Weapons}/></div></section>`;
+}
+
+/* =====================================================================
+   COMPARATIVA, HISTORIA, ECOSISTEMA, DESCARGA, CONTACTO, FOOTER
+   ===================================================================== */
+function Compare() {
+  const [full, setFull] = useState(false); const [ref, v] = useInView(); const C = DATA.cmp;
+  const nLex = C.filter(r => r.w === 'lex').length, nTie = C.filter(r => r.w === 'tie').length, nOth = C.length - nLex - nTie;
+  return html`<section id="comparativa" className="sec"><div className="wrap">
+    <${Head} eyebrow="Transparencia radical" title="Comparativa honesta y hoja de ruta" sub="Sin maquillar la realidad: dónde arrasa LexWave hoy y dónde todavía nos falta crecer."/>
+    <${R}><div className="seg-w"><div className="seg" role="tablist" aria-label="Vista"><button role="tab" aria-selected=${!full} className=${!full ? 'on' : ''} onClick=${() => setFull(false)}>¿Dónde gana LexWave?</button><button role="tab" aria-selected=${full} className=${full ? 'on' : ''} onClick=${() => setFull(true)}>Comparativa completa (${C.length})</button></div>
+      <div ref=${ref} className=${v ? 'in' : ''} style=${{ flex: '1 1 320px', maxWidth: 520 }}><div className="tally" role="img" aria-label=${'LexWave gana ' + nLex + ', empate ' + nTie + ', ganan otros ' + nOth}>
+        <i style=${{ flex: nLex, background: 'var(--grad)' }}></i><i style=${{ flex: nTie, background: 'var(--warn)' }}></i><i style=${{ flex: nOth, background: '#475569' }}></i></div>
+        <div className="tleg"><span><b>${nLex}</b> gana LexWave</span><span><b>${nTie}</b> empate</span><span><b>${nOth}</b> ganan otros</span></div></div></div><//>
+    ${!full ? html`<div className="grid3" key="sum">${C.filter(r => r.w === 'lex').map((r, i) => html`<${R} key=${r.k} d=${i * 100}><div className="card spot winc" onPointerMove=${spot} style=${{ height: '100%' }}><span className="win lex" style=${{ justifySelf: 'start' }}>Gana LexWave</span><h3>${r.k}</h3><p style=${{ color: '#cbd5e1' }}>${r.lex}</p><p className="note">Líderes legales: ${r.leg}<br/>Open-source: ${r.os}</p></div><//>`)}</div>
+      <${R} className="note" style=${{ marginTop: 18 }}>Estas son las 4 categorías donde LexWave gana hoy. Las otras 7 están en la comparativa completa, incluidas las que perdemos.<//>`
+    : html`<${R} key="full"><div className="cmp" tabIndex="0" role="region" aria-label="Tabla comparativa"><table><thead><tr><th>Categoría</th><th>LexWave v7.5</th><th>Líderes legales</th><th>Open-source (Metrolist y similares)</th><th>¿Quién gana hoy?</th></tr></thead><tbody>
+      ${C.map(r => html`<tr key=${r.k}><td>${r.k}</td><td className="lx">${r.lex}</td><td>${r.leg}</td><td>${r.os}</td><td><span className=${'win ' + (r.w === 'lex' ? 'lex' : r.w === 'tie' ? 'tie' : '')}>${DATA.winLabel[r.w]}</span></td></tr>`)}</tbody></table></div><//>`}
+    <div className="two" style=${{ marginTop: 28 }}>
+      <${R} dir="l"><div className="card" style=${{ height: '100%' }}><span className="ico" style=${{ color: 'var(--warn)' }}><${Icon} n="alert"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Límites actuales</h3><p className="mute" style=${{ marginTop: 6 }}>Honestidad ante todo.</p><ul className="lst">${DATA.limits.map(l => html`<li key=${l}><${Icon} n="alert"/>${l}</li>`)}</ul></div><//>
+      <${R} dir="r" id="hoja-de-ruta"><div className="card" style=${{ height: '100%' }}><span className="ico"><${Icon} n="clock"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Hoja de ruta</h3><p className="mute" style=${{ marginTop: 6 }}>Lo que viene.</p><ul className="road">${DATA.roadmap.map(l => html`<li key=${l}>${l}</li>`)}</ul></div><//></div>
+  </div></section>`;
+}
+
+function About() {
+  let d = ''; for (let x = 0; x <= 600; x += 3) { const u = x / 600; let y = 0;
+    if (u < .28) y = clamp(Math.sin(u * 80) * 2.4, -1, 1) * 38 + noise(x) * 4; else if (u < .55) y = noise(x * 1.3) * 2; else y = Math.sin(u * 60) * (12 + (u - .55) / .45 * 34);
+    d += (x ? 'L' : 'M') + x + ' ' + (62 - y).toFixed(1); }
+  return html`<section id="quienes-somos" className="sec"><div className="wrap">
+    <${Head} eyebrow="Quiénes somos" title="Cómo nació LexWave"/>
+    <div className="story"><div>
+      <${R} as="p">LexWave nació en el peor escenario posible para alguien que ama la música: <b>dos horas atrapado en un camión lleno</b>, con un calor insoportable, sin datos móviles y sin biblioteca descargada.<//>
+      <${R} as="p" d=${80}>En el teléfono solo había una canción, saturada, que lastimaba el oído.<//>
+      <${R} as="p" d=${160}>De ese coraje nació una obsesión: <b>no volver a depender de apps pesadas que mueren sin señal</b> ni conformarse con audio mediocre.<//>
+      <${R} as="p" d=${240}>Lo que empezó como un reproductor Android 100% offline escaló hasta convertirse en un proyecto audiófilo completo.<//></div>
+      <${R} dir="r" className="card sig"><svg viewBox="0 0 600 124" role="img" aria-label="Una señal saturada, luego silencio, luego una onda limpia"><defs><linearGradient id="sgl" x1="0" x2="1"><stop offset="0" stopColor="#FBBF24"/><stop offset=".3" stopColor="#64748B"/><stop offset=".55" stopColor="#8B5CF6"/><stop offset="1" stopColor="#22D3EE"/></linearGradient></defs>
+        <path className="ln" d=${d} pathLength="1" stroke="url(#sgl)" fill="none"/></svg>
+        <div className="cap"><span>Canción saturada</span><span>Sin datos</span><span>LexWave</span></div></${R}>
+    </div>
+    <div className="mvv" id="mision">
+      <${R}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="locate"/></span><h3>Misión</h3><p className="mute">Devolverle al oyente el control absoluto sobre su música y la fidelidad real de su audio, combinando ingeniería de nivel estudio con una experiencia offline-first libre de anuncios, suscripciones abusivas y rastreo.</p></div><//>
+      <${R} d=${120}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="globe"/></span><h3>Visión</h3><p className="mute">Consolidar a LexWave como el referente independiente de audio híbrido en Android: una plataforma abierta, transparente y diseñada a partir de problemas reales, donde el usuario siempre es dueño de su biblioteca y de su sonido.</p></div><//>
+      <${R} d=${240} style=${{ gridColumn: '1 / -1' }}><div className="card"><span className="ico"><${Icon} n="spark"/></span><h3>Valores</h3><div className="vals" style=${{ marginTop: 14 }}>${DATA.values.map(([t, p]) => html`<div key=${t}><h4>${t}</h4><p>${p}</p></div>`)}</div></div><//>
+    </div></div></section>`;
+}
+
+function Ecosystem() {
+  return html`<section id="ecosistema" className="sec"><div className="wrap">
+    <${Head} eyebrow="Ecosistema de proyectos independientes" title="Un ecosistema nacido de molestias reales y curiosidad sin freno" sub="Ninguno de estos proyectos nació para rellenar un currículum, sino para resolver frustraciones concretas o empujar límites técnicos propios."/>
+    <${R} className="eco"><span className="hub"></span>${DATA.eco.map((e, i) => html`<${R} key=${e.n} d=${i * 120} dir=${i % 2 ? 'r' : 'l'}><article className=${'card spot ec' + (e.main ? ' main' : '')} onPointerMove=${spot} style=${{ height: '100%' }}>
+      <div className="top"><span className="ico"><${Icon} n=${e.ic}/></span><div><h3>${e.n}</h3><span className="mute" style=${{ fontSize: '.85rem' }}>${e.kind}</span></div></div>
+      <div className="chips"><span className=${'chip ' + (e.main ? 'cy' : 'vi')}>${e.tag}</span>${e.st && html`<span className="chip cy">${e.st}</span>`}</div>
+      <p style=${{ color: '#cbd5e1' }}>${e.p}</p><${Chips} items=${e.chips}/></article><//>`)}<//>
+  </div></section>`;
+}
+
+function Changelog() {
+  const [open, setOpen] = useState(0); const [ref, v] = useInView({ threshold: .1 });
+  return html`<ol className=${'cl' + (v ? ' in' : '')} ref=${ref}>${DATA.changelog.map((c, i) => html`<li key=${c.v} className=${'cl-i' + (open === i ? ' open' : '')}>
+    <button className="cl-h" aria-expanded=${open === i} onClick=${() => setOpen(open === i ? -1 : i)}><span className="ver">v${c.v}</span><span className="ttl">${c.t}</span><${Icon} n="chev"/></button>
+    <div className="cl-b"><div className="cl-bi"><div>${c.c.length ? html`<${Chips} items=${c.c}/>` : html`<span className="note">Navegación y colas estrictas.</span>`}</div></div></div></li>`)}</ol>`;
+}
+function Download({ openDl }) {
+  const A = DATA.app;
+  return html`<section id="descargar" className="sec" style=${{ paddingTop: 20 }}><div className="wrap"><${R} dir="s"><div className="dl">
+    <div><span className="badge"><i className="dot"></i>v${A.version} · En desarrollo activo (Preview pública)</span><h2>Descárganos</h2>
+      <p className="mute">Estado actual: <b style=${{ color: '#fff' }}>v${A.version}, en desarrollo activo.</b> Pruébala, rómpela y cuéntanos qué encontraste.</p>
+      <dl className="spec"><div><dt>Peso</dt><dd>${A.size}</dd></div><div><dt>Requisitos</dt><dd>${A.android} · Arquitectura 64-bit (${A.arch})</dd></div><div><dt>Stack</dt><dd>${A.stack}</dd></div><div><dt>Privacidad</dt><dd>${A.privacy}</dd></div></dl>
+      <button className="btn btn-p" onClick=${openDl}><${Icon} n="download"/>Descargar LexWave v${A.version} (.apk)</button></div>
+    <div><h3 style=${{ fontSize: '1.3rem', marginBottom: 16 }}>Evolución (changelog)</h3><${Changelog}/></div></div><//></div></section>`;
+}
+
+function CopyRow({ ic, label, val }) {
+  const [ok, setOk] = useState(false);
+  const cp = () => { const done = () => { setOk(true); setTimeout(() => setOk(false), 1600); }; try { navigator.clipboard.writeText(val).then(done).catch(() => {}); } catch (_) {} };
+  return html`<div className="copy"><span className="ico"><${Icon} n=${ic}/></span><div style=${{ minWidth: 0 }}><small>${label}</small><code>${val}</code></div><button onClick=${cp} aria-label=${'Copiar ' + label}>${ok ? 'Copiado' : 'Copiar'}</button></div>`;
+}
+function Contact() {
+  const subs = ['Reportar bug', 'Sugerir función', 'Feedback de audio', 'Colaboración / Ecosistema'];
+  const [f, setF] = useState({ n: '', m: '', s: 0, t: '' }); const [er, setEr] = useState({}); const [sent, setSent] = useState(false);
+  const submit = e => { e.preventDefault(); const x = {}; if (!f.n.trim()) x.n = 'Escribe tu nombre.'; if (!/^\S+@\S+\.\S+$/.test(f.m)) x.m = 'Escribe un correo válido, por ejemplo nombre@correo.com.'; if (f.t.trim().length < 5) x.t = 'Cuéntanos un poco más (mínimo 5 caracteres).'; setEr(x); if (!Object.keys(x).length) setSent(true); };
+  return html`<section id="contacto" className="sec"><div className="wrap ct">
+    <${R} dir="l"><span className="eyebrow">Contacto y comunidad</span><h2>Prueba la beta. Cuéntanos qué encontraste.</h2>
+      <p className="lead">LexWave lo hace una sola persona y mejora con lo que reportas. Dime si algo cambia en el streaming, si un modelo de DAC o de audífono se porta raro, si te falta una función o si quieres conversar sobre el ecosistema.</p>
+      <${CopyRow} ic="code" label="GitHub" val=${DATA.contact.github}/><${CopyRow} ic="mail" label="Correo" val=${DATA.contact.email}/><${CopyRow} ic="users" label="Comunidad (Discord / Telegram)" val=${DATA.contact.community}/>
+      <p className="note" style=${{ marginTop: 6 }}>Enlaces de ejemplo: reemplázalos en DATA.contact.</p><//>
+    <${R} dir="r"><div className="card">${sent ? html`<div className="ok-c" role="status"><span className="ico"><${Icon} n="check"/></span><h3 style=${{ fontSize: '1.6rem' }}>Mensaje recibido en el prototipo</h3>
+        <p className="mute">Gracias, ${f.n}. Todavía no hay un servidor conectado, así que el mensaje no salió de esta página. Mientras tanto, escríbenos por los enlaces de la izquierda.</p><button className="btn btn-s" onClick=${() => { setSent(false); setF({ n: '', m: '', s: 0, t: '' }); }}>Enviar otro</button></div>`
+      : html`<form onSubmit=${submit} noValidate><div className="two-f"><div className="fld"><label htmlFor="ct-n">Nombre</label><input id="ct-n" className="inp" value=${f.n} onChange=${e => setF({ ...f, n: e.target.value })} autoComplete="name" aria-invalid=${!!er.n}/>${er.n && html`<span className="err">${er.n}</span>`}</div>
+        <div className="fld"><label htmlFor="ct-m">Correo</label><input id="ct-m" type="email" className="inp" value=${f.m} onChange=${e => setF({ ...f, m: e.target.value })} autoComplete="email" aria-invalid=${!!er.m}/>${er.m && html`<span className="err">${er.m}</span>`}</div></div>
+        <fieldset className="fld"><legend>Tipo de mensaje</legend><div className="rad">${subs.map((s, i) => html`<span key=${s}><input type="radio" name="asunto" id=${'ct-s' + i} checked=${f.s === i} onChange=${() => setF({ ...f, s: i })}/><label htmlFor=${'ct-s' + i}>${s}</label></span>`)}</div></fieldset>
+        <div className="fld"><label htmlFor="ct-t">Mensaje</label><textarea id="ct-t" className="inp" rows="5" value=${f.t} onChange=${e => setF({ ...f, t: e.target.value })} aria-invalid=${!!er.t} style=${{ resize: 'vertical' }}></textarea>${er.t && html`<span className="err">${er.t}</span>`}</div>
+        <button className="btn btn-p" type="submit"><${Icon} n="send"/>Enviar mensaje</button></form>`}</div><//>
+  </div></section>`;
+}
+
+function Footer({ openDl }) {
+  const L = (id, t) => html`<li key=${t}><a href=${'#' + id} onClick=${e => go(id, e)}>${t}</a></li>`;
+  return html`<footer className="foot"><div className="wrap"><div className="fg">
+    <div><${Brand}/><p className="tg">Tu música. Tu sonido. Tu control.</p></div>
+    <div><h5>Producto</h5><ul>${L('caracteristicas', 'Características')}<li><a href="#armas" onClick=${e => { window.dispatchEvent(new CustomEvent('lw-tab', { detail: 0 })); go('armas', e); }}>Motor DSP</a></li>${L('comparativa', 'Comparativa')}<li><a href="#descargar" onClick=${e => { e.preventDefault(); openDl(); }}>Descargar Beta</a></li></ul></div>
+    <div><h5>Proyecto</h5><ul>${L('quienes-somos', 'Historia')}${L('mision', 'Misión y Valores')}${L('hoja-de-ruta', 'Hoja de ruta')}</ul></div>
+    <div><h5>Ecosistema</h5><ul>${['LexWave', 'Mercalex', 'LexCore Utilities', 'LexMind'].map(t => L('ecosistema', t))}</ul></div>
+    <div><h5>Contacto</h5><ul>${L('contacto', 'Escríbenos')}${L('contacto', 'GitHub y comunidad')}</ul></div></div>
+    <p className="legal">LexWave es un proyecto independiente en desarrollo activo. No tiene afiliación con Spotify, Apple Music, Tidal ni YouTube; los nombres se mencionan solo para comparar funciones.</p></div></footer>`;
+}
+
+/* modal de descarga */
+function Modal({ onClose }) {
+  const A = DATA.app; const [st, setSt] = useState('idle'); const [pr, setPr] = useState(0); const [cl, setCl] = useState(false); const ref = useRef(null); const iv = useRef(0);
+  useEffect(() => {
+    const prev = document.activeElement; ref.current && ref.current.focus(); document.documentElement.style.overflow = 'hidden';
+    const k = e => { if (e.key === 'Escape') onClose(); if (e.key === 'Tab' && ref.current) { const f = ref.current.querySelectorAll('a[href],button:not([disabled]),input'); if (!f.length) return; const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } };
+    document.addEventListener('keydown', k);
+    return () => { document.removeEventListener('keydown', k); clearInterval(iv.current); document.documentElement.style.overflow = ''; prev && prev.focus && prev.focus(); };
+  }, []);
+  const start = () => { setSt('load'); let p = 0; iv.current = setInterval(() => { p = Math.min(100, p + 2 + Math.random() * 6); setPr(p); if (p >= 100) { clearInterval(iv.current); setSt('done'); } }, 90); };
+  return html`<div className="ov" onMouseDown=${e => { if (e.target === e.currentTarget) onClose(); }}><div className="md" role="dialog" aria-modal="true" aria-labelledby="md-t" tabIndex="-1" ref=${ref}>
+    <button className="xb" onClick=${onClose} aria-label="Cerrar"><${Icon} n="x"/></button>
+    <span className="badge"><i className="dot"></i>Versión en desarrollo / Preview pública</span><h3 id="md-t">Descargar LexWave</h3>
+    <div className="chips" style=${{ marginTop: 10 }}><span className="chip vi">v${A.version}</span><span className="chip">${A.size}</span><span className="chip">Android 8.0+ (${A.arch})</span></div>
+    <ol className="steps"><li>Descarga el archivo .apk desde este botón.</li><li>Si Android lo pide, permite instalar apps de orígenes desconocidos para tu navegador o gestor de archivos (Ajustes, Seguridad o Apps).</li><li>Abre el archivo descargado y confirma la instalación.</li><li>Abre LexWave y elige las carpetas con tu música.</li></ol>
+    ${A.downloadUrl ? html`<a className="btn btn-p dbtn" href=${A.downloadUrl} target="_blank" rel="noopener"><span><${Icon} n="download"/>Descargar APK v${A.version} (Beta)</span></a>`
+      : html`<button className="btn btn-p dbtn" onClick=${start} disabled=${st !== 'idle'}><i style=${{ width: (st === 'idle' ? 0 : pr) + '%' }}></i><span>${st === 'idle' ? html`<${Icon} n="download"/>Descargar APK v${A.version} (Beta)` : st === 'load' ? 'Descargando ' + Math.round(pr) + '%' : html`<${Icon} n="check"/>Descarga simulada completa`}</span></button>`}
+    ${st === 'done' && html`<p className="note" role="status" style=${{ marginTop: 10 }}>Esto es una simulación: el prototipo todavía no enlaza a un APK real.</p>`}
+    <button className="btn btn-s btn-sm" style=${{ marginTop: 14 }} aria-expanded=${cl} onClick=${() => setCl(!cl)}>${cl ? 'Ocultar' : 'Ver'} changelog (v5.1 a v7.5)<${Icon} n="chev"/></button>
+    ${cl && html`<ul className="steps" style=${{ marginTop: 14, counterReset: 'none' }}>${DATA.changelog.map(c => html`<li key=${c.v} style=${{ counterIncrement: 'none' }}><b style=${{ color: 'var(--cyan-t)', minWidth: 40 }}>v${c.v}</b><span>${c.t}</span></li>`)}</ul>`}
+  </div></div>`;
+}
+
+function App() {
+  useScrollVars(); const [dl, setDl] = useState(false); const open = () => setDl(true);
+  return html`<div className="app"><div className="ambient" aria-hidden="true"><div className="blob b1"></div><div className="blob b2"></div></div><div className="progress" aria-hidden="true"></div>
+    <${Nav} openDl=${open}/><main><${Hero} openDl=${open}/><${Features}/><${Showcase}/><${Compare}/><${About}/><${Ecosystem}/><${Download} openDl=${open}/><${Contact}/></main><${Footer} openDl=${open}/>
+    ${dl && html`<${Modal} onClose=${() => setDl(false)}/>`}</div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`);
+</script>
+
+</body></html>
