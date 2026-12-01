@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35598594/README.md)
 # AuraMusic — Reproductor Audiófilo Offline-First para Android (v7.6)
 
 **AuraMusic** es un reproductor de música de arquitectura **Offline-First** escrito en **Kotlin + Jetpack Compose**, optimizado para dispositivos Android modernos (`arm64-v8a` y `armeabi-v7a` en splits separados, `AMOLED 120 Hz`, **Android 15 / SDK 35**), con soporte para perfiles Auto-EQ Harman (incluyendo **Haylou S40** dual **Con ANC / Sin ANC**), perfiles Multi-DAC USB-C (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **Android Auto (`MediaLibraryService`)** y **Widgets AMOLED `4×1` / `4×2`**.
