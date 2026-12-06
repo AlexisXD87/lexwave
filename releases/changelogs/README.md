@@ -4,7 +4,8 @@ Historial fragmentado por versión para consultar novedades rápidamente sin doc
 
 | Versión | Resumen | Detalle |
 | :---: | :--- | :--- |
-| **`v8.3.2`** *(Actual)* | Actualizador bajo demanda en Ajustes desde GitHub Releases por ABI con descarga directa y verificación `SHA-256` | [`v8.3.2.md`](./v8.3.2.md) |
+| **`v8.6.0`** *(Actual)* | Motor C++17 NEON (Convolver FIR, Stretch, Súper DJ v2 Armónico Camelot, Forense Masivo/Duplicados 64-bit, Aura Earprint L/R + SPL), indicador activo en playlists y borrado multi-ámbito en reproductor | [`v8.6.0.md`](./v8.6.0.md) |
+| **`v8.3.2`** | Actualizador bajo demanda en Ajustes desde GitHub Releases por ABI con descarga directa y verificación `SHA-256` | [`v8.3.2.md`](./v8.3.2.md) |
 | **`v8.3.1`** | Búsqueda v2 estilo YouTube Music, sugerencias en vivo, scroll infinito y fix de texto cortado en Explorar | [`v8.3.1.md`](./v8.3.1.md) |
 | **`v8.3.0`** | Rebrand a LexWave, descargas en `Download/LexWave`, AdBlock Podcasts, Guardián Offline, DSP zero-barrier | [`v8.3.md`](./v8.3.md) |
 | **`v8.2.0`** | Podcasts y Audiolibros aislados, capítulos `.m4b`/`.mp3`, transcripciones `120 Hz`, Modo Voz 64-bit | [`v8.2.md`](./v8.2.md) |
