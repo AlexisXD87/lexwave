@@ -17,6 +17,9 @@ Cuenta con motor **DSP de 64 bits zero-allocation**, ecualizador **Paramétrico 
 | :--- | :--- | :---: | :---: |
 | **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.3.2/LexWave-v8.3.2-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.23 MB` |
 | **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.3.2/LexWave-v8.3.2-armeabi-v7a.apk)** | `21.67 MB` |
+| **Experimental `v8.5.0` (`arm64-v8a`)** | Pruebas del nuevo motor nativo C++17 NEON | [`LexWave-v8.5.0-experimental.apk`](./LexWave-v8.5.0-experimental.apk) | `23.47 MB` |
+
+> **Nota sobre la compilación experimental (`v8.5.0`):** [`LexWave-v8.5.0-experimental.apk`](./LexWave-v8.5.0-experimental.apk) se publica aparte como versión **experimental** porque estrena el motor de audio nativo en **C++17 NEON (`libauraconv.so`)** con Convolver FIR de 2 etapas (`pffft`, `.wav`/`.irs` Mono/Estéreo/True-Stereo), síntesis FIR de fase mínima (`4,096` taps) para `GraphicEQ.txt`, **Headphone Morphing** (`±12 dB`) y **Signalsmith Stretch** (Modo Estudio desacoplado de velocidad y tono `±12 st`). Si prefieres la compilación estable vigente sin cambios nativos recientes, descarga `v8.3.2` (`LexWave.apk`).
 
 ---
 
@@ -59,7 +62,8 @@ lexwave/
 │   ├── v8.3.2.md                          # Notas y tabla de descarga de v8.3.2
 │   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente
 │   └── changelogs/                        # Historial público fragmentado por versión
-├── LexWave.apk                            # Split arm64-v8a vigente (23.23 MB)
+├── LexWave.apk                            # Split arm64-v8a estable vigente (v8.3.2, 23.23 MB)
+├── LexWave-v8.5.0-experimental.apk        # Compilación experimental arm64-v8a (motor nativo C++17 NEON, 23.47 MB)
 ├── index.html                             # Landing web interactiva
 ├── favicon.png                            # Ícono web
 └── README.md                              # Documentación pública principal

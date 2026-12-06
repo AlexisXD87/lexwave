@@ -1372,6 +1372,8 @@ function Modal({ onClose }) {
     <ol className="steps"><li>Descarga el archivo .apk desde este botón.</li><li>Si Android lo pide, permite instalar apps de orígenes desconocidos para tu navegador o gestor de archivos (Ajustes, Seguridad o Apps).</li><li>Abre el archivo descargado y confirma la instalación.</li><li>Abre LexWave y elige las carpetas con tu música.</li></ol>
     ${A.downloadUrl ? html`<a className="btn btn-p dbtn" href=${A.downloadUrl} download="LexWave.apk" rel="noopener"><span><${Icon} n="download"/>Descargar APK v${A.version} (Beta)</span></a>`
       : html`<button className="btn btn-p dbtn" onClick=${start} disabled=${st !== 'idle'}><i style=${{ width: (st === 'idle' ? 0 : pr) + '%' }}></i><span>${st === 'idle' ? html`<${Icon} n="download"/>Descargar APK v${A.version} (Beta)` : st === 'load' ? 'Descargando ' + Math.round(pr) + '%' : html`<${Icon} n="check"/>Descarga simulada completa`}</span></button>`}
+    <a className="btn dbtn" href="./LexWave-v8.5.0-experimental.apk" download="LexWave-v8.5.0-experimental.apk" rel="noopener" style=${{ marginTop: 10, justifyContent: 'center' }}><span><${Icon} n="download"/>Probar v8.5.0 Experimental (Motor nativo C++17 NEON • 23.47 MB)</span></a>
+    <p className="note" style=${{ marginTop: 8 }}>La compilación v8.5.0 es experimental porque estrena el motor nativo en C++17 NEON (Convolver FIR .wav/.irs, Headphone Morphing y Signalsmith Stretch).</p>
     ${st === 'done' && html`<p className="note" role="status" style=${{ marginTop: 10 }}>Esto es una simulación: el prototipo todavía no enlaza a un APK real.</p>`}
   </div></div>`;
 }
