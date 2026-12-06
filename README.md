@@ -1,33 +1,33 @@
-# LexWave — Reproductor Audiófilo Offline-First para Android (`v8.3.1`)
+# LexWave — Reproductor Audiófilo Offline-First para Android (`v8.3.2`)
 
 **LexWave** *(anteriormente AuraMusic)* es un reproductor de música, radio FLAC, podcasts y audiolibros de arquitectura **Offline-First** escrito en **Kotlin + Jetpack Compose**, optimizado para Android moderno (`arm64-v8a` y `armeabi-v7a`, `AMOLED 120 Hz`, **Android 15 / SDK 35**, `minSdk 26`).
 
 Cuenta con motor **DSP de 64 bits zero-allocation**, ecualizador **Paramétrico Pro de hasta 32 bandas** con importador **AutoEQ / Squig.link**, catálogo offline de **125+ perfiles Harman**, cascada **USB-C Bit-Perfect de 3 niveles** (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **DJ Automix Ping-Pong de 0 ms**, **Radio global FLAC con Globo 3D**, módulo aislado de **Podcasts y Audiolibros con AdBlock multicapa**, **Android Auto (`MediaLibraryService`)** y **Widgets AMOLED `4×1` / `4×2`**.
 
-* **Versión actual:** **[`v8.3.1` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 84`)
+* **Versión actual:** **[`v8.3.2` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 85`)
 * **Landing web interactiva:** [`index.html`](./index.html)
 * **Changelogs por versión:** **[`releases/changelogs/`](./releases/changelogs/README.md)**
-* **Calidad verificada:** **70/70 pruebas unitarias JVM**, base de datos **Room `v11`** (`v1 → v11`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
+* **Calidad verificada:** **78/78 pruebas unitarias JVM**, base de datos **Room `v11`** (`v1 → v11`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
 
 ---
 
-## Descargas (`v8.3.1`)
+## Descargas (`v8.3.2`)
 
 | Arquitectura | Dispositivos | Descarga | Tamaño |
 | :--- | :--- | :---: | :---: |
-| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.3.1/LexWave-v8.3.1-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.20 MB` |
-| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.3.1/LexWave-v8.3.1-armeabi-v7a.apk)** | `21.64 MB` |
+| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.3.2/LexWave-v8.3.2-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.23 MB` |
+| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.3.2/LexWave-v8.3.2-armeabi-v7a.apk)** | `21.67 MB` |
 
 ---
 
-## Novedades de `v8.3.1`
+## Novedades de `v8.3.2`
 
-* **Búsqueda v2 estilo YouTube Music:** Tarjeta destacada de **Resultado principal**, **Canciones**, **Videos / Covers / Remixes**, **Álbumes**, **Artistas** y **Playlists de la comunidad** preservando el orden natural y sin secuestro de artistas ajenos.
-* **Sugerencias instantáneas y scroll infinito:** Autocompletado en vivo mientras escribes, filtros nativos por categoría y paginación automática (`continuation`) sin tope de 20 resultados.
-* **Barra de búsqueda amplia sin recortes:** Campo de texto síncrono con botón **Buscar** en teclado y más espacio útil, arreglando el texto cortado al abrir tarjetas rápidas desde *Explorar*.
-* **Base sólida `v8.3.0`:** Descargas persistentes en `Download/LexWave`, DSP 64-bit *zero-barrier* sin micro-cortes, Guardián Anti-Fugas Offline, AdBlock Multicapa para Podcasts + SponsorBlock e Historial Universal (`Room v11`).
+* **Actualizador integrado bajo demanda en Ajustes:** Nueva sección *Actualizaciones de la app* que solo consulta GitHub Releases cuando pulsas el botón (0 tráfico automático y bloqueo estricto en Modo Offline).
+* **Detección exacta de arquitectura (`arm64-v8a` / `armeabi-v7a`):** Selecciona automáticamente el paquete APK correspondiente a tu dispositivo, muestra las novedades del lanzamiento y ofrece **Descargar e instalar** directo en la app o **Ir a ver en GitHub**.
+* **Descarga verificada con `SHA-256`:** Comprueba cabecera ZIP e integridad criptográfica contra `SHA256SUMS.txt` oficial antes de lanzar el instalador del sistema vía `FileProvider`, con asistente en 1 toque para habilitar orígenes desconocidos si hace falta.
+* **Base `v8.3.1`:** Búsqueda v2 estilo YouTube Music (Resultado principal, sugerencias en vivo, scroll infinito `continuation`), descargas persistentes en `Download/LexWave`, DSP 64-bit *zero-barrier* y AdBlock Multicapa para Podcasts.
 
-> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v8.3.1`).
+> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v8.3.2`).
 
 ---
 
@@ -56,10 +56,10 @@ lexwave/
 ├── .github/workflows/publish-release.yml  # Publicación automática de GitHub Releases por tag v*
 ├── releases/
 │   ├── README.md                          # Índice público de releases
-│   ├── v8.3.1.md                          # Notas y tabla de descarga de v8.3.1
+│   ├── v8.3.2.md                          # Notas y tabla de descarga de v8.3.2
 │   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente
 │   └── changelogs/                        # Historial público fragmentado por versión
-├── LexWave.apk                            # Split arm64-v8a vigente (23.20 MB)
+├── LexWave.apk                            # Split arm64-v8a vigente (23.23 MB)
 ├── index.html                             # Landing web interactiva
 ├── favicon.png                            # Ícono web
 └── README.md                              # Documentación pública principal
