@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag de versión a publicar (ej. v8.3.0)"
+        description: "Tag de versión a publicar (ej. v8.3.1)"
         required: true
         type: string
-        default: "v8.3.0"
+        default: "v8.3.1"
 
 permissions:
   contents: write

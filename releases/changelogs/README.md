@@ -4,7 +4,8 @@ Historial fragmentado por versión para consultar novedades rápidamente sin doc
 
 | Versión | Resumen | Detalle |
 | :---: | :--- | :--- |
-| **`v8.3.0`** *(Actual)* | Rebrand a LexWave, descargas en `Download/LexWave`, AdBlock Podcasts, Guardián Offline, DSP zero-barrier | [`v8.3.md`](./v8.3.md) |
+| **`v8.3.1`** *(Actual)* | Búsqueda v2 estilo YouTube Music, sugerencias en vivo, scroll infinito y fix de texto cortado en Explorar | [`v8.3.1.md`](./v8.3.1.md) |
+| **`v8.3.0`** | Rebrand a LexWave, descargas en `Download/LexWave`, AdBlock Podcasts, Guardián Offline, DSP zero-barrier | [`v8.3.md`](./v8.3.md) |
 | **`v8.2.0`** | Podcasts y Audiolibros aislados, capítulos `.m4b`/`.mp3`, transcripciones `120 Hz`, Modo Voz 64-bit | [`v8.2.md`](./v8.2.md) |
 | **`v8.1.0`** | Radio Global FLAC con Globo 3D, Cue Sheets `.cue`/FLAC, Smart Playlists, Scrobbling, Backups auto, ES/EN | [`v8.1.md`](./v8.1.md) |
 | **`v8.0.0`** | Varispeed `0.50×–2.00×`, Paramétrico Pro 32 bandas + AutoEQ/Squig.link, Balance/Mono, Loop `A–B`, DRC | [`v8.0.md`](./v8.0.md) |
