@@ -4,6 +4,7 @@ Historial fragmentado por versión para consultar novedades rápidamente sin doc
 
 | Versión | Resumen | Detalle |
 | :---: | :--- | :--- |
+| **`v9.3.0`** *(Estable)* | Menú **Audiolibros estilo Principal** (LibriVox + Internet Archive + YouTube Modo Voz + descarga sin DRM), **Asistente LexWave** con control de puntaje y edición de playlists existentes, y fix de bloqueos y Modo Online | [`v9.3.0.md`](./v9.3.0.md) |
 | **`v9.2.1`** *(Estable)* | **Asistente LexWave** con menú unificado (API Key + Permisos), modelos no disponibles automáticos, cero pastillas técnicas ni doble lectura, tarjetas/botones limpios, Karaoke sin jerga técnica, Listas inteligentes aisladas y portadas en playlists | [`v9.2.1.md`](./v9.2.1.md) |
 | **`v9.2.1-exp2`** *(Experimental)* | Pulido UI: solo escudo verde de permisos y selector desplegable de modelos en Gemini, y pastilla de Asistente Gemini en la misma fila que el menú de hamburguesa en Biblioteca | [`v9.2.1-exp2.md`](./v9.2.1-exp2.md) |
 | **`v9.2.1-exp1`** *(Experimental)* | Selector de permisos en Gemini (red/descargas y borrado siempre con autorización manual), `Gemini 3.5 Flash-Lite`, respuestas/listas sin truncar, hamburguesa de filtros sin texto a la derecha, pastilla grande de Gemini estilo Radio y listas inteligentes desplegadas como playlists | [`v9.2.1-exp1.md`](./v9.2.1-exp1.md) |

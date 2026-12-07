@@ -1,33 +1,32 @@
-# LexWave — Reproductor Audiófilo Offline-First para Android (`v9.2.1`)
+# LexWave — Reproductor Audiófilo Offline-First para Android (`v9.3.0`)
 
 **LexWave** *(anteriormente AuraMusic)* es un reproductor de música, radio FLAC, podcasts y audiolibros de arquitectura **Offline-First** escrito en **Kotlin + Jetpack Compose + C++17 NEON**, optimizado para Android moderno (`arm64-v8a` y `armeabi-v7a`, `AMOLED 120 Hz`, **Android 15 / SDK 35**, `minSdk 26`).
 
-Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEON (`libauraconv.so`)** con **Convolver FIR de 2 etapas (`pffft`)**, **Headphone Morphing (`±12 dB`)**, **Signalsmith Stretch (`±12 st`)**, **Aura Earprint L/R** con monitor orientativo **SPL**, ecualizador **Paramétrico Pro de hasta 32 bandas** con importador **AutoEQ / Squig.link**, catálogo offline de **125+ perfiles Harman**, cascada **USB-C Bit-Perfect de 3 niveles** (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **Súper DJ v2 Armónico (Rueda de Camelot) Ping-Pong de 0 ms**, **Forense Masivo FFT 4096 + Duplicados Acústicos 64-bit**, **Rockola LAN / Party Queue vía QR + `lexwave.local`**, **Asistente LexWave BYO API Key opcional con permisos granulares**, **Radio global FLAC con Globo 3D**, módulo aislado de **Podcasts y Audiolibros con AdBlock multicapa**, **Android Auto (`MediaLibraryService`)** y **Widgets AMOLED `4×1` / `4×2`**.
+Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEON (`libauraconv.so`)** con **Convolver FIR de 2 etapas (`pffft`)**, **Headphone Morphing (`±12 dB`)**, **Signalsmith Stretch (`±12 st`)**, **Aura Earprint L/R** con monitor orientativo **SPL**, ecualizador **Paramétrico Pro de hasta 32 bandas** con importador **AutoEQ / Squig.link**, catálogo offline de **125+ perfiles Harman**, cascada **USB-C Bit-Perfect de 3 niveles** (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **Súper DJ v2 Armónico (Rueda de Camelot) Ping-Pong de 0 ms**, **Forense Masivo FFT 4096 + Duplicados Acústicos 64-bit**, **Rockola LAN / Party Queue vía QR + `lexwave.local`**, **Asistente LexWave BYO API Key opcional con permisos granulares**, **Radio global FLAC con Globo 3D**, módulo aislado de **Podcasts y Audiolibros abiertos (LibriVox + Internet Archive + YouTube Modo Voz)** con AdBlock multicapa, **Android Auto (`MediaLibraryService`)** y **Widgets AMOLED `4×1` / `4×2`**.
 
-* **Versión estable:** **[`v9.2.1` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 94`)
+* **Versión estable:** **[`v9.3.0` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 95`)
 * **Landing web interactiva:** [`index.html`](./index.html)
 * **Changelogs por versión:** **[`releases/changelogs/`](./releases/changelogs/README.md)**
-* **Calidad verificada:** **111/111 pruebas unitarias JVM**, base de datos **Room `v12`** (`v1 → v12`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
+* **Calidad verificada:** **113/113 pruebas unitarias JVM**, base de datos **Room `v12`** (`v1 → v12`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
 
 ---
 
-## Descargas (`v9.2.1` estable)
+## Descargas (`v9.3.0` estable)
 
 | Arquitectura | Dispositivos | Descarga | Tamaño |
 | :--- | :--- | :---: | :---: |
-| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.2.1` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.2.1/LexWave-v9.2.1-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.70 MB` |
-| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.2.1` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.2.1/LexWave-v9.2.1-armeabi-v7a.apk)** | `22.12 MB` |
+| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.3.0` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.3.0/LexWave-v9.3.0-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.74 MB` |
+| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.3.0` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.3.0/LexWave-v9.3.0-armeabi-v7a.apk)** | `22.16 MB` |
 
 ---
 
-## Novedades de `v9.2.1`
+## Novedades de `v9.3.0`
 
-* **Asistente LexWave rediseñado:** Cabecera limpia sin recortes con **menú unificado** (API Key + Permisos + Limpiar chat), detección automática de modelos **"No disponible"** según tu API Key, eliminación de pastillas técnicas y doble lectura, y tarjetas de confirmación a ancho completo con lista expandible y botones equilibrados de 1 línea.
-* **Permisos granulares consolidados:** Control independiente para editar playlists/cola, buscar y descargar en red, y eliminar archivos de audio (siempre con confirmación manual y doble confirmación al borrar).
-* **Karaoke sin lenguaje técnico:** Mensajes, controles de sincronización, traducciones y selector de versiones completamente en lenguaje natural.
-* **Biblioteca y portadas corregidas:** Aislamiento real al abrir **Listas inteligentes** (sin mezclar el resto de la biblioteca debajo) y portadas automáticas o collage `2×2` en todas las playlists de Biblioteca y Principal.
+* **Menú de Audiolibros estilo Principal (`Podcasts > Libros`):** Explora miles de audiolibros gratuitos y sin DRM desde **LibriVox**, **Internet Archive** y **YouTube en Modo Voz** (aislado en dominio hablado), con carruseles horizontales, buscador contextual en la lupa, lista de capítulos y descarga offline.
+* **Más poder en el Asistente LexWave:** Ahora puede bajar/subir/ocultar/restablecer el puntaje de canciones en el motor de recomendaciones y modificar playlists o listas inteligentes ya existentes (agregar/quitar pistas sin borrar archivos, renombrar, editar descripción o eliminar la lista), siempre con tarjeta de confirmación.
+* **Fix de bloqueos y Modo Online:** Caché de descifrado Android Keystore fuera del hilo principal (`Dispatchers.IO`) y activación fiable del Modo Online en HyperOS, VPN o tras reposo sin quedarse bloqueado en Modo Offline.
 
-> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.2.1`).
+> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.3.0`).
 
 ---
 
@@ -56,10 +55,10 @@ lexwave/
 ├── .github/workflows/publish-release.yml  # Publicación automática de GitHub Releases por tag v*
 ├── releases/
 │   ├── README.md                          # Índice público de releases
-│   ├── v9.2.1.md                          # Notas y tabla de descarga de v9.2.1
-│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.2.1, 22.12 MB)
+│   ├── v9.3.0.md                          # Notas y tabla de descarga de v9.3.0
+│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.3.0, 22.16 MB)
 │   └── changelogs/                        # Historial público fragmentado por versión
-├── LexWave.apk                            # Split arm64-v8a estable vigente (v9.2.1, 23.70 MB)
+├── LexWave.apk                            # Split arm64-v8a estable vigente (v9.3.0, 23.74 MB)
 ├── index.html                             # Landing web interactiva
 ├── favicon.png                            # Ícono web
 └── README.md                              # Documentación pública principal
