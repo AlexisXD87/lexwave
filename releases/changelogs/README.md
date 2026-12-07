@@ -4,6 +4,7 @@ Historial fragmentado por versión para consultar novedades rápidamente sin doc
 
 | Versión | Resumen | Detalle |
 | :---: | :--- | :--- |
+| **`v9.2.1-exp2`** *(Experimental)* | Pulido UI: solo escudo verde de permisos y selector desplegable de modelos en Gemini, y pastilla de Asistente Gemini en la misma fila que el menú de hamburguesa en Biblioteca | [`v9.2.1-exp2.md`](./v9.2.1-exp2.md) |
 | **`v9.2.1-exp1`** *(Experimental)* | Selector de permisos en Gemini (red/descargas y borrado siempre con autorización manual), `Gemini 3.5 Flash-Lite`, respuestas/listas sin truncar, hamburguesa de filtros sin texto a la derecha, pastilla grande de Gemini estilo Radio y listas inteligentes desplegadas como playlists | [`v9.2.1-exp1.md`](./v9.2.1-exp1.md) |
 | **`v9.2.0`** *(Estable)* | Fase 7: Asistente Gemini BYO Key en Biblioteca > Listas inteligentes + Karaoke bilingüe, menú hamburguesa en Biblioteca sin "Actividad reciente", fix Rockola LAN (`lexwave.local` mDNS + prueba local) e iconos de notificación y Modo Ultra Ahorro | [`v9.2.0.md`](./v9.2.0.md) |
 | **`v9.1.0`** | Fase 6: Rockola LAN / Party Queue vía QR, Web App embebida estilo LexWave, enlaces Spotify/Deezer/Apple/YT Local-First, votos y roles Invitado/Co-Host DJ | [`v9.1.0.md`](./v9.1.0.md) |
