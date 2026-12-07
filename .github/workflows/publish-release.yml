@@ -33,6 +33,16 @@ jobs:
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
 
+          if echo "${TAG}" | grep -qiE '-(exp|beta|alpha|rc)'; then
+            echo "is_prerelease=true" >> "$GITHUB_OUTPUT"
+            echo "make_latest=false" >> "$GITHUB_OUTPUT"
+            echo "release_title=LexWave ${TAG} (Experimental)" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_prerelease=false" >> "$GITHUB_OUTPUT"
+            echo "make_latest=true" >> "$GITHUB_OUTPUT"
+            echo "release_title=LexWave ${TAG}" >> "$GITHUB_OUTPUT"
+          fi
+
           if [ -f "releases/${TAG}.md" ]; then
             echo "body_path=releases/${TAG}.md" >> "$GITHUB_OUTPUT"
           else
@@ -54,9 +64,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
-          name: "LexWave ${{ steps.meta.outputs.tag }}"
+          name: ${{ steps.meta.outputs.release_title }}
           body_path: ${{ steps.meta.outputs.body_path }}
-          make_latest: true
+          prerelease: ${{ steps.meta.outputs.is_prerelease }}
+          make_latest: ${{ steps.meta.outputs.make_latest }}
           files: |
             release-assets/*.apk
             release-assets/SHA256SUMS.txt

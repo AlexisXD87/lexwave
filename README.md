@@ -4,19 +4,20 @@
 
 Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEON (`libauraconv.so`)** con **Convolver FIR de 2 etapas (`pffft`)**, **Headphone Morphing (`±12 dB`)**, **Signalsmith Stretch (`±12 st`)**, **Aura Earprint L/R** con monitor orientativo **SPL**, ecualizador **Paramétrico Pro de hasta 32 bandas** con importador **AutoEQ / Squig.link**, catálogo offline de **125+ perfiles Harman**, cascada **USB-C Bit-Perfect de 3 niveles** (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **Súper DJ v2 Armónico (Rueda de Camelot) Ping-Pong de 0 ms**, **Forense Masivo FFT 4096 + Duplicados Acústicos 64-bit**, **Rockola LAN / Party Queue vía QR + `lexwave.local`**, **Asistente Gemini BYO API Key opcional en Biblioteca > Listas inteligentes**, **Radio global FLAC con Globo 3D**, módulo aislado de **Podcasts y Audiolibros con AdBlock multicapa**, **Android Auto (`MediaLibraryService`)** y **Widgets AMOLED `4×1` / `4×2`**.
 
-* **Versión actual:** **[`v9.2.0` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 91`)
+* **Versión estable:** **[`v9.2.0` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 91`)
+* **Pre-release experimental:** **[`v9.2.1-exp1` — Selector de permisos Gemini + Biblioteca pulida](https://github.com/AlexisXD87/lexwave/releases/tag/v9.2.1-exp1)** (`versionCode = 92`)
 * **Landing web interactiva:** [`index.html`](./index.html)
 * **Changelogs por versión:** **[`releases/changelogs/`](./releases/changelogs/README.md)**
 * **Calidad verificada:** **110/110 pruebas unitarias JVM**, base de datos **Room `v12`** (`v1 → v12`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
 
 ---
 
-## Descargas (`v9.2.0`)
+## Descargas (`v9.2.0` estable / `v9.2.1-exp1` experimental)
 
 | Arquitectura | Dispositivos | Descarga | Tamaño |
 | :--- | :--- | :---: | :---: |
-| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v9.2.0/LexWave-v9.2.0-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.68 MB` |
-| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v9.2.0/LexWave-v9.2.0-armeabi-v7a.apk)** | `22.10 MB` |
+| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Estable `v9.2.0`](https://github.com/AlexisXD87/lexwave/releases/download/v9.2.0/LexWave-v9.2.0-arm64-v8a.apk)** · **[Experimental `v9.2.1-exp1`](https://github.com/AlexisXD87/lexwave/releases/download/v9.2.1-exp1/LexWave-v9.2.1-exp1-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.70 MB` |
+| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Estable `v9.2.0`](https://github.com/AlexisXD87/lexwave/releases/download/v9.2.0/LexWave-v9.2.0-armeabi-v7a.apk)** · **[Experimental `v9.2.1-exp1`](https://github.com/AlexisXD87/lexwave/releases/download/v9.2.1-exp1/LexWave-v9.2.1-exp1-armeabi-v7a.apk)** | `22.12 MB` |
 
 ---
 
