@@ -1,36 +1,34 @@
-# LexWave — Reproductor Audiófilo Offline-First para Android (`v8.6.1`)
+# LexWave — Reproductor Audiófilo Offline-First para Android (`v8.6.2`)
 
 **LexWave** *(anteriormente AuraMusic)* es un reproductor de música, radio FLAC, podcasts y audiolibros de arquitectura **Offline-First** escrito en **Kotlin + Jetpack Compose + C++17 NEON**, optimizado para Android moderno (`arm64-v8a` y `armeabi-v7a`, `AMOLED 120 Hz`, **Android 15 / SDK 35**, `minSdk 26`).
 
 Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEON (`libauraconv.so`)** con **Convolver FIR de 2 etapas (`pffft`)**, **Headphone Morphing (`±12 dB`)**, **Signalsmith Stretch (`±12 st`)**, **Aura Earprint L/R** con monitor orientativo **SPL**, ecualizador **Paramétrico Pro de hasta 32 bandas** con importador **AutoEQ / Squig.link**, catálogo offline de **125+ perfiles Harman**, cascada **USB-C Bit-Perfect de 3 niveles** (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **Súper DJ v2 Armónico (Rueda de Camelot) Ping-Pong de 0 ms**, **Forense Masivo FFT 4096 + Duplicados Acústicos 64-bit**, **Radio global FLAC con Globo 3D**, módulo aislado de **Podcasts y Audiolibros con AdBlock multicapa**, **Android Auto (`MediaLibraryService`)** y **Widgets AMOLED `4×1` / `4×2`**.
 
-* **Versión actual:** **[`v8.6.1` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 88`)
+* **Versión actual:** **[`v8.6.2` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 89`)
 * **Landing web interactiva:** [`index.html`](./index.html)
 * **Changelogs por versión:** **[`releases/changelogs/`](./releases/changelogs/README.md)**
-* **Calidad verificada:** **97/97 pruebas unitarias JVM**, base de datos **Room `v12`** (`v1 → v12`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
+* **Calidad verificada:** **98/98 pruebas unitarias JVM**, base de datos **Room `v12`** (`v1 → v12`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
 
 ---
 
-## Descargas (`v8.6.1`)
+## Descargas (`v8.6.2`)
 
 | Arquitectura | Dispositivos | Descarga | Tamaño |
 | :--- | :--- | :---: | :---: |
-| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.6.1/LexWave-v8.6.1-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.54 MB` |
-| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.6.1/LexWave-v8.6.1-armeabi-v7a.apk)** | `21.95 MB` |
+| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.6.2/LexWave-v8.6.2-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.54 MB` |
+| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar en Releases](https://github.com/AlexisXD87/lexwave/releases/download/v8.6.2/LexWave-v8.6.2-armeabi-v7a.apk)** | `21.96 MB` |
 
 ---
 
-## Novedades de `v8.6.1`
+## Novedades de `v8.6.2`
 
-* **Estabilidad de red y streaming sin microcortes:** Búfer ampliado (`30–90 s`, arranque `1.2 s`, rebuffer `2.5 s`), bloques de `2 MB`, eliminación de falsas alertas en redes rápidas y aviso minimalista *"Internet inestable"* con cooldown de `30 min`.
-* **Buscador más amplio y enfocado en internet:** Sin *Resultado principal* ni pestaña *Videos*; **Todo** combina el catálogo completo de canciones con scroll infinito y prioriza internet sobre la biblioteca local.
-* **Separación de artistas colaboradores:** Perfiles como *Rabelay y Santavela* se muestran de forma individual en biblioteca, directorio y reproductor.
-* **Radio y Globo 3D mejorados:** *Siguiente / Anterior* cambia de emisora de radio sin saltar a canciones, y el zoom del Globo 3D sube hasta `12.0×`.
-* **Contraste accesible WCAG AA por portada:** Garantiza texto e iconos legibles (`>= 4.5:1`) incluso en portadas totalmente negras o blancas.
-* **Actualizador con versiones experimentales + notificaciones:** Detecta *prereleases* en GitHub Releases con aviso interno y notificación push.
-* **Interfaz más clara y marca LexWave:** *Eliminar* solo en los 3 puntos del reproductor, refresco inmediato al borrar duplicados en el Verificador de calidad, limpieza de hardcodeos *AuraMusic* y eliminación de lenguaje técnico innecesario.
+* **Globo 3D con zoom hasta `20.0×`:** Mayor acercamiento para distinguir con claridad la distancia entre emisoras cercanas.
+* **Buscador con botón "Ver más":** Reemplaza el scroll infinito automático por un botón manual al final de la lista.
+* **Submenú unificado "Eliminar canción":** Una sola opción con explicación clara entre *Quitar solo la descarga* (libera espacio manteniendo la canción online) y *Eliminar por completo*.
+* **Comprobación automática de actualizaciones en 2.º plano:** Tarea ligera cada `1 hora` (`WorkManager`, 0 bytes en Modo Offline) que envía notificación push cuando hay nueva versión estable o experimental.
+* **Pulido visual en Ajustes:** Layouts corregidos sin cápsulas ni textos aplastados en *Fuentes FLAC y escuchas*, *Apariencia y colores* y *Perfil auditivo*.
 
-> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v8.6.1`).
+> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v8.6.2`).
 
 ---
 
@@ -59,10 +57,10 @@ lexwave/
 ├── .github/workflows/publish-release.yml  # Publicación automática de GitHub Releases por tag v*
 ├── releases/
 │   ├── README.md                          # Índice público de releases
-│   ├── v8.6.1.md                          # Notas y tabla de descarga de v8.6.1
-│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v8.6.1, 21.95 MB)
+│   ├── v8.6.2.md                          # Notas y tabla de descarga de v8.6.2
+│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v8.6.2, 21.96 MB)
 │   └── changelogs/                        # Historial público fragmentado por versión
-├── LexWave.apk                            # Split arm64-v8a estable vigente (v8.6.1, 23.54 MB)
+├── LexWave.apk                            # Split arm64-v8a estable vigente (v8.6.2, 23.54 MB)
 ├── index.html                             # Landing web interactiva
 ├── favicon.png                            # Ícono web
 └── README.md                              # Documentación pública principal
