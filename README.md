@@ -1,32 +1,32 @@
-# LexWave — Reproductor Audiófilo Offline-First para Android (`v9.3.0`)
+# LexWave — Reproductor Audiófilo Offline-First para Android (`v9.3.1`)
 
 **LexWave** *(anteriormente AuraMusic)* es un reproductor de música, radio FLAC, podcasts y audiolibros de arquitectura **Offline-First** escrito en **Kotlin + Jetpack Compose + C++17 NEON**, optimizado para Android moderno (`arm64-v8a` y `armeabi-v7a`, `AMOLED 120 Hz`, **Android 15 / SDK 35**, `minSdk 26`).
 
 Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEON (`libauraconv.so`)** con **Convolver FIR de 2 etapas (`pffft`)**, **Headphone Morphing (`±12 dB`)**, **Signalsmith Stretch (`±12 st`)**, **Aura Earprint L/R** con monitor orientativo **SPL**, ecualizador **Paramétrico Pro de hasta 32 bandas** con importador **AutoEQ / Squig.link**, catálogo offline de **125+ perfiles Harman**, cascada **USB-C Bit-Perfect de 3 niveles** (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **Súper DJ v2 Armónico (Rueda de Camelot) Ping-Pong de 0 ms**, **Forense Masivo FFT 4096 + Duplicados Acústicos 64-bit**, **Rockola LAN / Party Queue vía QR + `lexwave.local`**, **Asistente LexWave BYO API Key opcional con permisos granulares**, **Radio global FLAC con Globo 3D**, módulo aislado de **Podcasts y Audiolibros abiertos (LibriVox + Internet Archive + YouTube Modo Voz)** con AdBlock multicapa, **Android Auto (`MediaLibraryService`)** y **Widgets AMOLED `4×1` / `4×2`**.
 
-* **Versión estable:** **[`v9.3.0` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 95`)
+* **Versión estable:** **[`v9.3.1` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 96`)
 * **Landing web interactiva:** [`index.html`](./index.html)
 * **Changelogs por versión:** **[`releases/changelogs/`](./releases/changelogs/README.md)**
-* **Calidad verificada:** **113/113 pruebas unitarias JVM**, base de datos **Room `v12`** (`v1 → v12`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
+* **Calidad verificada:** **117/117 pruebas unitarias JVM**, base de datos **Room `v12`** (`v1 → v12`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
 
 ---
 
-## Descargas (`v9.3.0` estable)
+## Descargas (`v9.3.1` estable)
 
 | Arquitectura | Dispositivos | Descarga | Tamaño |
 | :--- | :--- | :---: | :---: |
-| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.3.0` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.3.0/LexWave-v9.3.0-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.74 MB` |
-| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.3.0` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.3.0/LexWave-v9.3.0-armeabi-v7a.apk)** | `22.16 MB` |
+| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.3.1` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.3.1/LexWave-v9.3.1-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `23.76 MB` |
+| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.3.1` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.3.1/LexWave-v9.3.1-armeabi-v7a.apk)** | `22.18 MB` |
 
 ---
 
-## Novedades de `v9.3.0`
+## Novedades de `v9.3.1`
 
-* **Menú de Audiolibros estilo Principal (`Podcasts > Libros`):** Explora miles de audiolibros gratuitos y sin DRM desde **LibriVox**, **Internet Archive** y **YouTube en Modo Voz** (aislado en dominio hablado), con carruseles horizontales, buscador contextual en la lupa, lista de capítulos y descarga offline.
-* **Más poder en el Asistente LexWave:** Ahora puede bajar/subir/ocultar/restablecer el puntaje de canciones en el motor de recomendaciones y modificar playlists o listas inteligentes ya existentes (agregar/quitar pistas sin borrar archivos, renombrar, editar descripción o eliminar la lista), siempre con tarjeta de confirmación.
-* **Fix de bloqueos y Modo Online:** Caché de descifrado Android Keystore fuera del hilo principal (`Dispatchers.IO`) y activación fiable del Modo Online en HyperOS, VPN o tras reposo sin quedarse bloqueado en Modo Offline.
+* **Fix de reproducción y carátulas en Audiolibros:** Conexión directa al CDN de Internet Archive/LibriVox con respaldo automático, rotación de clientes de streaming también en Modo Voz (`SPOKEN`), avance entre capítulos y carátulas siempre visibles en el reproductor y en descargas offline.
+* **YouTube en Modo Voz abierto (`Podcasts > Libros`):** Busca cualquier canal (novelas ligeras, documentales, charlas), playlist o video de YouTube y escúchalo solo audio con controles de voz (`0.5×–3.0×`, `VoiceDspStage` 64-bit) sin mezclar con tus estadísticas musicales.
+* **Asistente LexWave hasta 500 canciones y con continuidad:** Búsqueda online profunda paginada y lotes de hasta `500` pistas (locales, online o híbridas), descarga + creación de playlist conectadas en un solo paso, prompts más naturales y continuidad automática tras confirmar.
 
-> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.3.0`).
+> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.3.1`).
 
 ---
 
@@ -55,8 +55,8 @@ lexwave/
 ├── .github/workflows/publish-release.yml  # Publicación automática de GitHub Releases por tag v*
 ├── releases/
 │   ├── README.md                          # Índice público de releases
-│   ├── v9.3.0.md                          # Notas y tabla de descarga de v9.3.0
-│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.3.0, 22.16 MB)
+│   ├── v9.3.1.md                          # Notas y tabla de descarga de v9.3.1
+│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.3.1, 22.18 MB)
 │   └── changelogs/                        # Historial público fragmentado por versión
 ├── LexWave.apk                            # Split arm64-v8a estable vigente (v9.3.0, 23.74 MB)
 ├── index.html                             # Landing web interactiva
