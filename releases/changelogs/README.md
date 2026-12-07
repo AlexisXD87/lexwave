@@ -4,7 +4,8 @@ Historial fragmentado por versión para consultar novedades rápidamente sin doc
 
 | Versión | Resumen | Detalle |
 | :---: | :--- | :--- |
-| **`v9.1.0`** *(Actual)* | Fase 6: Rockola LAN / Party Queue vía QR, Web App embebida estilo LexWave, enlaces Spotify/Deezer/Apple/YT Local-First, votos y roles Invitado/Co-Host DJ | [`v9.1.0.md`](./v9.1.0.md) |
+| **`v9.2.0`** *(Actual)* | Fase 7: Asistente Gemini BYO Key en Biblioteca > Listas inteligentes + Karaoke bilingüe, menú hamburguesa en Biblioteca sin "Actividad reciente", fix Rockola LAN (`lexwave.local` mDNS + prueba local) e iconos de notificación y Modo Ultra Ahorro | [`v9.2.0.md`](./v9.2.0.md) |
+| **`v9.1.0`** | Fase 6: Rockola LAN / Party Queue vía QR, Web App embebida estilo LexWave, enlaces Spotify/Deezer/Apple/YT Local-First, votos y roles Invitado/Co-Host DJ | [`v9.1.0.md`](./v9.1.0.md) |
 | **`v8.6.2`** | Globo 3D 20x, botón manual "Ver más" en buscador, submenú unificado "Eliminar canción", avisos push en 2.º plano cada 1 h y pulido visual en Ajustes | [`v8.6.2.md`](./v8.6.2.md) |
 | **`v8.6.1`** | Red/búfer sin microcortes + cooldown 30 min, contraste WCAG AA, buscador online ampliado, separación de artistas, Radio Siguiente/Anterior, Globo 12x, actualizador con experimentales + push y UX limpia | [`v8.6.1.md`](./v8.6.1.md) |
 | **`v8.6.0`** | Motor C++17 NEON (Convolver FIR, Stretch, Súper DJ v2 Armónico Camelot, Forense Masivo/Duplicados 64-bit, Aura Earprint L/R + SPL), indicador activo en playlists y borrado multi-ámbito en reproductor | [`v8.6.0.md`](./v8.6.0.md) |
