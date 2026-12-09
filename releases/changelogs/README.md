@@ -4,6 +4,7 @@ Historial fragmentado por versión para consultar novedades rápidamente sin doc
 
 | Versión | Resumen | Detalle |
 | :---: | :--- | :--- |
+| **`v9.4.0`** *(Estable)* | Jerarquía **EQ (`Canción > Equipo > General`)** + **Preamp persistente** y protección Anti-saturación prioritaria; **Asistente LexWave** hasta **5,000 pistas** con detector real de duplicados/remixes, diagnóstico de archivos/carpetas, propuestas de EQ y soporte **Gemini + OpenAI + Claude** BYO Key | [`v9.4.0.md`](./v9.4.0.md) |
 | **`v9.3.1`** *(Estable)* | Fix reproducción y carátulas de **Audiolibros** (CDN directo + rotación en Modo Voz + caché offline), **YouTube Modo Voz abierto** (videos, canales y playlists) y **Asistente LexWave hasta 500 canciones** con prompts naturales, lotes y continuidad tras aprobar | [`v9.3.1.md`](./v9.3.1.md) |
 | **`v9.3.0`** *(Estable)* | Menú **Audiolibros estilo Principal** (LibriVox + Internet Archive + YouTube Modo Voz + descarga sin DRM), **Asistente LexWave** con control de puntaje y edición de playlists existentes, y fix de bloqueos y Modo Online | [`v9.3.0.md`](./v9.3.0.md) |
 | **`v9.2.1`** *(Estable)* | **Asistente LexWave** con menú unificado (API Key + Permisos), modelos no disponibles automáticos, cero pastillas técnicas ni doble lectura, tarjetas/botones limpios, Karaoke sin jerga técnica, Listas inteligentes aisladas y portadas en playlists | [`v9.2.1.md`](./v9.2.1.md) |
