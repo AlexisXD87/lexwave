@@ -7,7 +7,7 @@ Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEO
 * **Versión estable:** **[`v9.4.2` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 99`)
 * **Landing web interactiva:** [`index.html`](./index.html)
 * **Changelogs por versión:** **[`releases/changelogs/`](./releases/changelogs/README.md)**
-* **Calidad verificada:** **150/150 pruebas unitarias JVM**, base de datos **Room `v13`** (`v1 → v13`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
+* **Calidad verificada:** **155/155 pruebas unitarias JVM**, base de datos **Room `v13`** (`v1 → v13`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
 
 ---
 
@@ -15,8 +15,8 @@ Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEO
 
 | Arquitectura | Dispositivos | Descarga | Tamaño |
 | :--- | :--- | :---: | :---: |
-| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.4.2` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.2/LexWave-v9.4.2-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `24.24 MB` |
-| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.4.2` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.2/LexWave-v9.4.2-armeabi-v7a.apk)** | `22.66 MB` |
+| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.4.2` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.2/LexWave-v9.4.2-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `24.25 MB` |
+| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.4.2` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.2/LexWave-v9.4.2-armeabi-v7a.apk)** | `22.67 MB` |
 
 ---
 
@@ -25,6 +25,7 @@ Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEO
 * **Algoritmo de Recomendación v2 (post-auditoría) + Room `v13`:** Descomposición `baseAffinity` + enfriamiento temporal exponencial continuo sin acantilado (`lastSkippedAt` + `partialSkipCount`), medición de escucha activa real inmune a pausas/búfer, 4 cubetas anti-monotonía (`demotedBucket` al final + soporte *Cold Start*), PMI bidireccional suavizado Bayesiano (`k = 6`), Lift horario circular empírico (`alpha = 8`) y construcción de cola inteligente fuera del hilo principal (`Dispatchers.Default`).
 * **Taxonomía musical ampliada, Súper DJ Armónico unificado y Radio `RDAMVM` paginada:** Separación real de `Metal`, `R&B / Soul`, `Clásica / Soundtrack`, `Afrobeats / Amapiano`, `Reggae / Ska` y `Country / Folk`; reglas léxicas seguras contra falsos positivos en títulos; colaboraciones multi-artista sin contaminación `Otros`; deduplicación canónica (`ISRC` + huella 64-bit Hamming `<= 10`); Súper DJ conectado a `skipNext()` con pesos adaptativos por género; y paginación real `continuation` + prior efímero en memoria para `RDAMVM`.
 * **Notificaciones activas en segundo plano:** Aviso inmediato (`FOREGROUND_SERVICE_IMMEDIATE`) con barra de progreso real para descargas de música, análisis/importación de playlists (en vivo y por lotes) y análisis acústico local (`BPM`, `LUFS`, `Camelot`), más confirmación al completar.
+* **Fluidez, carpetas unificadas y portadas:** Botón *Fluir cola* en segundo plano sin bloqueos, análisis acústico local sin bucles repetitivos, jerarquía unificada en `Download/LexWave/` (`Portadas/`, `Carpetas/`, `Backups/` a nombre de LexWave) y recuperación de portadas con respaldo en cascada + decodificador embebido.
 
 > Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.4.2`).
 
@@ -56,9 +57,9 @@ lexwave/
 ├── releases/
 │   ├── README.md                          # Índice público de releases
 │   ├── v9.4.2.md                          # Notas y tabla de descarga de v9.4.2
-│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.4.2, 22.66 MB)
+│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.4.2, 22.67 MB)
 │   └── changelogs/                        # Historial público fragmentado por versión
-├── LexWave.apk                            # Split arm64-v8a estable vigente (v9.4.2, 24.24 MB)
+├── LexWave.apk                            # Split arm64-v8a estable vigente (v9.4.2, 24.25 MB)
 ├── index.html                             # Landing web interactiva
 ├── favicon.png                            # Ícono web
 └── README.md                              # Documentación pública principal
