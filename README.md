@@ -1,31 +1,30 @@
-﻿# LexWave — Reproductor Audiófilo Offline-First para Android (`v9.4.4`)
+﻿# LexWave — Reproductor Audiófilo Offline-First para Android (`v9.4.5`)
 
 **LexWave** *(anteriormente AuraMusic)* es un reproductor de música, radio FLAC, podcasts y audiolibros de arquitectura **Offline-First** escrito en **Kotlin + Jetpack Compose + C++17 NEON**, optimizado para Android moderno (`arm64-v8a` y `armeabi-v7a`, `AMOLED 120 Hz`, **Android 15 / SDK 35**, `minSdk 26`).
 
 Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEON (`libauraconv.so`)** con **Convolver FIR de 2 etapas (`pffft`)**, **Headphone Morphing (`±12 dB`)**, **Signalsmith Stretch (`±12 st`)**, **Aura Earprint L/R** con monitor orientativo **SPL**, ecualizador **Paramétrico Pro de hasta 32 bandas** con importador **AutoEQ / Squig.link**, catálogo offline de **125+ perfiles Harman**, cascada **USB-C Bit-Perfect de 3 niveles** (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **Súper DJ v2 Armónico (Rueda de Camelot) Ping-Pong de 0 ms**, **Forense Masivo FFT 4096 + Duplicados Acústicos 64-bit**, **Rockola LAN / Party Queue vía QR + `lexwave.local`**, **Asistente LexWave BYO API Key opcional con permisos granulares**, **Radio global FLAC con Globo 3D**, módulo aislado de **Podcasts y Audiolibros abiertos (LibriVox + Internet Archive + YouTube Modo Voz)** con AdBlock multicapa, **Android Auto (`MediaLibraryService`)** y **Widgets AMOLED `4×1` / `4×2`**.
 
-* **Versión estable:** **[`v9.4.4` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 101`)
+* **Versión estable:** **[`v9.4.5` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 102`)
 * **Landing web interactiva:** [`index.html`](./index.html)
 * **Changelogs por versión:** **[`releases/changelogs/`](./releases/changelogs/README.md)**
 * **Calidad verificada:** **161/161 pruebas unitarias JVM**, base de datos **Room `v13`** (`v1 → v13`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
 
 ---
 
-## Descargas (`v9.4.4` estable)
+## Descargas (`v9.4.5` estable)
 
 | Arquitectura | Dispositivos | Descarga | Tamaño |
 | :--- | :--- | :---: | :---: |
-| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.4.4` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.4/LexWave-v9.4.4-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `24.28 MB` |
-| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.4.4` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.4/LexWave-v9.4.4-armeabi-v7a.apk)** | `22.70 MB` |
+| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.4.5` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.5/LexWave-v9.4.5-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `24.28 MB` |
+| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.4.5` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.5/LexWave-v9.4.5-armeabi-v7a.apk)** | `22.70 MB` |
 
 ---
 
-## Novedades de `v9.4.4`
+## Novedades de `v9.4.5`
 
-* **Reproducción online corregida en el buscador:** Prioridad de streaming `VISIONOS` con `visitorData` propio y bloques de `512 KB`, eliminando el error `403` al reproducir canciones desde la búsqueda online.
-* **Asistente LexWave (BYO API Key) pulido:** Filtrado estricto de modelos realmente disponibles en la clave/cuenta del usuario, eliminación de etiquetas `GRATIS` falsas en modelos no disponibles, selector a ancho completo sin nombres cortados ni texto apilado verticalmente y continuación automática para evitar mensajes cortados.
+* **Verificación real en vivo de modelos Gemini (BYO API Key):** Al sincronizar tu clave de Google AI Studio, LexWave prueba en paralelo qué modelos responden realmente `200 OK` en tu cuenta (garantizando `Gemini 2.5 Flash`, `Gemini 2.5 Flash-Lite` y `Gemini 3.5 Flash-Lite`), ocultando modelos sin cuota (`limit: 0`) o variantes no conversacionales como `Transcribe`.
 
-> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.4.4`).
+> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.4.5`).
 
 ---
 
