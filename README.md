@@ -1,32 +1,32 @@
-﻿# LexWave — Reproductor Audiófilo Offline-First para Android (`v9.4.7`)
+﻿# LexWave — Reproductor Audiófilo Offline-First para Android (`v9.4.8`)
 
 **LexWave** *(anteriormente AuraMusic)* es un reproductor de música, radio FLAC, podcasts y audiolibros de arquitectura **Offline-First** escrito en **Kotlin + Jetpack Compose + C++17 NEON**, optimizado para Android moderno (`arm64-v8a` y `armeabi-v7a`, `AMOLED 120 Hz`, **Android 15 / SDK 35**, `minSdk 26`).
 
 Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 NEON (`libauraconv.so`)** con **Convolver FIR de 2 etapas (`pffft`)**, **Headphone Morphing (`±12 dB`)**, **Signalsmith Stretch (`±12 st`)**, **Aura Earprint L/R** con monitor orientativo **SPL**, ecualizador **Paramétrico Pro de hasta 32 bandas** con importador **AutoEQ / Squig.link**, catálogo offline de **125+ perfiles Harman**, cascada **USB-C Bit-Perfect de 3 niveles** (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **Súper DJ v2 Armónico (Rueda de Camelot) Ping-Pong de 0 ms**, **Forense Masivo FFT 4096 + Duplicados Acústicos 64-bit**, **Rockola LAN / Party Queue vía QR + `lexwave.local`**, **Asistente LexWave BYO API Key opcional con permisos granulares**, **Radio global FLAC con Globo 3D**, módulo aislado de **Podcasts y Audiolibros abiertos (LibriVox + Internet Archive + YouTube Modo Voz)** con AdBlock multicapa, **Android Auto (`MediaLibraryService`)** y **Widgets AMOLED `4×1` / `4×2`**.
 
-* **Versión estable:** **[`v9.4.7` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 104`)
+* **Versión estable:** **[`v9.4.8` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 105`)
 * **Landing web interactiva:** [`index.html`](./index.html)
 * **Changelogs por versión:** **[`releases/changelogs/`](./releases/changelogs/README.md)**
-* **Calidad verificada:** **165/165 pruebas unitarias JVM**, base de datos **Room `v13`** (`v1 → v13`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
+* **Calidad verificada:** **168/168 pruebas unitarias JVM**, base de datos **Room `v13`** (`v1 → v13`) y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
 
 ---
 
-## Descargas (`v9.4.7` estable)
+## Descargas (`v9.4.8` estable)
 
 | Arquitectura | Dispositivos | Descarga | Tamaño |
 | :--- | :--- | :---: | :---: |
-| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.4.7` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.7/LexWave-v9.4.7-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `24.30 MB` |
-| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.4.7` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.7/LexWave-v9.4.7-armeabi-v7a.apk)** | `22.72 MB` |
+| **AArch64 (`arm64-v8a`)** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.4.8` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.8/LexWave-v9.4.8-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `24.31 MB` |
+| **ARMv7 (`armeabi-v7a`)** | Android 32-bit / gama de entrada | **[Descargar `v9.4.8` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.8/LexWave-v9.4.8-armeabi-v7a.apk)** | `22.73 MB` |
 
 ---
 
-## Novedades de `v9.4.7`
+## Novedades de `v9.4.8`
 
-* **Fin del crash `CursorWindow` en bibliotecas grandes y 90% menos carga SQLite:** Todas las consultas de listas excluyen `syncedLyrics` (`NULL AS syncedLyrics`, cargando letras solo al abrir la canción/Karaoke), las lecturas completas se paginan en bloques seguros y Biblioteca reduce sus 8-10 consultas simultáneas a derivaciones en segundo plano (`Dispatchers.Default`).
-* **Adiós a las caídas a 1 FPS y bloqueos de 2 segundos:** Escrituras Room agrupadas en `@Transaction` para el escaneo local y análisis acústico, `scanLocalAudioFiles()` y agrupaciones de artistas/álbumes/carpetas movidas fuera del hilo principal y arranque diferido de `WorkManager`.
-* **Navegación instantánea y scroll 60/120 Hz:** Pestañas principales preservadas en memoria sin desmontarse, 10 flujos de modales fuera de la raíz, `DropdownMenu` bajo demanda, caché LRU para `Palette` y portadas/embebidos con downsampling exacto `RGB_565`.
+* **Playlists masivas (1,500 a 100,000+ canciones) sin trabas ni crash en aleatorio:** Se eliminaron los escaneos `File.exists()` en el hilo UI en collages de portadas, `playlistPreviewTracksMap` guarda solo 4 vistas previas por playlist, `applyArtistSpacing` pasa de `O(N^2)` a `O(N)` y `toggleShuffle()` / `playShuffled()` / `skipNext()` corren en `Dispatchers.Default` con arranque instantáneo en `0 ms`.
+* **Pausa automática al bajar volumen a 0:** Al llevar el volumen multimedia a `0` o silenciar, el reproductor se pausa automáticamente (configurable en **Ajustes > Reproducción**).
+* **Daily Mixes de 100 canciones y Playlists comunitarias variadas:** Los Daily Mixes ahora incluyen hasta **100 canciones** por mix (antes 35/30) y las playlists **"De la comunidad"** rotan diariamente según tus géneros/artistas + botón **"Renovar"**.
 
-> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.4.7`).
+> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.4.8`).
 
 ---
 
@@ -55,8 +55,8 @@ lexwave/
 ├── .github/workflows/publish-release.yml  # Publicación automática de GitHub Releases por tag v*
 ├── releases/
 │   ├── README.md                          # Índice público de releases
-│   ├── v9.4.7.md                          # Notas y tabla de descarga de v9.4.7
-│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.4.7, 22.72 MB)
+│   ├── v9.4.8.md                          # Notas y tabla de descarga de v9.4.8
+│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.4.8, 22.73 MB)
 │   └── changelogs/                        # Historial público fragmentado por versión
 ├── LexWave.apk                            # Split arm64-v8a estable vigente (v9.4.7, 24.30 MB)
 ├── index.html                             # Landing web interactiva
