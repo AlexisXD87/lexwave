@@ -1078,25 +1078,16 @@ function Showcase() {
 const Chips = ({ items, cls = '' }) => html`<div className="chips">${items.map(c => html`<span key=${c} className=${'chip ' + cls}>${c}</span>`)}</div>`;
 const Bul = ({ items }) => html`<ul className="bul">${items.map(b => html`<li key=${b}>${b}</li>`)}</ul>`;
 
-function Pillars() {
-  return html`<div className="grid3">${DATA.pillars.map((p, i) => html`<${R} key=${p.t} d=${i * 110}><div className="card spot pil" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n=${p.ic}/></span><h3>${p.t}</h3><p>${p.p}</p></div><//>`)}</div>`;
-}
-
 const FEATS = [
-  ['sliders', 'Sonido a tu medida', 'Elige un ajuste listo para tus audífonos o cámbialo tú mismo.'],
-  ['disc', 'Mezcla tipo DJ', 'Una canción se une con la siguiente sin silencios.'],
-  ['layers', 'Todo en un lugar', 'Tu música, podcasts y radio juntos. Importa tus playlists de Spotify o YouTube Music.'],
-  ['activity', 'Calidad real', 'Te avisa si un archivo dice ser de alta calidad pero no lo es.'],
-  ['mic', 'Letras karaoke', 'Sigue la letra palabra por palabra mientras suena.'],
-  ['phone', 'Más comodidad', 'Widgets en tu pantalla y compatible con Android Auto.']
+  ['headphones', 'Suena mejor', 'Ajuste automático para tus audífonos, ecualizador a tu gusto y mezcla continua sin silencios entre canciones.'],
+  ['folder', 'Es tuya de verdad', 'Usa tus propios archivos (FLAC, MP3, WAV, Opus) junto con streaming, podcasts y radio. Sin suscripciones.'],
+  ['lock', 'Privada y sin anuncios', 'Cero anuncios, cero cuentas obligatorias y cero rastreo. Todo funciona directamente en tu teléfono.'],
+  ['phone', 'Lista para tu día', 'Importa tus playlists de Spotify o YouTube Music, usa widgets en tu pantalla o conéctala a Android Auto.']
 ];
-function FeatureGrid() {
-  return html`<div className="grid3" style=${{ marginTop: 22 }}>${FEATS.map(([ic, t, p], i) => html`<${R} key=${t} d=${i * 80}><div className="card spot pil" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n=${ic}/></span><h3>${t}</h3><p>${p}</p></div><//>`)}</div>`;
-}
 function Features() {
   return html`<section id="caracteristicas" className="sec"><div className="wrap">
     <${Head} eyebrow="Qué hace" title="Lo mejor de LexWave" sub="Todo lo que necesitas para disfrutar tu música, sin complicaciones."/>
-    <${Pillars}/><${FeatureGrid}/></div></section>`;
+    <div className="two">${FEATS.map(([ic, t, p], i) => html`<${R} key=${t} d=${i * 90}><div className="card spot pil" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n=${ic}/></span><h3>${t}</h3><p>${p}</p></div><//>`)}</div></div></section>`;
 }
 
 /* =====================================================================
