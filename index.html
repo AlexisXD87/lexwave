@@ -1,4 +1,4 @@
-﻿<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" href="favicon.png"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" type="image/png" href="favicon.png"></head><body>
 <title>LexWave</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -566,6 +566,17 @@ a,button{-webkit-tap-highlight-color:transparent}
   .tile{width:34px;height:34px}
   .burger{width:40px;height:40px}
 }
+/* estilo sobrio: sin resplandores neon */
+:root{--topglow:#0c0c12;--violet-t:#a5a0e0;--blue-t:#8fb0e6;--cyan-t:#8fc3d9;
+  --grad:linear-gradient(100deg,#8f88e6,#7aa2e6);--grad-soft:linear-gradient(100deg,#a8a3ea,#8fb3ea)}
+.blob{display:none!important}
+.ambient{background:radial-gradient(ellipse 90% 35% at 50% -8%,#0c0c12,transparent 70%)!important}
+.tile,.btn-p,.btn-p:hover,.tab-ind,.hub,.md,.art,.dot,.phone{box-shadow:none!important}
+.dl{animation:none!important;box-shadow:none!important;background:#07080f!important;border:1px solid var(--line2)!important}
+.eco::before,.eco::after{opacity:.2!important}
+.hero .halo,.halo{opacity:.25!important}
+.aura{opacity:.22!important}
+.dot{animation:none!important}
 </style>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
@@ -589,14 +600,14 @@ const DATA = {
     privacy: '0 anuncios · 0 rastreadores · Sin cuenta'
   },
   nav: [
-    ['inicio', 'Inicio'], ['caracteristicas', 'Características'], ['interfaz', 'Interfaz'], ['comparativa', 'Comparativa'],
-    ['quienes-somos', 'Quiénes somos'], ['ecosistema', 'Ecosistema'], ['contacto', 'Contacto']
+    ['inicio', 'Inicio'], ['caracteristicas', 'Qué hace'], ['interfaz', 'La app'], ['comparativa', 'Comparativa'],
+    ['quienes-somos', 'Historia'], ['ecosistema', 'Más proyectos'], ['contacto', 'Contacto']
   ],
   metrics: [
-    { to: 24.34, dec: 2, suf: ' MB', l: 'APK ligero con R8' },
-    { to: 64, suf: '-bit', l: 'Motor DSP sin pausas' },
-    { to: 125, suf: '+', l: 'Perfiles AutoEQ offline' },
-    { to: 0, from: 120, suf: ' ms', l: 'Cruce DJ Automix' }
+    { to: 24, suf: ' MB', l: 'Ligera, ocupa poco' },
+    { to: 0, suf: '', l: 'Anuncios' },
+    { to: 125, suf: '+', l: 'Audífonos con ajuste listo' },
+    { to: 0, suf: ' s', l: 'De pausa entre canciones' }
   ],
   tracks: [
     { t: 'Cauce nocturno', a: 'Artista de ejemplo', g: 'Pop', c: ['#8B5CF6', '#3B82F6'], sec: 207 },
@@ -604,9 +615,9 @@ const DATA = {
     { t: 'Marea de cobre', a: 'Voces del Valle', g: 'Electrónica', c: ['#06B6D4', '#2563EB'], sec: 241 }
   ],
   pillars: [
-    { ic: 'headphones', t: 'Suena mejor', p: 'Motor de audio de nivel estudio que se adapta a tus audífonos, a tu volumen y a tu oído.' },
-    { ic: 'folder', t: 'Es realmente tuya', p: 'Archivos reales (FLAC, ALAC, MP3, WAV, Opus). Editas etiquetas y portadas dentro del archivo, borrado físico real y respaldos portables. Nada desaparece si dejas de pagar.' },
-    { ic: 'lock', t: 'Piensa sin espiarte', p: 'Cero rastreadores, cero anuncios, sin cuentas obligatorias. Daily Mixes, Ritmos y estadísticas se calculan localmente en tu teléfono.' }
+    { ic: 'headphones', t: 'Suena mejor', p: 'Se ajusta a tus audífonos para que tu música se escuche clara y con buenos graves.' },
+    { ic: 'folder', t: 'Es tuya de verdad', p: 'Usa tus propios archivos de música. Nadie te la quita si dejas de pagar, porque no hay nada que pagar.' },
+    { ic: 'lock', t: 'Sin espiarte', p: 'Sin anuncios, sin cuentas y sin rastreo. Todo se queda en tu teléfono.' }
   ],
   weapons: [
     { id: 'dsp', ic: 'cpu', short: 'Motor DSP de 64 bits', t: 'Motor DSP de 64 bits y USB-C Bit-Perfect',
@@ -631,47 +642,42 @@ const DATA = {
           'Compatible con Android Auto y Widgets AMOLED (4x1 y 4x2).'] }
   ],
   screens: [
-    { id: 'player', ic: 'play', t: 'Reproductor', d: 'Resplandor difuminado con los colores de la portada, pill con la ruta de señal, botones en cápsula y acceso rápido al Mix.' },
-    { id: 'eq', ic: 'sliders', t: 'Ecualizador inteligente', d: 'General, Equipos y Canciones. Modo Fácil, 10 Bandas o Paramétrico, con anti-saturación activa y botón Comparar.' },
-    { id: 'home', ic: 'home', t: 'Pantalla principal', d: 'Elige el ambiente y fluye la cola con una vibra: Energía y Ritmo, o Noche y Calma.' },
-    { id: 'radio', ic: 'globe', t: 'Radio global FLAC', star: true, d: 'Un globo con emisoras de todo el mundo, filtros por país y FLAC, y calidad sin pérdida en vivo.' },
-    { id: 'pod', ic: 'podcast', t: 'Podcasts y libros', d: 'Soporte RSS, destacados del día y un top del momento numerado.' },
-    { id: 'lib', ic: 'bookmark', t: 'Biblioteca unificada', d: 'Playlists, listas inteligentes, importación, tu dispositivo, descargas y LexWave Wrapped mensual.' }
+    { id: 'player', ic: 'play', t: 'Reproductor', d: 'Se ve con los colores de la portada y tiene todo a un toque.' },
+    { id: 'eq', ic: 'sliders', t: 'Ecualizador', d: 'Cambia el sonido a tu gusto, con un modo fácil para empezar.' },
+    { id: 'home', ic: 'home', t: 'Inicio', d: 'Elige tu ánimo, enérgico o tranquilo, y la música te sigue.' },
+    { id: 'radio', ic: 'globe', t: 'Radio del mundo', star: true, d: 'Gira el globo y escucha emisoras de cualquier país.' },
+    { id: 'pod', ic: 'podcast', t: 'Podcasts y libros', d: 'Tus podcasts favoritos y audiolibros gratis.' },
+    { id: 'lib', ic: 'bookmark', t: 'Tu biblioteca', d: 'Playlists, descargas y la música de tu teléfono en un solo lugar.' }
   ],
   cmpCols: ['LexWave', 'Spotify', 'YT Music', 'Deezer', 'Apple/Tidal', 'Poweramp'],
   cmp: [
-    ['Sin suscripción ni anuncios', 'y', 'n', 'n', 'n', 'n', 'p'],
-    ['Archivos locales + streaming juntos', 'y', 'p', 'p', 'p', 'p', 'p'],
-    ['DSP 64-bit, AutoEQ y EQ por canción', 'y', 'p', 'n', 'p', 'n', 'y'],
-    ['USB-C Bit-Perfect confirmado', 'y', 'n', 'n', 'n', 'p', 'y'],
-    ['Detector forense de FLAC real', 'y', 'n', 'n', 'n', 'n', 'n'],
-    ['DJ Automix con Bass-Swap y Beatgrid', 'y', 'p', 'n', 'n', 'p', 'p'],
-    ['Karaoke + ajuste Bluetooth + .lrc local', 'y', 'p', 'p', 'p', 'p', 'p'],
-    ['Control de almacenamiento y borrado', 'y', 'n', 'n', 'n', 'n', 'p'],
-    ['Edición de etiquetas y renombrado', 'y', 'n', 'n', 'n', 'p', 'p'],
-    ['Servidor propio (Navidrome)', 'y', 'n', 'n', 'n', 'n', 'n'],
-    ['Wrapped mensual sin internet', 'y', 'p', 'p', 'p', 'p', 'n'],
-    ['Descargas tuyas, sin DRM', 'y', 'n', 'n', 'n', 'n', 'y'],
-    ['Catálogo lossless masivo (100M+)', 'p', 'n', 'n', 'y', 'y', 'p'],
-    ['Sincronización multi-dispositivo', 'p', 'y', 'y', 'y', 'y', 'n']
+    ['Gratis y sin anuncios', 'y', 'n', 'n', 'n', 'n', 'p'],
+    ['Tu música y streaming juntos', 'y', 'p', 'p', 'p', 'p', 'p'],
+    ['Ajuste de sonido para tus audífonos', 'y', 'p', 'n', 'p', 'n', 'y'],
+    ['Mezcla entre canciones sin pausas', 'y', 'p', 'n', 'n', 'p', 'p'],
+    ['Letras karaoke', 'y', 'p', 'p', 'p', 'p', 'p'],
+    ['Funciona sin internet', 'y', 'p', 'p', 'p', 'p', 'y'],
+    ['Sin cuenta y sin rastreo', 'y', 'n', 'n', 'n', 'n', 'y'],
+    ['Millones de canciones incluidas', 'p', 'y', 'y', 'y', 'y', 'n'],
+    ['Sincroniza entre dispositivos', 'p', 'y', 'y', 'y', 'y', 'n']
   ],
-  limits: ['Solo Android arm64.', 'Sin Cast ni DLNA, y sin nube automática.', 'Letras sin traducción todavía.', 'Desarrollo independiente de un solo creador.'],
-  roadmap: ['Soporte Google Cast / DLNA', 'Sincronización opcional (WebDAV / Syncthing)', 'Traducción y romanización de letras en vivo', 'Más arquitecturas y comunidad'],
+  limits: ['Solo funciona en Android.', 'Aún no envía música a la TV o bocinas.', 'No guarda tu música en la nube.', 'Lo hace una sola persona, así que puede tener errores.'],
+  roadmap: ['Enviar música a la TV y bocinas', 'Copia de seguridad opcional', 'Letras traducidas', 'Más teléfonos compatibles'],
   values: [
-    ['Propiedad real', 'Tus archivos te pertenecen para siempre.'],
-    ['Transparencia técnica', 'Te mostramos la ruta de señal real y hasta si un FLAC es falso. También te decimos lo que aún falta por construir.'],
-    ['Privacidad por diseño', 'Sin cuentas forzadas ni venta de hábitos de escucha.'],
-    ['Ingeniería contra la mediocridad', 'Cada función existe para resolver una molestia real, nunca para rellenar un currículum.']
+    ['Tuya', 'Tus archivos te pertenecen siempre.'],
+    ['Honesta', 'Te decimos qué hace bien y qué le falta.'],
+    ['Privada', 'Sin cuentas ni venta de tus datos.'],
+    ['Útil', 'Cada función resuelve un problema real.']
   ],
   eco: [
     { n: 'LexWave', tag: 'App destacada', kind: 'Audio Android', ic: 'music', main: true, st: 'Beta v9.4.0',
-      p: 'El reproductor audiófilo offline-first con motor DSP de 64 bits, DJ Automix 0 ms y control total de biblioteca.', chips: ['DSP 64-bit', 'DJ Automix', 'Offline-first'] },
+      p: 'Reproductor de música para Android: suena muy bien, funciona sin internet y es gratis.', chips: ['Sin anuncios', 'Sin internet', 'Gratis'] },
     { n: 'Mercalex', tag: 'El primer gran reto', kind: 'Marketplace web', ic: 'store', url: 'https://mercalexapp.com',
-      p: 'Nacido de probar hasta dónde podía llegar un proyecto ambicioso construido sobre la marcha. Más de 100,000 líneas de código y alrededor de un centenar de rutas organizadas por estado, ciudad, tienda y producto.', chips: ['100,000+ líneas', '~100 rutas'] },
+      p: 'Un marketplace web para comprar y vender por estado, ciudad y tienda.', chips: ['Compras', 'Tiendas locales'] },
     { n: 'LexCore Utilities', tag: 'El fin del estrés por tareas simples', kind: 'Utilidades web', ic: 'wrench', st: 'En construcción',
-      p: 'Creado por el hartazgo de anuncios invasivos, cobros absurdos y quema innecesaria de tokens de IA para tareas básicas. Concentra en un solo lugar, sin fricciones: conversión limpia de archivos (como Word a Markdown sin romper tablas), gestión de PDFs, transferencias sin cable, migración de Spotify, transcripción ilimitada y extracción multimedia.', chips: ['Word a Markdown', 'PDFs', 'Transcripción', 'Migración de Spotify'] },
+      p: 'Herramientas web simples para tareas del día a día: convertir archivos, trabajar con PDFs y más, sin anuncios.', chips: ['Archivos', 'PDFs', 'Sin anuncios'] },
     { n: 'LexMind', tag: 'Sistema de estudio a la medida', kind: 'EdTech web', ic: 'cap', url: 'https://lexmind-guias.vercel.app',
-      p: 'Inició como repositorio personal para dominar materias de la FCA UACH con apps ligeras interactivas (flashcards, mapas visuales, visores de diapositivas, ejercicios prácticos y simuladores de examen) y evolucionó a un centro público unificado para ahorrar horas de estudio a otros estudiantes.', chips: ['Flashcards', 'Simuladores de examen', 'Mapas visuales'] }
+      p: 'Guías de estudio interactivas para estudiantes: tarjetas, mapas visuales y simuladores de examen.', chips: ['Tarjetas', 'Simuladores de examen', 'Mapas visuales'] }
   ],
   changelog: [
     { v: '9.4.0', t: 'Jerarquía de Ecualizador + Preamp persistente y Asistente IA Multi-Proveedor (5,000 pistas)',
@@ -892,7 +898,7 @@ function Nav({ openDl }) {
     <div className="nav-in"><${Brand}/>
       <nav className="links" ref=${box} aria-label="Principal"><span className="ind" style=${{ left: ind.l, width: ind.w, opacity: ind.o }}></span>
         ${DATA.nav.map(([id, l]) => html`<a key=${id} data-id=${id} href=${'#' + id} className=${active === id ? 'on' : ''} onClick=${e => nav(id, e)}>${l}</a>`)}</nav>
-      <button className="btn btn-p btn-sm" onClick=${() => { setOpen(false); openDl(); }}><${Icon} n="download"/>Descargar Beta</button>
+      <button className="btn btn-p btn-sm" onClick=${() => { setOpen(false); openDl(); }}><${Icon} n="download"/>Descargar</button>
       <button className="burger" aria-label=${open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded=${open} onClick=${() => setOpen(!open)}><${Icon} n=${open ? 'x' : 'menu'} className="i" /></button>
     </div>
     ${open && html`<div className="nav-in" style=${{ position: 'relative', padding: 0, border: 0, background: 'none', display: 'block' }}><div className="menu">
@@ -1048,13 +1054,13 @@ function Hero({ openDl }) {
   const [c, setC] = useState(['#8B5CF6', '#06B6D4']); const [hr, hv] = useInView({ threshold: .2 });
   return html`<section id="inicio" className="hero"><${WaveField}/><div className="wrap hero-grid" style=${{ position: 'relative' }}>
     <div style=${{ minWidth: 0 }}>
-      <${R}><span className="badge"><i className="dot"></i>En desarrollo · v${DATA.app.version} ${DATA.app.channel} para Android (arm64)</span><//>
-      <h1 className=${'words ' + (hv ? 'in' : '')} ref=${hr}>${'El reproductor audiófilo que no muere'.split(' ').map((w, i) => html`<${React.Fragment} key=${i}><span className="wm"><span className="w" style=${{ '--i': i, '--b': '150ms' }}>${w}</span></span>${' '}<//>`)}
-        <span className="wm gl"><span className="w grad-t" style=${{ '--i': 6, '--b': '150ms' }}>cuando pierdes señal.</span></span></h1>
-      <${R} d=${250} className="tag">Tu música, tuya de verdad<//>
-      <${R} d=${320} as="p" className="sub">Calidad de estudio en 64 bits, mezclas tipo DJ sin pausas, streaming híbrido y control total de tus archivos locales. Gratis, sin anuncios, sin cuentas y 100% privado.<//>
-      <${R} d=${420} className="cta"><button className="btn btn-p" onClick=${openDl}><${Icon} n="download"/>Descargar APK v${DATA.app.version} (${DATA.app.size})</button>
-        <a className="btn btn-s" href="#caracteristicas" onClick=${e => go('caracteristicas', e)}>Ver por qué suena mejor<${Icon} n="arrow"/></a><//>
+      <${R}><span className="badge"><i className="dot"></i>Versión beta · Solo para Android</span><//>
+      <h1 className=${'words ' + (hv ? 'in' : '')} ref=${hr}>${'Tu música suena mejor,'.split(' ').map((w, i) => html`<${React.Fragment} key=${i}><span className="wm"><span className="w" style=${{ '--i': i, '--b': '150ms' }}>${w}</span></span>${' '}<//>`)}
+        <span className="wm gl"><span className="w grad-t" style=${{ '--i': 4, '--b': '150ms' }}>incluso sin internet.</span></span></h1>
+      <${R} d=${250} className="tag">Gratis, sin anuncios y sin cuentas<//>
+      <${R} d=${320} as="p" className="sub">Un reproductor para Android con sonido de alta calidad. Pon tu propia música, escúchala donde sea y olvídate de anuncios y suscripciones.<//>
+      <${R} d=${420} className="cta"><button className="btn btn-p" onClick=${openDl}><${Icon} n="download"/>Descargar gratis</button>
+        <a className="btn btn-s" href="#caracteristicas" onClick=${e => go('caracteristicas', e)}>Ver qué puede hacer<${Icon} n="arrow"/></a><//>
       <${R} d=${520} className="metrics">${DATA.metrics.map(m => html`<div className="metric" key=${m.l}><strong><${Count} to=${m.to} dec=${m.dec || 0} from=${m.from || 0} suf=${m.suf}/></strong><span>${m.l}</span></div>`)}<//>
     </div>
     <${R} dir="s" d=${200} className="visual" style=${{ '--c1': c[0], '--c2': c[1] }}>
@@ -1068,7 +1074,7 @@ function Hero({ openDl }) {
 function Showcase() {
   const [k, setK] = useState(0); const S = DATA.screens; const Cmp = SCREEN[S[k].id];
   return html`<section id="interfaz" className="sec"><div className="wrap">
-    <${Head} eyebrow="Interfaz real a 120 Hz" title="Conoce la interfaz real a 120 Hz" sub="Seis pantallas de la app, con la misma jerarquía y atmósfera. Toca los controles dentro del teléfono: responden."/>
+    <${Head} eyebrow="La app" title="Así se ve LexWave" sub="Toca las opciones de la izquierda y prueba los botones dentro del teléfono."/>
     <div className="show"><div className="shtabs" role="tablist" aria-label="Pantallas de la app">${S.map((s, i) => html`<${R} key=${s.id} d=${i * 70} dir="l"><button role="tab" aria-selected=${k === i} className=${'shtab' + (k === i ? ' on' : '')} onClick=${() => setK(i)} style=${{ width: '100%' }}>
       <span className="ico"><${Icon} n=${s.ic}/></span><span><h3>${s.t}${s.star && html`<span className="chip cy">Destacada</span>`}</h3><p>${s.d}</p></span></button><//>`)}</div>
       <${R} dir="r" className="vis"><div style=${{ position: 'relative' }}><${PhoneFrame}><${Cmp} key=${S[k].id}/><//></div><//></div>
@@ -1085,160 +1091,21 @@ function Pillars() {
   return html`<div className="grid3">${DATA.pillars.map((p, i) => html`<${R} key=${p.t} d=${i * 110}><div className="card spot pil" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n=${p.ic}/></span><h3>${p.t}</h3><p>${p.p}</p></div><//>`)}</div>`;
 }
 
-/* DSP: compensacion ISO 226 ilustrativa */
-function IsoSim() {
-  const [vol, setVol] = useState(25); const G = 11 * Math.pow(1 - vol / 100, 1.6);
-  const X = f => 44 + (Math.log10(f) - Math.log10(20)) / 3 * 456, Y = g => 190 - g / 12 * 172; let d = '';
-  for (let i = 0; i <= 80; i++) { const f = 20 * Math.pow(1000, i / 80); d += (i ? 'L' : 'M') + X(f).toFixed(1) + ' ' + Y(G / (1 + Math.pow(f / 180, 2))).toFixed(1); }
-  return html`<div className="sim"><h4>Compensación de graves por volumen <span className="chip">Ilustrativo</span></h4>
-    <svg viewBox="0 0 520 215" role="img" aria-label="Curva de compensación de graves"><defs><linearGradient id="isog" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#8B5CF6" stopOpacity=".5"/><stop offset="1" stopColor="#8B5CF6" stopOpacity="0"/></linearGradient></defs>
-      ${[0, 3, 6, 9, 12].map(g => html`<g key=${g}><line x1="44" x2="500" y1=${Y(g)} y2=${Y(g)} stroke="rgba(255,255,255,.08)"/><text x="38" y=${Y(g) + 4} textAnchor="end">+${g}</text></g>`)}
-      ${[[20, '20 Hz'], [100, '100'], [1000, '1 kHz'], [10000, '10 kHz'], [20000, '20 kHz']].map(([f, l]) => html`<text key=${l} x=${X(f)} y="208" textAnchor="middle">${l}</text>`)}
-      <path d=${d + 'L500 190L44 190Z'} fill="url(#isog)"/><path d=${d} fill="none" stroke="#A78BFA" strokeWidth="2.5" strokeLinecap="round" style=${{ transition: 'd .2s' }}/><text x="46" y="12">dB</text></svg>
-    <div style=${{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}><label htmlFor="iso-vol" style=${{ fontWeight: 500 }}>Volumen</label>
-      <input id="iso-vol" className="rng" type="range" min="0" max="100" value=${vol} onChange=${e => setVol(+e.target.value)} style=${{ flex: 1, minWidth: 140, margin: 0, height: 8 }}/>
-      <span className="chip vi" style=${{ minWidth: 120, justifyContent: 'center' }}>+${(G * .9).toFixed(1)} dB a 60 Hz</span></div>
-    <p className="note">Forma ilustrativa. La compensación real sigue ISO 226:2023 y depende de tu nivel de escucha.</p></div>`;
-}
-
-/* DJ Automix */
-const TRN = [
-  { id: 'bass', n: 'Bass-Swap con beatmatch', dur: '9 a 14 s', secs: 12, xl: 'Graves de la pista entrante', d: 'Las dos pistas se alinean a tempo. En el punto exacto del compás los graves de la pista saliente se cortan y entran los de la nueva, sin que se pisen.',
-    A: t => 1 - smooth((t - .35) / .5), B: t => smooth((t - .15) / .5), X: t => smooth((t - .48) / .04) },
-  { id: 'echo', n: 'Echo-Out Drop', dur: '~3 s', secs: 3, xl: 'Eco de la pista saliente', d: 'La pista saliente se apaga con un eco que se desvanece y la nueva entra de golpe en el drop. Sirve para cortar rápido entre temas de energía distinta.',
-    A: t => clamp(Math.exp(-4.5 * t) + .2 * Math.max(0, Math.sin(t * Math.PI * 6)) * Math.exp(-2.5 * t), 0, 1), B: t => smooth((t - .55) / .08), X: t => .6 * Math.max(0, Math.sin(t * Math.PI * 6)) * Math.exp(-2.5 * t) },
-  { id: 'bridge', n: 'Puente Creativo Súper DJ', dur: '8 a 11 s', secs: 9.5, xl: 'Filtro y reverb', d: 'Un puente más largo: filtros y reverb suavizan la salida mientras la pista nueva entra. Útil entre géneros muy distintos.',
-    A: t => 1 - smooth((t - .15) / .6), B: t => smooth((t - .35) / .55), X: t => Math.pow(Math.sin(Math.PI * t), 2) }
+const FEATS = [
+  ['sliders', 'Sonido a tu medida', 'Elige un ajuste listo para tus audífonos o cámbialo tú mismo.'],
+  ['disc', 'Mezcla tipo DJ', 'Una canción se une con la siguiente sin silencios.'],
+  ['layers', 'Todo en un lugar', 'Tu música, podcasts y radio juntos. Importa tus playlists de Spotify o YouTube Music.'],
+  ['activity', 'Calidad real', 'Te avisa si un archivo dice ser de alta calidad pero no lo es.'],
+  ['mic', 'Letras karaoke', 'Sigue la letra palabra por palabra mientras suena.'],
+  ['phone', 'Más comodidad', 'Widgets en tu pantalla y compatible con Android Auto.']
 ];
-function DJSim() {
-  const [k, setK] = useState(0); const [ref, vis] = useInView({ threshold: .1 }, false); const T = TRN[k]; const t = useLoop(T.secs * 450, vis);
-  const X = u => 40 + u * 465, Y = v => 170 - v * 156; const path = f => { let d = ''; for (let i = 0; i <= 90; i++) { const u = i / 90; d += (i ? 'L' : 'M') + X(u).toFixed(1) + ' ' + Y(f(u)).toFixed(1); } return d; };
-  const lv = f => Math.round(f(t) * 100);
-  return html`<div className="sim" ref=${ref}><h4>Selector de transición</h4>
-    <div className="seg" role="tablist" aria-label="Transiciones">${TRN.map((x, i) => html`<button key=${x.id} role="tab" aria-selected=${k === i} className=${k === i ? 'on' : ''} onClick=${() => setK(i)}>${x.n}</button>`)}</div>
-    <svg viewBox="0 0 520 200" role="img" aria-label=${'Curvas de volumen de ' + T.n}>
-      ${[0, .5, 1].map(v => html`<g key=${v}><line x1="40" x2="505" y1=${Y(v)} y2=${Y(v)} stroke="rgba(255,255,255,.08)"/><text x="34" y=${Y(v) + 4} textAnchor="end">${v * 100}%</text></g>`)}
-      ${[0, .5, 1].map(u => html`<text key=${u} x=${X(u)} y="192" textAnchor=${u === 0 ? 'start' : u === 1 ? 'end' : 'middle'}>${(u * T.secs).toFixed(u === 0 || T.secs % 2 === 0 ? 0 : 1)} s</text>`)}
-      <g key=${T.id}><path d=${path(T.A)} pathLength="1" fill="none" stroke="#A78BFA" strokeWidth="3" strokeLinecap="round" strokeDasharray="1" style=${{ animation: 'draw 1s ease forwards' }}/>
-        <path d=${path(T.B)} pathLength="1" fill="none" stroke="#22D3EE" strokeWidth="3" strokeLinecap="round" strokeDasharray="1" style=${{ animation: 'draw 1s .15s ease forwards', strokeDashoffset: 1 }}/>
-        <path d=${path(T.X)} fill="none" stroke="#fff" strokeWidth="1.6" strokeDasharray="5 5" opacity=".7"/></g>
-      <line x1=${X(t)} x2=${X(t)} y1="10" y2="172" stroke="#fff" strokeWidth="1.5" opacity=".8"/><circle cx=${X(t)} cy=${Y(T.B(t))} r="4.5" fill="#22D3EE"/><circle cx=${X(t)} cy=${Y(T.A(t))} r="4.5" fill="#A78BFA"/></svg>
-    <div style=${{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 10 }}>
-      ${[['deck0', 'Saliente', '#A78BFA', T.A], ['deck1', 'Entrante', '#22D3EE', T.B]].map(([n, l, c, f]) => html`<div key=${n} style=${{ padding: '10px 12px', border: '1px solid var(--line)', borderRadius: 14 }}><div style=${{ display: 'flex', justifyContent: 'space-between', fontSize: '.8rem' }}><b>${n}</b><span className="mute">${l} · RMS ${lv(f)}%</span></div><div style=${{ height: 6, background: 'rgba(255,255,255,.08)', borderRadius: 9, marginTop: 8, overflow: 'hidden' }}><i style=${{ display: 'block', height: '100%', width: lv(f) + '%', background: c }}></i></div></div>`)}</div>
-    <div className="chips"><span className="chip vi">Duración ${T.dur}</span><span className="chip">Línea punteada: ${T.xl}</span><span className="chip cy">Sincronizado con Sleep Timer</span></div>
-    <p style=${{ color: '#cbd5e1' }}>${T.d}</p></div>`;
-}
-
-/* Hibrido */
-const SRC = [
-  { id: 'local', ic: 'folder', n: 'Archivos locales', s: 'FLAC, ALAC, MP3, WAV y Opus' }, { id: 'stream', ic: 'wifi', n: 'Streaming gratis resiliente', s: 'Opus 160 kbps' },
-  { id: 'server', ic: 'server', n: 'Servidor propio', s: 'Navidrome / OpenSubsonic · AES-256-GCM en Android Keystore' }, { id: 'arch', ic: 'archive', n: 'Internet Archive', s: 'Conciertos y FLAC público con pre-escucha' }];
-const QUE = [['Cauce nocturno', 'local', 'FLAC'], ['Costa sin ruido', 'stream', 'OPUS 160'], ['Directo en vivo, 1987', 'arch', 'FLAC'], ['Marea de cobre', 'server', 'FLAC'], ['Ruta 12 en vacío', 'local', 'MP3'], ['Eco de invierno', 'stream', 'OPUS 160'], ['Sesión abierta', 'arch', 'FLAC'], ['Camino largo', 'server', 'ALAC']];
-function HybridSim() {
-  const [on, setOn] = useState({ local: 1, stream: 1, server: 1, arch: 1 }); const [url, setUrl] = useState('');
-  const det = (() => { const u = url.toLowerCase(); if (!u.trim()) return ''; if (u.includes('spotify')) return 'Spotify'; if (u.includes('music.youtube') || u.includes('youtube')) return 'YouTube Music'; if (u.includes('deezer')) return 'Deezer'; if (u.includes('apple')) return 'Apple Music'; if (u.endsWith('.m3u')) return 'archivo .m3u'; if (u.endsWith('.csv')) return 'archivo .csv'; return '?'; })();
-  const q = QUE.filter(r => on[r[1]]);
-  return html`<div className="sim"><h4>Una sola cola, cuatro fuentes <span className="chip">Ejemplo</span></h4>
-    <div className="pg two"><div style=${{ display: 'grid', gap: 8 }}>${SRC.map(s => html`<button key=${s.id} className=${'src' + (on[s.id] ? ' on' : '')} aria-pressed=${!!on[s.id]} onClick=${() => setOn({ ...on, [s.id]: on[s.id] ? 0 : 1 })}><span className="ico" style=${{ width: 38, height: 38, borderRadius: 12 }}><${Icon} n=${s.ic}/></span><span><b>${s.n}</b><small>${s.s}</small></span></button>`)}</div>
-      <div style=${{ display: 'grid', gap: 6, alignContent: 'start' }}>${q.length ? q.map(r => html`<div className="q" key=${r[0]}><${Icon} n="music"/><span>${r[0]}</span><span className="chip tg">${SRC.find(s => s.id === r[1]).n.split(' ')[0]} · ${r[2]}</span></div>`) : html`<p className="note">Activa al menos una fuente para ver la cola.</p>`}</div></div>
-    <div className="fld" style=${{ margin: 0 }}><label htmlFor="imp">Importar playlist (simulación)</label><input id="imp" className="inp" value=${url} onChange=${e => setUrl(e.target.value)} placeholder="Pega un enlace de Spotify, YouTube Music, Deezer o Apple Music, o un .m3u / .csv"/>
-      ${det && html`<span className=${'chip ' + (det === '?' ? '' : 'cy')} style=${{ justifySelf: 'start' }} role="status">${det === '?' ? 'No reconozco ese enlace todavía' : 'Detectado: ' + det + '. Se importaría como playlist local'}</span>`}</div>
-    <${Chips} items=${['Podcasts', 'Radio global en FLAC', '12 secciones', 'Acciones por lote', 'Auto-descarga tras 3 repeticiones', 'TagLib', 'Borrado físico verificado']}/></div>`;
-}
-
-/* Ruta de senal */
-const NODES = [['folder', 'Fuente', 'Archivos locales, streaming, tu servidor o Internet Archive.'], ['cpu', 'Decodificador', 'Decodifica FLAC, ALAC, MP3, WAV u Opus y lo pasa al motor DSP de 64 bits.'],
-  ['sliders', 'EQ / AutoEQ', 'Aplica el perfil de tu audífono (125+ offline) o tu ecualizador paramétrico.'], ['activity', 'ISO 226', 'Compensa los graves cuando escuchas a bajo volumen.'],
-  ['bars', 'Preamp', 'Auto-Preamp con EBU R128 / ReplayGain para no pasarte de nivel.'], ['shield', 'Limitador True-Peak', '-0.50 dBTP con THD+N menor a 0.15%, para subir graves sin saturar.'], ['usb', 'Salida', '']];
-function SignalPath() {
-  const [bp, setBp] = useState(false); const [sel, setSel] = useState(0); const [ref, vis] = useInView({ threshold: .2 });
-  const list = bp ? [0, 1, 6] : [0, 1, 2, 3, 4, 5, 6]; const info = i => i === 6 ? (bp ? 'USB-C Bit-Perfect: el audio llega al DAC sin procesar, tal como está en el archivo (Android 14+).' : 'Salida por LDAC (o la que uses). Pasa por todo el procesamiento anterior.') : NODES[i][2];
-  const cur = list.includes(sel) ? sel : 0;
-  return html`<div className="sim" ref=${ref}><h4>Ruta de señal en vivo</h4>
-    <button className="sw" role="switch" aria-checked=${bp} onClick=${() => setBp(!bp)}><i></i><span>Modo USB-C Bit-Perfect</span></button>
-    <div className="sp" key=${String(bp) + vis}>${list.map((n, i) => html`<${React.Fragment} key=${n}>${i > 0 && html`<span className="lk"></span>`}<button className=${'nd' + (cur === n ? ' sel' : '')} style=${{ '--i': i, background: undefined }} onClick=${() => setSel(n)}><${Icon} n=${n === 6 ? (bp ? 'usb' : 'wifi') : NODES[n][0]}/><b>${n === 6 ? (bp ? 'USB-C Bit-Perfect' : 'Salida LDAC') : NODES[n][1]}</b></button><//>`)}</div>
-    <div className="verdict" role="status"><${Icon} n="info" /><span>${info(cur)}${bp ? ' EQ, ISO 226, Preamp y limitador quedan fuera de la ruta.' : ''}</span></div></div>`;
-}
-
-/* Detector de FLAC falso */
-function FlacSim() {
-  const [m, setM] = useState('cmp'); const X = f => 44 + f / 22 * 456, Y = db => 14 + (-db) / 120 * 160;
-  const sp = kind => { let d = ''; for (let i = 0; i <= 160; i++) { const f = i / 160 * 22; let db = -26 - 2.1 * f + noise(i * 7.1 + (kind ? 3 : 0)) * 9;
-    if (kind && f > 16) { const k = Math.min(1, (f - 16) / .5); db = db * (1 - k) + (-106 + noise(i * 13) * 4) * k; } else if (!kind && f > 20) db -= (f - 20) * 6;
-    d += (i ? 'L' : 'M') + X(f).toFixed(1) + ' ' + Y(db).toFixed(1); } return d; };
-  const show = { real: m !== 'fake', fake: m !== 'real' };
-  return html`<div className="sim"><h4>Detector de FLAC falso <span className="chip">FFT 4096 · Blackman-Harris</span></h4>
-    <div className="seg" role="tablist" aria-label="Archivo">${[['cmp', 'Comparar'], ['real', 'FLAC real'], ['fake', 'MP3 inflado']].map(([id, l]) => html`<button key=${id} role="tab" aria-selected=${m === id} className=${m === id ? 'on' : ''} onClick=${() => setM(id)}>${l}</button>`)}</div>
-    <svg viewBox="0 0 520 215" role="img" aria-label="Espectro de frecuencias">
-      ${[0, -40, -80, -120].map(db => html`<g key=${db}><line x1="44" x2="500" y1=${Y(db)} y2=${Y(db)} stroke="rgba(255,255,255,.08)"/><text x="38" y=${Y(db) + 4} textAnchor="end">${db}</text></g>`)}
-      ${[0, 4, 8, 12, 16, 20].map(f => html`<text key=${f} x=${X(f)} y="208" textAnchor="middle">${f} kHz</text>`)}
-      ${show.real && html`<path key=${'r' + m} d=${sp(0)} pathLength="1" fill="none" stroke="#22D3EE" strokeWidth="1.8" strokeDasharray="1" style=${{ animation: 'draw 1.6s ease forwards' }}/>`}
-      ${show.fake && html`<path key=${'f' + m} d=${sp(1)} pathLength="1" fill="none" stroke="#FBBF24" strokeWidth="1.8" strokeDasharray="1" style=${{ animation: 'draw 1.6s .2s ease forwards' }}/>`}
-      <line x1=${X(16)} x2=${X(16)} y1="14" y2="174" stroke="#fff" strokeDasharray="4 4" opacity=".55"/><text x=${X(16) + 6} y="26" style=${{ fill: '#fff' }}>~16 kHz</text></svg>
-    <div className="chips">${show.real && html`<span className="chip cy">Cian: FLAC real</span>`}${show.fake && html`<span className="chip" style=${{ borderColor: 'rgba(251,191,36,.55)', color: 'var(--warn)' }}>Ámbar: MP3 inflado</span>`}</div>
-    <div className=${'verdict ' + (m === 'fake' ? 'bad' : m === 'real' ? 'ok' : '')} role="status"><${Icon} n=${m === 'fake' ? 'alert' : 'check'}/><span>${m === 'fake' ? 'Posible FLAC falso: el contenido se corta de golpe en ~16 kHz, el sello de un MP3 convertido.' : m === 'real' ? 'FLAC real: la energía baja de forma suave y llega hasta cerca de 22 kHz.' : 'Compara los dos espectros. Un archivo Hi-Res verdadero no se corta de golpe a mitad del rango.'}</span></div></div>`;
-}
-
-/* Detalles */
-function Karaoke() {
-  const [ref, vis] = useInView({ threshold: .1 }, false); const t = useLoop(5000, vis, 900); const [cd, setCd] = useState(1); const [fine, setFine] = useState(0);
-  const C = [['Juego', 80], ['LDAC', 180], ['SBC', 220]]; const comp = C[cd][1] + Math.round(fine * 1000); const W = 'Cada señal vuelve a tus manos'.split(' ');
-  const pos = clamp(t + comp / 5000, 0, 1) * W.length;
-  return html`<div className="sim" ref=${ref}><h4>Karaoke a 120 Hz <span className="chip">Palabra por palabra</span></h4>
-    <p className="klyr" aria-label=${W.join(' ')}>${W.map((w, i) => html`<${React.Fragment} key=${i}><span style=${{ '--f': clamp(pos - i, 0, 1) * 100 + '%' }}>${w}</span>${' '}<//>`)}</p>
-    <div style=${{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}><div className="seg" role="group" aria-label="Códec Bluetooth">${C.map(([n, ms], i) => html`<button key=${n} className=${cd === i ? 'on' : ''} onClick=${() => setCd(i)}>${n} ${ms} ms</button>`)}</div>
-      <div className="seg" role="group" aria-label="Ajuste fino"><button aria-label="Restar 0.1 segundos" onClick=${() => setFine(Math.max(-.5, +(fine - .1).toFixed(1)))}>-0.1 s</button><button className="on" style=${{ minWidth: 70, cursor: 'default' }}>${fine > 0 ? '+' : ''}${fine.toFixed(1)} s</button><button aria-label="Sumar 0.1 segundos" onClick=${() => setFine(Math.min(.5, +(fine + .1).toFixed(1)))}>+0.1 s</button></div></div>
-    <p className="note">La letra se adelanta <b style=${{ color: '#fff' }}>${comp} ms</b> para caer justo sobre el audio, que llega con retraso por Bluetooth.</p></div>`;
-}
-function Details() {
-  const [s, setS] = useState(0); useEffect(() => { const id = setInterval(() => setS(x => (x + 1) % 7), 1500); return () => clearInterval(id); }, []);
-  return html`<div style=${{ display: 'grid', gap: 18 }}><${Karaoke}/>
-    <div className="pg two"><div className="sim"><h4>LexWave Wrapped mensual</h4><div className="stories" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(i => html`<i key=${i} style=${{ '--f': s > i ? 1 : 0 }}></i>`)}</div><p className="note">6 Stories exportables a PNG, calculadas en tu teléfono.</p>
-        <${Chips} items=${['Daily Mixes', 'Ritmos: Energía vs. Noche', 'No repite las últimas 12', 'Anti-audios largos (>12 min)', 'Dislike atómico']}/></div>
-      <div className="sim"><h4>Android Auto y Widgets AMOLED</h4>
-        <div className="wg"><span className="thumb" style=${{ '--c1': '#8B5CF6', '--c2': '#06B6D4' }}></span><div style=${{ flex: 1, minWidth: 0, fontSize: '.85rem' }}><b>Cauce nocturno</b><div className="mute">Widget 4x1</div></div><${Icon} n="play"/></div>
-        <div className="wg big"><div style=${{ display: 'flex', gap: 10, alignItems: 'center' }}><span className="thumb" style=${{ width: 56, height: 56, '--c1': '#EC4899', '--c2': '#8B5CF6' }}></span><div style=${{ fontSize: '.85rem' }}><b>Costa sin ruido</b><div className="mute">Widget 4x2</div></div></div><div style=${{ height: 5, borderRadius: 9, background: 'rgba(255,255,255,.14)' }}><i style=${{ display: 'block', width: '42%', height: '100%', background: '#fff', borderRadius: 9 }}></i></div></div></div></div></div>`;
-}
-
-/* Armas */
-function Weapons() {
-  const [k, setK] = useState(0); const W = DATA.weapons; const w = W[k];
-  const bar = useRef(null); const [ind, setInd] = useState({ l: 0, w: 0, o: 0 });
-  useEffect(() => { const f = e => setK(e.detail); addEventListener('lw-tab', f); return () => removeEventListener('lw-tab', f); }, []);
-  useLayoutEffect(() => {
-    const m = () => {
-      const el = bar.current && bar.current.querySelector('[data-tab="' + k + '"]');
-      setInd(el ? { l: el.offsetLeft, w: el.offsetWidth, o: 1 } : { l: 0, w: 0, o: 0 });
-    };
-    m(); addEventListener('resize', m); addEventListener('load', m);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(m);
-    return () => { removeEventListener('resize', m); removeEventListener('load', m); };
-  }, [k]);
-  const pick = (i, el) => {
-    setK(i);
-    if (el && bar.current && bar.current.scrollWidth > bar.current.clientWidth) {
-      el.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
-    }
-  };
-  const key = e => {
-    if (['ArrowDown', 'ArrowRight'].includes(e.key)) { e.preventDefault(); setK((k + 1) % W.length); }
-    if (['ArrowUp', 'ArrowLeft'].includes(e.key)) { e.preventDefault(); setK((k + W.length - 1) % W.length); }
-  };
-  return html`<div className="weap" id="armas">
-    <${R}><div className="tabs" ref=${bar} role="tablist" aria-label="Armas letales" onKeyDown=${key}>
-      <span className="tab-ind" style=${{ left: ind.l, width: ind.w, opacity: ind.o }}></span>
-      ${W.map((x, i) => html`<button key=${x.id} data-tab=${i} role="tab" aria-selected=${k === i} tabIndex=${k === i ? 0 : -1} className=${'tab' + (k === i ? ' on' : '')} onClick=${e => pick(i, e.currentTarget)}><span className="ico"><${Icon} n=${x.ic}/></span><span>${x.short}</span></button>`)}</div><//>
-    <${R} d=${80} className="panel"><div className="card" key=${w.id} style=${{ animation: 'paneIn .45s cubic-bezier(.2,.8,.2,1) both' }}><div className="pane"><h3>${w.t}</h3>
-      ${w.id === 'dsp' && html`<div className="pg two"><div style=${{ display: 'grid', gap: 16, alignContent: 'start' }}><${Bul} items=${w.b}/><${Chips} items=${w.chips}/></div><${IsoSim}/></div>`}
-      ${w.id === 'dj' && html`<${Bul} items=${w.b}/><${DJSim}/>`}
-      ${w.id === 'hyb' && html`<${Bul} items=${w.b}/><${HybridSim}/>`}
-      ${w.id === 'tr' && html`<${Bul} items=${w.b}/><${SignalPath}/><${FlacSim}/>`}
-      ${w.id === 'det' && html`<${Bul} items=${w.b}/><${Details}/>`}</div></div><//></div>`;
+function FeatureGrid() {
+  return html`<div className="grid3" style=${{ marginTop: 22 }}>${FEATS.map(([ic, t, p], i) => html`<${R} key=${t} d=${i * 80}><div className="card spot pil" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n=${ic}/></span><h3>${t}</h3><p>${p}</p></div><//>`)}</div>`;
 }
 function Features() {
   return html`<section id="caracteristicas" className="sec"><div className="wrap">
-    <${Head} eyebrow="Características" title="Tres pilares y cinco armas letales" sub="Cada función existe para resolver una molestia real. Toca los simuladores: lo que ves es cómo piensa el motor."/>
-    <${Pillars}/><${Weapons}/></div></section>`;
+    <${Head} eyebrow="Qué hace" title="Lo mejor de LexWave" sub="Todo lo que necesitas para disfrutar tu música, sin complicaciones."/>
+    <${Pillars}/><${FeatureGrid}/></div></section>`;
 }
 
 /* =====================================================================
@@ -1256,7 +1123,7 @@ function Compare() {
   const nTie = C.filter(r => r[1] === 'y' && r.slice(2).includes('y')).length;
   const nOth = C.length - nLex - nTie;
   return html`<section id="comparativa" className="sec"><div className="wrap">
-    <${Head} eyebrow="Comparativa" title="Comparativa honesta, función por función" sub="En calidad de audio, control real y privacidad, LexWave juega en otra liga frente a las plataformas tradicionales y los reproductores clásicos."/>
+    <${Head} eyebrow="Comparativa" title="LexWave frente a otras apps" sub="Una comparación sencilla y honesta."/>
     <div ref=${ref} className=${'tally-box ' + (v ? 'in' : '')}>
       <div className="tally" role="img" aria-label=${'LexWave gana ' + nLex + ', empate ' + nTie + ', ganan otros ' + nOth}>
         <i style=${{ flex: nLex, background: 'var(--grad)' }}></i><i style=${{ flex: nTie, background: 'var(--warn)' }}></i><i style=${{ flex: nOth, background: '#475569' }}></i></div>
@@ -1265,10 +1132,10 @@ function Compare() {
       ${DATA.cmpCols.map((c, i) => html`<th key=${c} className=${i === 0 ? 'lx' : ''}>${i === 0 ? html`<span className="grad-t">${c}</span>` : c}</th>`)}</tr></thead><tbody>
       ${DATA.cmp.map(row => html`<tr key=${row[0]}><td>${row[0]}</td>${row.slice(1).map((v, i) => html`<td key=${i} className=${i === 0 ? 'lx' : ''}><${StatusDot} s=${v}/></td>`)}</tr>`)}</tbody></table></div>
       <div className="mleg"><span><i className="y"></i>Sí, completo</span><span><i className="p"></i>Parcial / limitado</span><span><i className="n"></i>No lo tiene</span></div>
-      <p className="cmp-cap">Las dos últimas filas muestran dónde las plataformas grandes aún tienen ventaja. En todo lo demás, <b>LexWave juega en otra liga</b>.</p><//>
+      <p className="cmp-cap">En las dos últimas filas, las apps grandes todavía nos ganan. <b>En lo demás, LexWave es mejor opción.</b></p><//>
     <div className="two" style=${{ marginTop: 32 }}>
-      <${R} dir="l"><div className="card" style=${{ height: '100%' }}><span className="ico" style=${{ color: 'var(--warn)' }}><${Icon} n="alert"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Lo que aún estamos construyendo</h3><p className="mute" style=${{ marginTop: 6 }}>Transparencia total.</p><ul className="lst">${DATA.limits.map(l => html`<li key=${l}><${Icon} n="alert"/>${l}</li>`)}</ul></div><//>
-      <${R} dir="r" id="hoja-de-ruta"><div className="card" style=${{ height: '100%' }}><span className="ico"><${Icon} n="clock"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Hoja de ruta</h3><p className="mute" style=${{ marginTop: 6 }}>Lo que viene pronto.</p><ul className="road">${DATA.roadmap.map(l => html`<li key=${l}>${l}</li>`)}</ul></div><//></div>
+      <${R} dir="l"><div className="card" style=${{ height: '100%' }}><span className="ico" style=${{ color: 'var(--warn)' }}><${Icon} n="alert"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Lo que aún le falta</h3><p className="mute" style=${{ marginTop: 6 }}>Siempre con honestidad.</p><ul className="lst">${DATA.limits.map(l => html`<li key=${l}><${Icon} n="alert"/>${l}</li>`)}</ul></div><//>
+      <${R} dir="r" id="hoja-de-ruta"><div className="card" style=${{ height: '100%' }}><span className="ico"><${Icon} n="clock"/></span><h3 style=${{ fontSize: '1.5rem', marginTop: 18 }}>Lo que viene</h3><p className="mute" style=${{ marginTop: 6 }}>Próximas mejoras.</p><ul className="road">${DATA.roadmap.map(l => html`<li key=${l}>${l}</li>`)}</ul></div><//></div>
   </div></section>`;
 }
 
@@ -1279,24 +1146,24 @@ function About() {
   return html`<section id="quienes-somos" className="sec"><div className="wrap">
     <${Head} eyebrow="Quiénes somos" title="Cómo nació LexWave"/>
     <div className="story"><div>
-      <${R} as="p">LexWave nació en el peor escenario posible para alguien que ama la música: <b>dos horas atrapado en un camión lleno</b>, con un calor insoportable, sin datos móviles y sin biblioteca descargada.<//>
-      <${R} as="p" d=${80}>En el teléfono solo había una canción, saturada, que lastimaba el oído.<//>
-      <${R} as="p" d=${160}>De ese coraje nació una obsesión: <b>no volver a depender de apps pesadas que mueren sin señal</b> ni conformarse con audio mediocre.<//>
-      <${R} as="p" d=${240}>Lo que empezó como un reproductor Android 100% offline escaló hasta convertirse en un proyecto audiófilo completo.<//></div>
+      <${R} as="p">LexWave nació en un mal momento: <b>dos horas atrapado en un camión lleno</b>, sin internet y sin música descargada.<//>
+      <${R} as="p" d=${80}>En el teléfono solo había una canción, y sonaba horrible.<//>
+      <${R} as="p" d=${160}>Ahí surgió la idea: <b>una app que funcione sin señal</b> y que suene bien.<//>
+      <${R} as="p" d=${240}>Hoy es un reproductor completo, gratis y hecho con cariño.<//></div>
       <${R} dir="r" className="card sig"><svg viewBox="0 0 600 124" role="img" aria-label="Una señal saturada, luego silencio, luego una onda limpia"><defs><linearGradient id="sgl" x1="0" x2="1"><stop offset="0" stopColor="#FBBF24"/><stop offset=".3" stopColor="#64748B"/><stop offset=".55" stopColor="#8B5CF6"/><stop offset="1" stopColor="#22D3EE"/></linearGradient></defs>
         <path className="ln" d=${d} pathLength="1" stroke="url(#sgl)" fill="none"/></svg>
         <div className="cap"><span>Canción saturada</span><span>Sin datos</span><span>LexWave</span></div></${R}>
     </div>
     <div className="mvv" id="mision">
-      <${R}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="locate"/></span><h3>Misión</h3><p className="mute">Devolverle al oyente el control absoluto sobre su música y la fidelidad real de su audio, combinando ingeniería de nivel estudio con una experiencia offline-first libre de anuncios, suscripciones abusivas y rastreo.</p></div><//>
-      <${R} d=${120}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="globe"/></span><h3>Visión</h3><p className="mute">Consolidar a LexWave como el referente independiente de audio híbrido en Android: una plataforma abierta, transparente y diseñada a partir de problemas reales, donde el usuario siempre es dueño de su biblioteca y de su sonido.</p></div><//>
-      <${R} d=${240}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="spark"/></span><h3>Valores</h3><p className="mute">Propiedad real para que tus archivos te pertenezcan siempre, transparencia técnica hasta en la ruta de señal y los FLAC falsos, privacidad por diseño sin cuentas ni rastreo, e ingeniería hecha para resolver molestias reales y nunca para rellenar un currículum.</p></div><//>
+      <${R}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="locate"/></span><h3>Misión</h3><p className="mute">Que cualquiera pueda escuchar su música con buen sonido, sin anuncios, sin suscripciones y sin que nadie lo espíe.</p></div><//>
+      <${R} d=${120}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="globe"/></span><h3>Visión</h3><p className="mute">Ser la app de música favorita en Android para quien quiere control y calidad, sin complicaciones.</p></div><//>
+      <${R} d=${240}><div className="card spot" onPointerMove=${spot} style=${{ height: '100%' }}><span className="ico"><${Icon} n="spark"/></span><h3>Valores</h3><p className="mute">Tu música es tuya, decimos la verdad, cuidamos tu privacidad y solo creamos cosas que sirven.</p></div><//>
     </div></div></section>`;
 }
 
 function Ecosystem() {
   return html`<section id="ecosistema" className="sec"><div className="wrap">
-    <${Head} eyebrow="Ecosistema de proyectos independientes" title="Un ecosistema nacido de molestias reales y curiosidad sin freno" sub="Ninguno de estos proyectos nació para rellenar un currículum, sino para resolver frustraciones concretas o empujar límites técnicos propios."/>
+    <${Head} eyebrow="Más proyectos" title="Otros proyectos del mismo creador" sub="Cada uno nació para resolver un problema real."/>
     <${R} className="eco"><span className="hub"></span>${DATA.eco.map((e, i) => html`<${R} key=${e.n} d=${i * 120} dir=${i % 2 ? 'r' : 'l'}><article className=${'card spot ec' + (e.main ? ' main' : '')} onPointerMove=${spot} style=${{ height: '100%' }}>
       <div className="top"><span className="ico"><${Icon} n=${e.ic}/></span><div><h3>${e.n}</h3><span className="mute" style=${{ fontSize: '.85rem' }}>${e.kind}</span></div></div>
       <div className="chips"><span className=${'chip ' + (e.main ? 'cy' : 'vi')}>${e.tag}</span>${e.st && html`<span className="chip cy">${e.st}</span>`}</div>
@@ -1313,16 +1180,16 @@ function Changelog() {
 function Download({ openDl }) {
   const A = DATA.app;
   return html`<section id="descargar" className="sec" style=${{ paddingTop: 20 }}><div className="wrap"><${R} dir="s"><div className="dl">
-    <div><span className="badge"><i className="dot"></i>v${A.version} · En desarrollo activo (Preview pública)</span><h2>Descárganos</h2>
-      <p className="mute">Estado actual: <b style=${{ color: '#fff' }}>v${A.version}, en desarrollo activo.</b> Pruébala, rómpela y cuéntanos qué encontraste.</p>
-      <dl className="spec"><div><dt>Peso</dt><dd>${A.size}</dd></div><div><dt>Requisitos</dt><dd>${A.android} · Arquitectura 64-bit (${A.arch})</dd></div><div><dt>Stack</dt><dd>${A.stack}</dd></div><div><dt>Privacidad</dt><dd>${A.privacy}</dd></div></dl>
-      <button className="btn btn-p" onClick=${openDl}><${Icon} n="download"/>Descargar LexWave v${A.version} (.apk)</button></div>
-    <div><h3 style=${{ fontSize: '1.3rem', marginBottom: 16 }}>Evolución (changelog)</h3><${Changelog}/></div></div><//></div></section>`;
+    <div><span className="badge"><i className="dot"></i>Versión ${A.version} · Beta</span><h2>Descarga LexWave</h2>
+      <p className="mute">Es gratis. Pruébala y cuéntanos qué te parece.</p>
+      <dl className="spec"><div><dt>Peso</dt><dd>${A.size}</dd></div><div><dt>Requisitos</dt><dd>${A.android}</dd></div><div><dt>Privacidad</dt><dd>${A.privacy}</dd></div></dl>
+      <button className="btn btn-p" onClick=${openDl}><${Icon} n="download"/>Descargar gratis</button></div>
+    <div><h3 style=${{ fontSize: '1.3rem', marginBottom: 16 }}>Novedades</h3><${Changelog}/></div></div><//></div></section>`;
 }
 
 function Contact() {
   const TO = 'mercalexapp@gmail.com';
-  const subs = ['Reportar bug', 'Sugerir función', 'Feedback de audio', 'Colaboración / Ecosistema'];
+  const subs = ['Reportar un error', 'Sugerir una idea', 'Opinión del sonido', 'Colaborar'];
   const [f, setF] = useState({ n: '', m: '', s: 0, t: '' }); const [er, setEr] = useState({});
   const [st, setSt] = useState('idle'); const [mailHref, setMailHref] = useState('');
   const submit = async e => {
@@ -1352,8 +1219,8 @@ function Contact() {
     setSt('mailto');
   };
   return html`<section id="contacto" className="sec"><div className="wrap ct">
-    <${R} dir="l"><span className="eyebrow">Contacto y comunidad</span><h2>Prueba la beta. Cuéntanos qué encontraste.</h2>
-      <p className="lead">Construido con obsesión por el sonido y afinado con cada reporte. Cuéntanos cómo rinde en tu DAC o audífonos, propón nuevas funciones o platiquemos sobre el ecosistema.</p><//>
+    <${R} dir="l"><span className="eyebrow">Contacto</span><h2>¿Dudas o ideas? Escríbenos.</h2>
+      <p className="lead">Tu opinión nos ayuda a mejorar. Cuéntanos cómo te va con la app o qué te gustaría que hiciera.</p><//>
     <${R} dir="r"><div className="card">${st === 'sent' || st === 'mailto' ? html`<div className="ok-c" role="status"><span className="ico"><${Icon} n="check"/></span>
         <h3 style=${{ fontSize: '1.6rem' }}>${st === 'sent' ? 'Mensaje enviado' : 'Correo listo para enviar'}</h3>
         <p className="mute">${st === 'sent'
@@ -1373,10 +1240,10 @@ function Contact() {
 function Footer({ openDl }) {
   const L = (id, t) => html`<li key=${t}><a href=${'#' + id} onClick=${e => go(id, e)}>${t}</a></li>`;
   return html`<footer className="foot"><div className="wrap"><div className="fg">
-    <div><${Brand}/><p className="tg">Tu música. Tu sonido. Tu control.</p></div>
-    <div><h5>Producto</h5><ul>${L('caracteristicas', 'Características')}<li><a href="#armas" onClick=${e => { window.dispatchEvent(new CustomEvent('lw-tab', { detail: 0 })); go('armas', e); }}>Motor DSP</a></li>${L('comparativa', 'Comparativa')}<li><a href="#descargar" onClick=${e => { e.preventDefault(); openDl(); }}>Descargar Beta</a></li></ul></div>
-    <div><h5>Proyecto</h5><ul>${L('quienes-somos', 'Historia')}${L('mision', 'Misión y Valores')}${L('hoja-de-ruta', 'Hoja de ruta')}</ul></div>
-    <div><h5>Ecosistema</h5><ul>${[['LexWave'], ['Mercalex', 'https://mercalexapp.com'], ['LexCore Utilities'], ['LexMind', 'https://lexmind-guias.vercel.app']].map(([t, u]) => u ? html`<li key=${t}><a href=${u} target="_blank" rel="noopener noreferrer">${t}</a></li>` : L('ecosistema', t))}</ul></div>
+    <div><${Brand}/><p className="tg">Tu música. Tu sonido.</p></div>
+    <div><h5>App</h5><ul>${L('caracteristicas', 'Qué hace')}${L('comparativa', 'Comparativa')}<li><a href="#descargar" onClick=${e => { e.preventDefault(); openDl(); }}>Descargar</a></li></ul></div>
+    <div><h5>Proyecto</h5><ul>${L('quienes-somos', 'Historia')}${L('mision', 'Misión y valores')}${L('hoja-de-ruta', 'Lo que viene')}</ul></div>
+    <div><h5>Más proyectos</h5><ul>${[['LexWave'], ['Mercalex', 'https://mercalexapp.com'], ['LexCore Utilities'], ['LexMind', 'https://lexmind-guias.vercel.app']].map(([t, u]) => u ? html`<li key=${t}><a href=${u} target="_blank" rel="noopener noreferrer">${t}</a></li>` : L('ecosistema', t))}</ul></div>
     <div><h5>Contacto</h5><ul>${L('contacto', 'Escríbenos')}</ul></div></div>
     <p className="legal">LexWave es un proyecto independiente en desarrollo activo. No tiene afiliación con Spotify, Apple Music, Tidal ni YouTube; los nombres se mencionan solo para comparar funciones.</p></div></footer>`;
 }
@@ -1394,10 +1261,10 @@ function Modal({ onClose }) {
   const start = () => { setSt('load'); let p = 0; iv.current = setInterval(() => { p = Math.min(100, p + 2 + Math.random() * 6); setPr(p); if (p >= 100) { clearInterval(iv.current); setSt('done'); } }, 90); };
   return html`<div className="ov" onMouseDown=${e => { if (e.target === e.currentTarget) onClose(); }}><div className="md" role="dialog" aria-modal="true" aria-labelledby="md-t" tabIndex="-1" ref=${ref}>
     <button className="xb" onClick=${onClose} aria-label="Cerrar"><${Icon} n="x"/></button>
-    <span className="badge"><i className="dot"></i>Versión en desarrollo / Preview pública</span><h3 id="md-t">Descargar LexWave</h3>
+    <span className="badge"><i className="dot"></i>Versión beta</span><h3 id="md-t">Descargar LexWave</h3>
     <div className="chips" style=${{ marginTop: 10 }}><span className="chip vi">v${A.version}</span><span className="chip">${A.size}</span><span className="chip">Android 8.0+ (${A.arch})</span></div>
-    <ol className="steps"><li>Descarga el archivo .apk desde este botón.</li><li>Si Android lo pide, permite instalar apps de orígenes desconocidos para tu navegador o gestor de archivos (Ajustes, Seguridad o Apps).</li><li>Abre el archivo descargado y confirma la instalación.</li><li>Abre LexWave y elige las carpetas con tu música.</li></ol>
-    ${A.downloadUrl ? html`<a className="btn btn-p dbtn" href=${A.downloadUrl} download="LexWave.apk" rel="noopener"><span><${Icon} n="download"/>Descargar APK v${A.version} (Beta)</span></a>`
+    <ol className="steps"><li>Toca el botón para descargar.</li><li>Si Android te lo pide, permite instalar desde este navegador.</li><li>Abre el archivo descargado e instala.</li><li>Abre LexWave y elige la carpeta con tu música.</li></ol>
+    ${A.downloadUrl ? html`<a className="btn btn-p dbtn" href=${A.downloadUrl} download="LexWave.apk" rel="noopener"><span><${Icon} n="download"/>Descargar gratis</span></a>`
       : html`<button className="btn btn-p dbtn" onClick=${start} disabled=${st !== 'idle'}><i style=${{ width: (st === 'idle' ? 0 : pr) + '%' }}></i><span>${st === 'idle' ? html`<${Icon} n="download"/>Descargar APK v${A.version} (Beta)` : st === 'load' ? 'Descargando ' + Math.round(pr) + '%' : html`<${Icon} n="check"/>Descarga simulada completa`}</span></button>`}
     ${st === 'done' && html`<p className="note" role="status" style=${{ marginTop: 10 }}>Esto es una simulación: el prototipo todavía no enlaza a un APK real.</p>`}
   </div></div>`;
