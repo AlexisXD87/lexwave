@@ -666,11 +666,11 @@ const DATA = {
   eco: [
     { n: 'LexWave', tag: 'App destacada', kind: 'Audio Android', ic: 'music', main: true, st: 'Beta v9.4.0',
       p: 'El reproductor audiófilo offline-first con motor DSP de 64 bits, DJ Automix 0 ms y control total de biblioteca.', chips: ['DSP 64-bit', 'DJ Automix', 'Offline-first'] },
-    { n: 'Mercalex', tag: 'El primer gran reto', kind: 'Marketplace web', ic: 'store',
+    { n: 'Mercalex', tag: 'El primer gran reto', kind: 'Marketplace web', ic: 'store', url: 'https://mercalexapp.com',
       p: 'Nacido de probar hasta dónde podía llegar un proyecto ambicioso construido sobre la marcha. Más de 100,000 líneas de código y alrededor de un centenar de rutas organizadas por estado, ciudad, tienda y producto.', chips: ['100,000+ líneas', '~100 rutas'] },
-    { n: 'LexCore Utilities', tag: 'El fin del estrés por tareas simples', kind: 'Utilidades web', ic: 'wrench',
+    { n: 'LexCore Utilities', tag: 'El fin del estrés por tareas simples', kind: 'Utilidades web', ic: 'wrench', st: 'En construcción',
       p: 'Creado por el hartazgo de anuncios invasivos, cobros absurdos y quema innecesaria de tokens de IA para tareas básicas. Concentra en un solo lugar, sin fricciones: conversión limpia de archivos (como Word a Markdown sin romper tablas), gestión de PDFs, transferencias sin cable, migración de Spotify, transcripción ilimitada y extracción multimedia.', chips: ['Word a Markdown', 'PDFs', 'Transcripción', 'Migración de Spotify'] },
-    { n: 'LexMind', tag: 'Sistema de estudio a la medida', kind: 'EdTech web', ic: 'cap',
+    { n: 'LexMind', tag: 'Sistema de estudio a la medida', kind: 'EdTech web', ic: 'cap', url: 'https://lexmind-guias.vercel.app',
       p: 'Inició como repositorio personal para dominar materias de la FCA UACH con apps ligeras interactivas (flashcards, mapas visuales, visores de diapositivas, ejercicios prácticos y simuladores de examen) y evolucionó a un centro público unificado para ahorrar horas de estudio a otros estudiantes.', chips: ['Flashcards', 'Simuladores de examen', 'Mapas visuales'] }
   ],
   changelog: [
@@ -1300,7 +1300,7 @@ function Ecosystem() {
     <${R} className="eco"><span className="hub"></span>${DATA.eco.map((e, i) => html`<${R} key=${e.n} d=${i * 120} dir=${i % 2 ? 'r' : 'l'}><article className=${'card spot ec' + (e.main ? ' main' : '')} onPointerMove=${spot} style=${{ height: '100%' }}>
       <div className="top"><span className="ico"><${Icon} n=${e.ic}/></span><div><h3>${e.n}</h3><span className="mute" style=${{ fontSize: '.85rem' }}>${e.kind}</span></div></div>
       <div className="chips"><span className=${'chip ' + (e.main ? 'cy' : 'vi')}>${e.tag}</span>${e.st && html`<span className="chip cy">${e.st}</span>`}</div>
-      <p style=${{ color: '#cbd5e1' }}>${e.p}</p><${Chips} items=${e.chips}/></article><//>`)}<//>
+      <p style=${{ color: '#cbd5e1' }}>${e.p}</p><${Chips} items=${e.chips}/>${e.url && html`<a className="btn btn-s" href=${e.url} target="_blank" rel="noopener noreferrer" style=${{ justifySelf: 'start', padding: '8px 14px', fontSize: '.85rem', marginTop: 4 }}><${Icon} n="globe"/>${e.url.replace(/^https?:\/\//, '')}</a>`}</article><//>`)}<//>
   </div></section>`;
 }
 
@@ -1321,7 +1321,7 @@ function Download({ openDl }) {
 }
 
 function Contact() {
-  const TO = 'dominguezalexis520@gmail.com';
+  const TO = 'mercalexapp@gmail.com';
   const subs = ['Reportar bug', 'Sugerir función', 'Feedback de audio', 'Colaboración / Ecosistema'];
   const [f, setF] = useState({ n: '', m: '', s: 0, t: '' }); const [er, setEr] = useState({});
   const [st, setSt] = useState('idle'); const [mailHref, setMailHref] = useState('');
@@ -1376,7 +1376,7 @@ function Footer({ openDl }) {
     <div><${Brand}/><p className="tg">Tu música. Tu sonido. Tu control.</p></div>
     <div><h5>Producto</h5><ul>${L('caracteristicas', 'Características')}<li><a href="#armas" onClick=${e => { window.dispatchEvent(new CustomEvent('lw-tab', { detail: 0 })); go('armas', e); }}>Motor DSP</a></li>${L('comparativa', 'Comparativa')}<li><a href="#descargar" onClick=${e => { e.preventDefault(); openDl(); }}>Descargar Beta</a></li></ul></div>
     <div><h5>Proyecto</h5><ul>${L('quienes-somos', 'Historia')}${L('mision', 'Misión y Valores')}${L('hoja-de-ruta', 'Hoja de ruta')}</ul></div>
-    <div><h5>Ecosistema</h5><ul>${['LexWave', 'Mercalex', 'LexCore Utilities', 'LexMind'].map(t => L('ecosistema', t))}</ul></div>
+    <div><h5>Ecosistema</h5><ul>${[['LexWave'], ['Mercalex', 'https://mercalexapp.com'], ['LexCore Utilities'], ['LexMind', 'https://lexmind-guias.vercel.app']].map(([t, u]) => u ? html`<li key=${t}><a href=${u} target="_blank" rel="noopener noreferrer">${t}</a></li>` : L('ecosistema', t))}</ul></div>
     <div><h5>Contacto</h5><ul>${L('contacto', 'Escríbenos')}</ul></div></div>
     <p className="legal">LexWave es un proyecto independiente en desarrollo activo. No tiene afiliación con Spotify, Apple Music, Tidal ni YouTube; los nombres se mencionan solo para comparar funciones.</p></div></footer>`;
 }
