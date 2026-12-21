@@ -573,6 +573,20 @@ a,button{-webkit-tap-highlight-color:transparent}
 .ambient{background:radial-gradient(ellipse 90% 35% at 50% -8%,#0c0c12,transparent 70%)!important}
 .tile,.btn-p,.btn-p:hover,.tab-ind,.hub,.md,.art,.dot,.phone{box-shadow:none!important}
 .dl{animation:none!important;box-shadow:none!important;background:#07080f!important;border:1px solid var(--line2)!important}
+/* selector de plataformas */
+.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.ptab{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--mute);font-size:.86rem;font-weight:500;transition:all .2s}
+.ptab:hover{color:var(--fg);background:rgba(255,255,255,.08)}
+.ptab.a{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.cmd{display:block;margin:12px 0;padding:11px 14px;border-radius:12px;background:#05060b;border:1px solid var(--line);color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;overflow-x:auto;white-space:pre}
+.dl-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.pcard{display:grid;gap:4px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(13,17,32,.6);transition:border-color .2s,background .2s}
+.pcard:hover{border-color:var(--line2);background:rgba(22,26,44,.75)}
+.pcard.a{border-color:var(--cyan-t);background:rgba(34,211,238,.08)}
+.pcard b{font-size:.94rem;font-weight:600}
+.pcard span{font-size:.78rem;color:var(--mute)}
+@media(max-width:560px){.dl-grid{grid-template-columns:minmax(0,1fr)}}
 .eco::before,.eco::after{opacity:.2!important}
 .hero .halo,.halo{opacity:.25!important}
 .aura{opacity:.22!important}
@@ -594,6 +608,59 @@ const DATA = {
     android: 'Android 8.0 o superior', arch: 'arm64-v8a',
     /* Pega aqui el enlace real del APK (por ejemplo, una release de GitHub). Vacio = descarga simulada. */
     downloadUrl: './LexWave.apk',
+    platforms: [
+      {
+        id: 'android', label: 'Android', arch: 'arm64-v8a / armeabi-v7a', size: '24.34 MB',
+        req: 'Android 8.0 o superior (64-bit recomendado)', status: 'Disponible',
+        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/LexWave-v9.4.12-arm64-v8a.apk',
+        altLabel: 'APK 32-bit (armeabi-v7a · 22.76 MB)',
+        altUrl: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/LexWave-v9.4.12-armeabi-v7a.apk',
+        file: 'LexWave-v9.4.12-arm64-v8a.apk',
+        cmd: '',
+        steps: [
+          'Toca el botón para descargar el APK para tu arquitectura.',
+          'Si Android te lo pide, permite instalar desde este navegador.',
+          'Abre el archivo descargado e instala.',
+          'Abre LexWave y elige la carpeta con tu música.'
+        ]
+      },
+      {
+        id: 'arch', label: 'Arch Linux', arch: 'x86_64 · .pkg.tar.zst', size: '108.43 MB',
+        req: 'Arch Linux, CachyOS, Manjaro, EndeavourOS', status: 'Disponible',
+        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/lexwave-9.4.12-1-x86_64.pkg.tar.zst',
+        file: 'lexwave-9.4.12-1-x86_64.pkg.tar.zst',
+        cmd: 'sudo pacman -U lexwave-9.4.12-1-x86_64.pkg.tar.zst',
+        steps: [
+          'Descarga el paquete nativo lexwave-9.4.12-1-x86_64.pkg.tar.zst.',
+          'Instálalo con pacman usando el comando inferior (resuelve ffmpeg, taglib, dbus y alsa-lib).',
+          'Abre LexWave desde tu menú de aplicaciones o ejecutando lexwave.'
+        ]
+      },
+      {
+        id: 'linux', label: 'Linux PC', arch: 'x64 portátil · .tar.zst', size: '108.08 MB',
+        req: 'Cualquier distro Linux 64-bit (sin Electron)', status: 'Disponible',
+        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/LexWave-v9.4.12-linux-x64.tar.zst',
+        file: 'LexWave-v9.4.12-linux-x64.tar.zst',
+        cmd: 'tar -xf LexWave-v9.4.12-linux-x64.tar.zst && cd lexwave-9.4.12-linux-x64 && ./install.sh',
+        steps: [
+          'Descarga el paquete portátil LexWave-v9.4.12-linux-x64.tar.zst.',
+          'Descomprime y ejecuta ./install.sh (no requiere sudo).',
+          'Asegúrate de tener instalados ffmpeg, taglib, dbus y alsa-lib.'
+        ]
+      },
+      {
+        id: 'windows', label: 'Windows PC', arch: 'x64 · Nativo C++17', size: 'Próximamente',
+        req: 'Windows 10 / 11 (64-bit, WASAPI)', status: 'Próximamente',
+        url: '',
+        file: '',
+        cmd: '',
+        steps: [
+          'El motor nativo C++17 y Compose Desktop ya están listos para Windows x64.',
+          'El instalador .msi / .exe se publicará próximamente en GitHub Releases.',
+          'Mientras tanto, puedes revisar la página de Releases.'
+        ]
+      }
+    ],
     /* Rutas de capturas reales (data: o https). Vacio = interfaz recreada en codigo. */
     screenshots: [],
     stack: 'Kotlin + Jetpack Compose · Material 3 · 120 Hz AMOLED',
@@ -1045,11 +1112,11 @@ function Hero({ openDl }) {
   const [c, setC] = useState(['#8B5CF6', '#06B6D4']); const [hr, hv] = useInView({ threshold: .2 });
   return html`<section id="inicio" className="hero"><${WaveField}/><div className="wrap hero-grid" style=${{ position: 'relative' }}>
     <div style=${{ minWidth: 0 }}>
-      <${R}><span className="badge"><i className="dot"></i>Versión beta · Solo para Android</span><//>
+      <${R}><span className="badge"><i className="dot"></i>Versión ${DATA.app.version} · Android, Arch Linux y Linux PC</span><//>
       <h1 className=${'words ' + (hv ? 'in' : '')} ref=${hr}>${'Tu música suena mejor,'.split(' ').map((w, i) => html`<${React.Fragment} key=${i}><span className="wm"><span className="w" style=${{ '--i': i, '--b': '150ms' }}>${w}</span></span>${' '}<//>`)}
         <span className="wm gl"><span className="w grad-t" style=${{ '--i': 4, '--b': '150ms' }}>incluso sin internet.</span></span></h1>
       <${R} d=${250} className="tag">Gratis, sin anuncios y sin cuentas<//>
-      <${R} d=${320} as="p" className="sub">Un reproductor para Android con sonido de alta calidad. Pon tu propia música, escúchala donde sea y olvídate de anuncios y suscripciones.<//>
+      <${R} d=${320} as="p" className="sub">Un reproductor nativo para Android y PC (Linux / Arch Linux) con sonido de alta calidad. Pon tu propia música, escúchala donde sea y olvídate de anuncios y suscripciones.<//>
       <${R} d=${420} className="cta"><button className="btn btn-p" onClick=${openDl}><${Icon} n="download"/>Descargar gratis</button>
         <a className="btn btn-s" href="#caracteristicas" onClick=${e => go('caracteristicas', e)}>Ver qué puede hacer<${Icon} n="arrow"/></a><//>
       <${R} d=${520} className="metrics">${DATA.metrics.map(m => html`<div className="metric" key=${m.l}><strong><${Count} to=${m.to} dec=${m.dec || 0} from=${m.from || 0} suf=${m.suf}/></strong><span>${m.l}</span></div>`)}<//>
@@ -1161,11 +1228,25 @@ function Changelog() {
 }
 function Download({ openDl }) {
   const A = DATA.app;
+  const [pid, setPid] = useState('android');
+  const P = A.platforms.find(p => p.id === pid) || A.platforms[0];
   return html`<section id="descargar" className="sec" style=${{ paddingTop: 20 }}><div className="wrap"><${R} dir="s"><div className="dl">
-    <div><span className="badge"><i className="dot"></i>Versión ${A.version} · Beta</span><h2>Descarga LexWave</h2>
-      <p className="mute">Es gratis. Pruébala y cuéntanos qué te parece.</p>
-      <dl className="spec"><div><dt>Peso</dt><dd>${A.size}</dd></div><div><dt>Requisitos</dt><dd>${A.android}</dd></div><div><dt>Privacidad</dt><dd>${A.privacy}</dd></div></dl>
-      <button className="btn btn-p" onClick=${openDl}><${Icon} n="download"/>Descargar gratis</button></div>
+    <div><span className="badge"><i className="dot"></i>Versión ${A.version} · Android y Escritorio</span><h2>Descarga LexWave</h2>
+      <p className="mute">Gratis, nativo y sin Electron. Elige tu plataforma.</p>
+      <div className="dl-grid" role="tablist" aria-label="Plataformas">
+        ${A.platforms.map(p => html`<button key=${p.id} role="tab" aria-selected=${pid === p.id} className=${'pcard' + (pid === p.id ? ' a' : '')} onClick=${() => setPid(p.id)}>
+          <b>${p.label}</b><span>${p.arch} · ${p.size}</span></button>`)}
+      </div>
+      <dl className="spec"><div><dt>Estado</dt><dd>${P.status}</dd></div><div><dt>Requisitos</dt><dd>${P.req}</dd></div><div><dt>Privacidad</dt><dd>${A.privacy}</dd></div></dl>
+      ${P.cmd && html`<code className="cmd">${P.cmd}</code>`}
+      <div className="dl-acts">
+        ${P.url
+          ? html`<a className="btn btn-p" href=${P.url} rel="noopener noreferrer"><${Icon} n="download"/>Descargar ${P.label}</a>`
+          : html`<a className="btn btn-s" href="https://github.com/AlexisXD87/lexwave/releases/latest" target="_blank" rel="noopener noreferrer"><${Icon} n="globe"/>Ver en GitHub Releases</a>`}
+        <button className="btn btn-s" onClick=${openDl}>Ver todas las descargas</button>
+      </div>
+      ${P.altUrl && html`<p className="note" style=${{ marginTop: 10 }}><a href=${P.altUrl} rel="noopener noreferrer">${P.altLabel}</a></p>`}
+    </div>
     <div><h3 style=${{ fontSize: '1.3rem', marginBottom: 16 }}>Novedades</h3><${Changelog}/></div></div><//></div></section>`;
 }
 
@@ -1232,23 +1313,30 @@ function Footer({ openDl }) {
 
 /* modal de descarga */
 function Modal({ onClose }) {
-  const A = DATA.app; const [st, setSt] = useState('idle'); const [pr, setPr] = useState(0); const ref = useRef(null); const iv = useRef(0);
+  const A = DATA.app;
+  const [pid, setPid] = useState('android');
+  const P = A.platforms.find(p => p.id === pid) || A.platforms[0];
+  const ref = useRef(null);
   useEffect(() => {
     const prev = document.activeElement; ref.current && ref.current.focus(); document.documentElement.style.overflow = 'hidden';
     const k = e => { if (e.key === 'Escape') onClose(); if (e.key === 'Tab' && ref.current) { const f = ref.current.querySelectorAll('a[href],button:not([disabled]),input'); if (!f.length) return; const a = f[0], z = f[f.length - 1];
       if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } };
     document.addEventListener('keydown', k);
-    return () => { document.removeEventListener('keydown', k); clearInterval(iv.current); document.documentElement.style.overflow = ''; prev && prev.focus && prev.focus(); };
+    return () => { document.removeEventListener('keydown', k); document.documentElement.style.overflow = ''; prev && prev.focus && prev.focus(); };
   }, []);
-  const start = () => { setSt('load'); let p = 0; iv.current = setInterval(() => { p = Math.min(100, p + 2 + Math.random() * 6); setPr(p); if (p >= 100) { clearInterval(iv.current); setSt('done'); } }, 90); };
   return html`<div className="ov" onMouseDown=${e => { if (e.target === e.currentTarget) onClose(); }}><div className="md" role="dialog" aria-modal="true" aria-labelledby="md-t" tabIndex="-1" ref=${ref}>
     <button className="xb" onClick=${onClose} aria-label="Cerrar"><${Icon} n="x"/></button>
-    <span className="badge"><i className="dot"></i>Versión beta</span><h3 id="md-t">Descargar LexWave</h3>
-    <div className="chips" style=${{ marginTop: 10 }}><span className="chip vi">v${A.version}</span><span className="chip">${A.size}</span><span className="chip">Android 8.0+ (${A.arch})</span></div>
-    <ol className="steps"><li>Toca el botón para descargar.</li><li>Si Android te lo pide, permite instalar desde este navegador.</li><li>Abre el archivo descargado e instala.</li><li>Abre LexWave y elige la carpeta con tu música.</li></ol>
-    ${A.downloadUrl ? html`<a className="btn btn-p dbtn" href=${A.downloadUrl} download="LexWave.apk" rel="noopener"><span><${Icon} n="download"/>Descargar gratis</span></a>`
-      : html`<button className="btn btn-p dbtn" onClick=${start} disabled=${st !== 'idle'}><i style=${{ width: (st === 'idle' ? 0 : pr) + '%' }}></i><span>${st === 'idle' ? html`<${Icon} n="download"/>Descargar APK v${A.version} (Beta)` : st === 'load' ? 'Descargando ' + Math.round(pr) + '%' : html`<${Icon} n="check"/>Descarga simulada completa`}</span></button>`}
-    ${st === 'done' && html`<p className="note" role="status" style=${{ marginTop: 10 }}>Esto es una simulación: el prototipo todavía no enlaza a un APK real.</p>`}
+    <span className="badge"><i className="dot"></i>Versión ${A.version}</span><h3 id="md-t">Descargar LexWave</h3>
+    <div className="ptabs" role="tablist" aria-label="Elegir plataforma">
+      ${A.platforms.map(p => html`<button key=${p.id} role="tab" aria-selected=${pid === p.id} className=${'ptab' + (pid === p.id ? ' a' : '')} onClick=${() => setPid(p.id)}>${p.label}</button>`)}
+    </div>
+    <div className="chips" style=${{ marginTop: 10 }}><span className="chip vi">v${A.version}</span><span className="chip">${P.size}</span><span className="chip">${P.arch}</span></div>
+    <ol className="steps">${P.steps.map((s, idx) => html`<li key=${idx}>${s}</li>`)}</ol>
+    ${P.cmd && html`<code className="cmd">${P.cmd}</code>`}
+    ${P.url
+      ? html`<a className="btn btn-p dbtn" href=${P.url} rel="noopener noreferrer"><span><${Icon} n="download"/>Descargar ${P.label} (${P.size})</span></a>`
+      : html`<a className="btn btn-s dbtn" href="https://github.com/AlexisXD87/lexwave/releases/latest" target="_blank" rel="noopener noreferrer"><span><${Icon} n="globe"/>Abrir GitHub Releases</span></a>`}
+    ${P.altUrl && html`<p className="note" style=${{ marginTop: 10, textAlign: 'center' }}><a href=${P.altUrl} rel="noopener noreferrer">${P.altLabel}</a></p>`}
   </div></div>`;
 }
 
