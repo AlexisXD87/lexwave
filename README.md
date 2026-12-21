@@ -17,8 +17,8 @@ Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 (`l
 | :--- | :--- | :---: | :---: |
 | **Android `arm64-v8a`** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.4.12` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/LexWave-v9.4.12-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `24.34 MB` |
 | **Android `armeabi-v7a`** | Android 32-bit / gama de entrada | **[Descargar `v9.4.12` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/LexWave-v9.4.12-armeabi-v7a.apk)** | `22.76 MB` |
-| **Arch Linux (`x86_64`)** *(Nativo)* | Arch, CachyOS, Manjaro, EndeavourOS | **[Descargar `.pkg.tar.zst`](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/lexwave-9.4.12-1-x86_64.pkg.tar.zst)** | `108.43 MB` |
-| **Linux PC portátil (`x64`)** *(Nativo)* | Cualquier distro Linux 64-bit | **[Descargar `.tar.zst`](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/LexWave-v9.4.12-linux-x64.tar.zst)** | `108.08 MB` |
+| **Arch Linux (`x86_64`)** *(Nativo)* | Arch, CachyOS, Manjaro, EndeavourOS | **[Descargar `.pkg.tar.zst`](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/lexwave-9.4.12-1-x86_64.pkg.tar.zst)** | `111.20 MB` |
+| **Linux PC portátil (`x64`)** *(Nativo)* | Cualquier distro Linux 64-bit | **[Descargar `.tar.zst`](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.12/LexWave-v9.4.12-linux-x64.tar.zst)** | `116.09 MB` |
 | **Windows PC (`x64`)** | Nativo C++17 + Compose Desktop | Próximamente en Releases | — |
 
 ---
