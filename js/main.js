@@ -184,36 +184,10 @@ function mountDownloadTabs(id) {
   const validIds = DOWNLOAD_TABS.map((t) => t.id);
   let activeId = validIds.includes(queryOs) ? queryOs : detectVisitorTab();
 
-  const renderPreview = (tab) => {
-    if (tab.previewType === 'phone') {
-      return `
-        <div class="dl-preview-box">
-          <div class="dl-preview-phone">
-            <img src="${tab.previewSrc}" alt="${tab.previewAlt}" data-zoom-src="${tab.previewSrc}" data-zoom-alt="${tab.previewAlt}">
-          </div>
-        </div>
-      `;
-    }
-    if (tab.previewType === 'desktop') {
-      return `
-        <div class="dl-preview-box">
-          <div class="dl-preview-desktop">
-            <img src="${tab.previewSrc}" alt="${tab.previewAlt}" data-zoom-src="${tab.previewSrc}" data-zoom-alt="${tab.previewAlt}">
-          </div>
-        </div>
-      `;
-    }
-    return `
-      <div class="dl-preview-soon">
-        <span class="ico">${iconSvg('monitor')}</span>
-        <strong>Compilación Windows 10 / 11</strong>
-        <span class="mute" style="font-size:.84rem">Misma experiencia que Linux. Próximamente en Releases.</span>
-      </div>
-    `;
-  };
-
   const render = () => {
     const tab = DOWNLOAD_TABS.find((t) => t.id === activeId) || DOWNLOAD_TABS[0];
+    const mainFile = tab.files[0];
+    const altFile = tab.files[1];
 
     root.innerHTML = `
       <div class="dl-pills-wrap">
@@ -222,91 +196,59 @@ function mountDownloadTabs(id) {
             <button type="button" role="tab" aria-selected="${t.id === activeId}" class="dl-pill ${t.id === activeId ? 'on' : ''}" data-dl-tab="${t.id}">
               ${iconSvg(t.icon)}
               <span>${t.label}</span>
-              <span class="dl-pill-sub">${t.short}</span>
             </button>
           `).join('')}
         </div>
       </div>
 
-      <div class="dl-stage" role="tabpanel">
-        <div class="dl-stage-main">
+      <div class="dl-card" role="tabpanel">
+        <div class="dl-card-head">
+          <span class="ico">${iconSvg(tab.icon)}</span>
           <div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
-              <span class="badge"><i class="dot ${tab.statusTone === 'warn' ? 'warn' : ''}"></i>v${APP.version} · ${tab.status}</span>
-              <a class="btn btn-g btn-sm" href="${tab.page}">Ver capturas de ${tab.label} ${iconSvg('arrow')}</a>
-            </div>
             <h2>${tab.title}</h2>
-            <p class="mute" style="margin-top:8px;max-width:56ch">${tab.desc}</p>
-          </div>
-
-          <div class="dl-links-stack">
-            ${tab.files.map((f) => `
-              <div class="dl-link-card ${f.primary ? 'primary' : ''}">
-                <div class="dl-link-row">
-                  <div>
-                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px">
-                      <strong style="font-size:1rem">${f.name}</strong>
-                      <span class="chip ${f.badgeTone}">${f.badge}</span>
-                    </div>
-                    <p class="mute" style="font-size:.85rem">${f.sub}</p>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:10px">
-                    <span class="mono" style="font-size:.82rem;color:var(--fg-secondary)">${f.size}</span>
-                    ${f.url
-                      ? `<a class="btn ${f.primary ? 'btn-p' : 'btn-s'} btn-sm" href="${f.url}" rel="noopener noreferrer">${iconSvg('download')} Descargar</a>`
-                      : `<a class="btn btn-s btn-sm" href="${APP.releasesUrl}" target="_blank" rel="noopener noreferrer">GitHub Releases ${iconSvg('external')}</a>`}
-                  </div>
-                </div>
-
-                ${f.cmd ? `
-                  <div class="cmd-box">
-                    <code>${f.cmd}</code>
-                    <button type="button" class="copy-btn" data-copy="${f.cmd.replace(/"/g, '&quot;')}">Copiar comando</button>
-                  </div>
-                ` : ''}
-
-                ${f.sha256 ? `
-                  <details class="sha-details">
-                    <summary>Verificar SHA-256</summary>
-                    <div class="sha-box">
-                      <code>${f.sha256}</code>
-                      <button type="button" class="copy-btn" data-copy="${f.sha256}">Copiar hash</button>
-                    </div>
-                  </details>
-                ` : ''}
-              </div>
-            `).join('')}
+            <p>${tab.desc}</p>
           </div>
         </div>
 
-        <aside class="dl-stage-aside">
-          ${renderPreview(tab)}
+        <div class="chips">
+          <span class="chip accent">v${APP.version}</span>
+          <span class="chip ${tab.statusTone}">${tab.status}</span>
+          <span class="chip">${mainFile.badge}</span>
+          <span class="chip">${mainFile.size}</span>
+        </div>
 
-          <div>
-            <span class="eyebrow" style="margin-bottom:12px">Cómo instalar</span>
-            <ol class="steps-list">
-              ${tab.steps.map((s) => `<li>${s}</li>`).join('')}
-            </ol>
+        <div class="dl-actions">
+          ${mainFile.url
+            ? `<a class="btn btn-p" href="${mainFile.url}" rel="noopener noreferrer">${iconSvg('download')} Descargar ${mainFile.name} (${mainFile.size})</a>`
+            : `<a class="btn btn-p" href="${APP.releasesUrl}" target="_blank" rel="noopener noreferrer">${iconSvg('external')} Seguir en GitHub Releases</a>`}
+
+          ${altFile ? `
+            <div class="dl-alt-row">
+              <span>${altFile.name} <span class="mono mute">(${altFile.size})</span></span>
+              <a class="btn btn-s btn-sm" href="${altFile.url}" rel="noopener noreferrer">${iconSvg('download')} Descargar</a>
+            </div>
+          ` : ''}
+        </div>
+
+        ${mainFile.cmd ? `
+          <div class="cmd-box">
+            <code>${mainFile.cmd}</code>
+            <button type="button" class="copy-btn" data-copy="${mainFile.cmd.replace(/"/g, '&quot;')}">Copiar comando</button>
           </div>
-        </aside>
-      </div>
+        ` : ''}
 
-      <div class="dl-quick-grid" aria-label="Accesos directos de descarga">
-        ${DOWNLOAD_TABS.map((t) => {
-          const isExternal = t.id === 'windows';
-          return `
-            <a class="dl-quick-card" href="${t.quickUrl}" ${isExternal ? 'target="_blank"' : ''} rel="noopener noreferrer">
-              <span style="display:flex;align-items:center;gap:11px;min-width:0">
-                <span class="ico">${iconSvg(t.icon)}</span>
-                <span>
-                  <strong>${t.label}</strong>
-                  <small>${t.short}</small>
-                </span>
-              </span>
-              ${iconSvg(isExternal ? 'external' : 'download')}
-            </a>
-          `;
-        }).join('')}
+        <div class="dl-card-foot">
+          ${mainFile.sha256 ? `
+            <details class="sha-details">
+              <summary>Verificar SHA-256</summary>
+              <div class="sha-box">
+                <code>${mainFile.sha256}</code>
+                <button type="button" class="copy-btn" data-copy="${mainFile.sha256}">Copiar hash</button>
+              </div>
+            </details>
+          ` : `<span class="mute" style="font-size:.82rem">Instalador y ZIP en preparación</span>`}
+          <a class="btn btn-g btn-sm" href="${tab.page}">Ver capturas ${iconSvg('arrow')}</a>
+        </div>
       </div>
     `;
 
@@ -416,22 +358,22 @@ function mountContactStudio(id) {
             <div class="ct-channel">
               <a class="ct-channel-main" href="mailto:${APP.contactEmail}" style="text-decoration:none">
                 <span class="ico">${iconSvg('mail')}</span>
-                <span>
+                <div class="ct-ch-text">
                   <strong>Correo directo</strong>
-                  <span>${APP.contactEmail}</span>
-                </span>
+                  <span class="ct-ch-sub">${APP.contactEmail}</span>
+                </div>
               </a>
               <button type="button" class="copy-btn" data-copy="${APP.contactEmail}">Copiar</button>
             </div>
 
             <a class="ct-channel" href="${APP.releasesUrl}" target="_blank" rel="noopener noreferrer">
-              <span class="ct-channel-main">
+              <div class="ct-channel-main">
                 <span class="ico">${iconSvg('globe')}</span>
-                <span>
+                <div class="ct-ch-text">
                   <strong>GitHub Releases</strong>
-                  <span>Versiones oficiales y notas</span>
-                </span>
-              </span>
+                  <span class="ct-ch-sub">Versiones oficiales y notas</span>
+                </div>
+              </div>
               ${iconSvg('external')}
             </a>
           </div>

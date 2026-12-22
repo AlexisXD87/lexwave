@@ -1,20 +1,28 @@
-/* Escaparate interactivo del Hero, galería de capturas por entorno y Lightbox */
-import { HERO_SCREENS, SCREENSHOTS } from './data.js';
+/* Escaparate interactivo del Hero (Desktop en PC, abanico Android en celular), galería y Lightbox */
+import { HERO_SCREENS, MOBILE_HERO_SCREENS, SCREENSHOTS } from './data.js';
 import { iconSvg } from './icons.js';
+
+function isMobileShowcase() {
+  const ua = (navigator.userAgent || '').toLowerCase();
+  const mobileUa = /android|iphone|ipad|ipod|mobile/.test(ua);
+  return mobileUa || window.matchMedia('(max-width: 767px)').matches;
+}
 
 export function mountHeroShowcase(containerId) {
   const root = document.getElementById(containerId);
   if (!root) return;
 
-  let activeId = HERO_SCREENS[0].id;
+  let activeDesktopId = HERO_SCREENS[0].id;
+  let activeMobileId = MOBILE_HERO_SCREENS[0].id;
+  let lastMode = null;
 
-  const render = () => {
-    const item = HERO_SCREENS.find((s) => s.id === activeId) || HERO_SCREENS[0];
+  const renderDesktop = () => {
+    const item = HERO_SCREENS.find((s) => s.id === activeDesktopId) || HERO_SCREENS[0];
     root.innerHTML = `
       <div class="showcase-tabs-wrap">
         <div class="showcase-tabs" role="tablist" aria-label="Vistas de LexWave">
           ${HERO_SCREENS.map((s) => `
-            <button type="button" role="tab" aria-selected="${s.id === activeId}" class="showcase-tab ${s.id === activeId ? 'on' : ''}" data-screen="${s.id}">
+            <button type="button" role="tab" aria-selected="${s.id === activeDesktopId}" class="showcase-tab ${s.id === activeDesktopId ? 'on' : ''}" data-screen="${s.id}">
               ${s.label}
             </button>
           `).join('')}
@@ -39,13 +47,73 @@ export function mountHeroShowcase(containerId) {
 
     root.querySelectorAll('[data-screen]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        activeId = btn.dataset.screen;
-        render();
+        activeDesktopId = btn.dataset.screen;
+        renderDesktop();
       });
     });
   };
 
+  const renderMobile = () => {
+    const item = MOBILE_HERO_SCREENS.find((s) => s.id === activeMobileId) || MOBILE_HERO_SCREENS[0];
+    root.innerHTML = `
+      <div class="showcase-tabs-wrap">
+        <div class="showcase-tabs" role="tablist" aria-label="Vistas de LexWave en Android">
+          ${MOBILE_HERO_SCREENS.map((s) => `
+            <button type="button" role="tab" aria-selected="${s.id === activeMobileId}" class="showcase-tab ${s.id === activeMobileId ? 'on' : ''}" data-mscreen="${s.id}">
+              ${s.label}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="mobile-hero-stage">
+        <div class="phone-fan">
+          <div class="phone-frame phone-side-l">
+            <div class="phone-screen">
+              <img src="${item.left}" alt="Vista previa lateral izquierda de LexWave Android" data-zoom-src="${item.left}" data-zoom-alt="LexWave en Android">
+            </div>
+          </div>
+          <div class="phone-frame phone-center">
+            <div class="phone-screen">
+              <img src="${item.file}" alt="${item.alt}" data-zoom-src="${item.file}" data-zoom-alt="${item.alt}">
+            </div>
+          </div>
+          <div class="phone-frame phone-side-r">
+            <div class="phone-screen">
+              <img src="${item.right}" alt="Vista previa lateral derecha de LexWave Android" data-zoom-src="${item.right}" data-zoom-alt="LexWave en Android">
+            </div>
+          </div>
+        </div>
+
+        <p class="mobile-hero-caption">${item.caption}</p>
+        <div class="chips">
+          ${item.specs.map((sp) => `<span class="chip">${sp}</span>`).join('')}
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-mscreen]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeMobileId = btn.dataset.mscreen;
+        renderMobile();
+      });
+    });
+  };
+
+  const render = () => {
+    const mode = isMobileShowcase() ? 'mobile' : 'desktop';
+    if (mode === lastMode) return;
+    lastMode = mode;
+    if (mode === 'mobile') {
+      renderMobile();
+    } else {
+      renderDesktop();
+    }
+  };
+
   render();
+  const mq = window.matchMedia('(max-width: 767px)');
+  mq.addEventListener?.('change', render);
 }
 
 export function renderScreenshotGallery(container, envKey) {

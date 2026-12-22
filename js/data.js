@@ -65,6 +65,59 @@ export const HERO_SCREENS = [
   }
 ];
 
+export const MOBILE_HERO_SCREENS = [
+  {
+    id: 'reproductor',
+    label: 'Reproductor',
+    file: 'assets/screenshots/android/reproductor.jpg',
+    left: 'assets/screenshots/android/inicio.jpg',
+    right: 'assets/screenshots/android/radio.jpg',
+    alt: 'Reproductor principal de LexWave en Android',
+    caption: 'Fondo dinámico de portada, calidad visible en vivo y controles fluidos para el día a día.',
+    specs: ['Sin anuncios', '24.34 MB', 'Audio directo']
+  },
+  {
+    id: 'inicio',
+    label: 'Inicio',
+    file: 'assets/screenshots/android/inicio.jpg',
+    left: 'assets/screenshots/android/biblioteca.jpg',
+    right: 'assets/screenshots/android/reproductor.jpg',
+    alt: 'Inicio y ambientes de LexWave en Android',
+    caption: 'Ambientes, selección rápida y descubrimientos ordenados sin distracciones.',
+    specs: ['Ahorro batería', 'Modo Offline', 'Sin cuentas']
+  },
+  {
+    id: 'radio',
+    label: 'Radio 3D',
+    file: 'assets/screenshots/android/radio.jpg',
+    left: 'assets/screenshots/android/reproductor.jpg',
+    right: 'assets/screenshots/android/podcasts.jpg',
+    alt: 'Radio Global 3D de LexWave en Android',
+    caption: 'Globo interactivo 3D con cientos de emisoras por país y filtro de calidad FLAC.',
+    specs: ['Globo 3D', 'FLAC en vivo', 'Gratis']
+  },
+  {
+    id: 'eq',
+    label: 'Ecualizador',
+    file: 'assets/screenshots/android/eq-10bandas.jpg',
+    left: 'assets/screenshots/android/eq-capas.jpg',
+    right: 'assets/screenshots/android/eq-verificador.jpg',
+    alt: 'Ecualizador de 10 bandas de LexWave en Android',
+    caption: 'Ecualizador de 10 bandas, Paramétrico Pro, perfiles por audífono y verificador real.',
+    specs: ['Audio 64-bit', '125+ perfiles', 'USB-C directo']
+  },
+  {
+    id: 'biblioteca',
+    label: 'Biblioteca',
+    file: 'assets/screenshots/android/biblioteca.jpg',
+    left: 'assets/screenshots/android/playlist.jpg',
+    right: 'assets/screenshots/android/inicio.jpg',
+    alt: 'Biblioteca y listas inteligentes de LexWave en Android',
+    caption: 'Playlists, importación rápida, listas inteligentes y respaldo portátil .aurabackup.',
+    specs: ['Listas inteligentes', '.aurabackup', 'Local + stream']
+  }
+];
+
 /* 4 pestañas de descarga por dispositivo para descargas.html */
 export const DOWNLOAD_TABS = [
   {
