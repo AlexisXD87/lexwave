@@ -184,13 +184,27 @@ function mountDownloadTabs(id) {
   const validIds = DOWNLOAD_TABS.map((t) => t.id);
   let activeId = validIds.includes(queryOs) ? queryOs : detectVisitorTab();
 
+  const ctaLabels = {
+    android: 'Descargar APK · 24.34 MB',
+    arch: 'Descargar para Arch · 111.29 MB',
+    linux: 'Descargar portátil · 116.21 MB',
+    windows: 'Ver en GitHub Releases'
+  };
+
+  const shortDescs = {
+    android: 'Para teléfonos Android 8.0 o superior. Instalación directa sin cuentas ni anuncios.',
+    arch: 'Paquete nativo .pkg.tar.zst para Arch Linux, CachyOS, Manjaro y EndeavourOS.',
+    linux: 'Versión portátil .tar.zst para Ubuntu, Fedora, Debian y otras distros de 64 bits.',
+    windows: 'Instalador clásico y versión portátil ZIP para Windows 10 y 11, próximamente.'
+  };
+
   const render = () => {
     const tab = DOWNLOAD_TABS.find((t) => t.id === activeId) || DOWNLOAD_TABS[0];
     const mainFile = tab.files[0];
     const altFile = tab.files[1];
 
     root.innerHTML = `
-      <div class="dl-pills-wrap">
+      <div class="dl-hub">
         <div class="dl-pills" role="tablist" aria-label="Elegir dispositivo">
           ${DOWNLOAD_TABS.map((t) => `
             <button type="button" role="tab" aria-selected="${t.id === activeId}" class="dl-pill ${t.id === activeId ? 'on' : ''}" data-dl-tab="${t.id}">
@@ -199,55 +213,49 @@ function mountDownloadTabs(id) {
             </button>
           `).join('')}
         </div>
-      </div>
 
-      <div class="dl-card" role="tabpanel">
-        <div class="dl-card-head">
-          <span class="ico">${iconSvg(tab.icon)}</span>
-          <div>
+        <div class="dl-card" role="tabpanel">
+          <div class="dl-card-top">
+            <span class="dl-card-icon">${iconSvg(tab.icon)}</span>
             <h2>${tab.title}</h2>
-            <p>${tab.desc}</p>
+            <p>${shortDescs[tab.id] || tab.desc}</p>
           </div>
-        </div>
 
-        <div class="chips">
-          <span class="chip accent">v${APP.version}</span>
-          <span class="chip ${tab.statusTone}">${tab.status}</span>
-          <span class="chip">${mainFile.badge}</span>
-          <span class="chip">${mainFile.size}</span>
-        </div>
+          <div class="dl-cta-wrap">
+            ${mainFile.url
+              ? `<a class="btn btn-p dl-cta-btn" href="${mainFile.url}" rel="noopener noreferrer">${iconSvg('download')} ${ctaLabels[tab.id]}</a>`
+              : `<a class="btn btn-p dl-cta-btn" href="${APP.releasesUrl}" target="_blank" rel="noopener noreferrer">${iconSvg('external')} ${ctaLabels[tab.id]}</a>`}
 
-        <div class="dl-actions">
-          ${mainFile.url
-            ? `<a class="btn btn-p" href="${mainFile.url}" rel="noopener noreferrer">${iconSvg('download')} Descargar ${mainFile.name} (${mainFile.size})</a>`
-            : `<a class="btn btn-p" href="${APP.releasesUrl}" target="_blank" rel="noopener noreferrer">${iconSvg('external')} Seguir en GitHub Releases</a>`}
+            ${altFile ? `
+              <p class="dl-alt-link">
+                ¿Teléfono antiguo de 32 bits?
+                <a href="${altFile.url}" rel="noopener noreferrer">Descargar versión 32-bit (${altFile.size})</a>
+              </p>
+            ` : ''}
+          </div>
 
-          ${altFile ? `
-            <div class="dl-alt-row">
-              <span>${altFile.name} <span class="mono mute">(${altFile.size})</span></span>
-              <a class="btn btn-s btn-sm" href="${altFile.url}" rel="noopener noreferrer">${iconSvg('download')} Descargar</a>
+          ${mainFile.cmd ? `
+            <div class="dl-cmd-wrap">
+              <span class="dl-cmd-label">Instalar desde terminal</span>
+              <div class="cmd-box">
+                <code>${mainFile.cmd}</code>
+                <button type="button" class="copy-btn" data-copy="${mainFile.cmd.replace(/"/g, '&quot;')}">Copiar</button>
+              </div>
             </div>
           ` : ''}
-        </div>
 
-        ${mainFile.cmd ? `
-          <div class="cmd-box">
-            <code>${mainFile.cmd}</code>
-            <button type="button" class="copy-btn" data-copy="${mainFile.cmd.replace(/"/g, '&quot;')}">Copiar comando</button>
+          <div class="dl-card-foot">
+            <span class="dl-meta-line">v${APP.version} · ${mainFile.badge} · ${tab.status}</span>
+            ${mainFile.sha256 ? `
+              <details class="sha-details">
+                <summary>Verificar SHA-256</summary>
+                <div class="sha-box">
+                  <code>${mainFile.sha256}</code>
+                  <button type="button" class="copy-btn" data-copy="${mainFile.sha256}">Copiar hash</button>
+                </div>
+              </details>
+            ` : ''}
           </div>
-        ` : ''}
-
-        <div class="dl-card-foot">
-          ${mainFile.sha256 ? `
-            <details class="sha-details">
-              <summary>Verificar SHA-256</summary>
-              <div class="sha-box">
-                <code>${mainFile.sha256}</code>
-                <button type="button" class="copy-btn" data-copy="${mainFile.sha256}">Copiar hash</button>
-              </div>
-            </details>
-          ` : `<span class="mute" style="font-size:.82rem">Instalador y ZIP en preparación</span>`}
-          <a class="btn btn-g btn-sm" href="${tab.page}">Ver capturas ${iconSvg('arrow')}</a>
         </div>
       </div>
     `;
