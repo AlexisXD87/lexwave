@@ -3,119 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>LexWave — Reproductor de Musica Nativo para Android, Linux y Windows</title>
-  <meta name="description" content="LexWave v9.4.13: reproductor de musica nativo sin anuncios, sin cuentas y con motor DSP de 64 bits para Android, Linux PC y Windows.">
+  <title>LexWave — Reproductor de audio nativo de 64 bits</title>
+  <meta name="description" content="LexWave v9.4.13: reproductor de música nativo, ligero y sin anuncios ni cuentas. Biblioteca local, streaming y ecualizador de 64 bits para Android, Linux y Windows.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
   <main>
-    <section id="inicio" class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="badge"><i class="dot"></i>v9.4.13 · Android, Linux PC y Windows</span>
-          <h1>Tu musica. <span class="grad-t">Tu sonido.</span> Sin limites.</h1>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-center">
+          <span class="badge"><i class="dot"></i>v9.4.13 · Android, Linux y Windows</span>
+          <h1>Reproductor de audio nativo de 64 bits.</h1>
           <p class="lead">
-            Reproductor de audio nativo sin Electron, sin anuncios y sin cuentas. Motor DSP de 64 bits, AutoEQ, DJ Automix real, Radio Global 3D y biblioteca hibrida bajo tu control.
+            Ligero, rápido y sin anuncios ni cuentas. Escucha tu música local, streaming y ajusta el sonido a tu gusto en teléfono y PC.
           </p>
           <div class="hero-acts">
-            <button type="button" class="btn btn-p" data-open-dl="android">Descargar LexWave</button>
-            <a class="btn btn-s" href="#entornos">Explorar entornos</a>
+            <button type="button" class="btn btn-p" id="hero-dl-btn" data-open-dl>Descargar LexWave</button>
+            <a class="btn btn-s" href="descargas.html">Ver descargas</a>
           </div>
-          <div class="metrics-bar" id="metrics-bar"></div>
+          <p class="hero-meta">
+            v9.4.13 · <a href="android.html">Android APK</a> · <a href="linux.html">Arch Linux</a> · <a href="linux.html">Linux x64</a> · <a href="windows.html">Windows próximamente</a>
+          </p>
         </div>
 
-        <div class="card spot" style="display:grid;gap:16px">
-          <span class="eyebrow">Entornos nativos</span>
-          <h2 style="font-size:1.75rem">Un solo motor de audio en movil y escritorio</h2>
-          <p class="mute" style="font-size:.95rem">
-            Elige tu sistema para ver sus funciones nativas, capturas reales de pantalla y paquetes de instalacion.
+        <div class="showcase" id="hero-showcase"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Estudio de sonido</span>
+          <h2>Control total de tu audio</h2>
+          <p>
+            Ecualizador profesional, perfiles listos para audífonos y verificador de calidad real integrados en el reproductor.
           </p>
-          <div style="display:grid;gap:10px">
-            <a class="btn btn-s" style="justify-content:space-between" href="android.html">
-              <span>Android (arm64 / armeabi-v7a)</span><span class="chip ok">Disponible</span>
-            </a>
-            <a class="btn btn-s" style="justify-content:space-between" href="linux.html">
-              <span>Linux PC (Arch .pkg.tar.zst / x64)</span><span class="chip ok">Disponible</span>
-            </a>
-            <a class="btn btn-s" style="justify-content:space-between" href="windows.html">
-              <span>Windows PC (x64 Nativo C++17)</span><span class="chip warn">Proximamente</span>
-            </a>
+        </div>
+
+        <div class="dsp-stage">
+          <div class="app-window rv">
+            <div class="app-winbar">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="win-title">LexWave v9.4.13 — Estudio DSP 64-bit</span>
+              <button type="button" class="win-zoom" data-zoom-src="assets/screenshots/linux/estudio-dsp.jpg" data-zoom-alt="Estudio de sonido de 64 bits en LexWave">Ampliar</button>
+            </div>
+            <img src="assets/screenshots/linux/estudio-dsp.jpg" alt="Pantalla del Estudio DSP de LexWave con curva de respuesta, ecualizador de 10 bandas y perfiles rápidos" loading="lazy" data-zoom-src="assets/screenshots/linux/estudio-dsp.jpg" data-zoom-alt="Estudio de sonido de 64 bits en LexWave">
+          </div>
+
+          <div class="spec-grid rv" id="dsp-specs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Reproductor y biblioteca</span>
+          <h2>Letras en vivo, señal clara y tu música en orden</h2>
+          <p>
+            Mira en todo momento en qué calidad escuchas cada canción mientras combinas tus carpetas locales, streaming y tu propio servidor.
+          </p>
+        </div>
+
+        <div class="signal-layout">
+          <div class="rv">
+            <div class="app-window">
+              <div class="app-winbar">
+                <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="win-title">LexWave — Reproductor y letras sincronizadas</span>
+                <button type="button" class="win-zoom" data-zoom-src="assets/screenshots/linux/reproductor-letras.jpg" data-zoom-alt="Reproductor principal de LexWave con letras sincronizadas">Ampliar</button>
+              </div>
+              <img src="assets/screenshots/linux/reproductor-letras.jpg" alt="Vista del reproductor principal de LexWave con letras sincronizadas y calidad de audio en vivo" loading="lazy" data-zoom-src="assets/screenshots/linux/reproductor-letras.jpg" data-zoom-alt="Reproductor principal de LexWave con letras sincronizadas">
+            </div>
+
+            <div class="signal-chain" aria-label="Ruta de audio">
+              <div class="signal-chain-head">
+                <span>Ruta de audio en vivo</span>
+                <span>Sin pérdida innecesaria</span>
+              </div>
+              <div class="signal-nodes">
+                <div class="signal-node">
+                  <small>Archivo o stream</small>
+                  <strong>OPUS · 48.0 kHz</strong>
+                </div>
+                <span class="signal-arrow" aria-hidden="true">-&gt;</span>
+                <div class="signal-node active">
+                  <small>Procesamiento</small>
+                  <strong>Motor 64-bit</strong>
+                </div>
+                <span class="signal-arrow" aria-hidden="true">-&gt;</span>
+                <div class="signal-node">
+                  <small>Salida</small>
+                  <strong>Audio directo</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="signal-list rv">
+            <article class="signal-item">
+              <div class="signal-item-head">
+                <h3>Música local y streaming juntos</h3>
+                <span class="chip">Portadas HD</span>
+              </div>
+              <p>
+                Reproduce tus carpetas locales junto con streaming sin anuncios, manteniendo música, radio y podcasts ordenados por separado.
+              </p>
+            </article>
+
+            <article class="signal-item">
+              <div class="signal-item-head">
+                <h3>Compatible con Navidrome</h3>
+                <span class="chip accent">Servidor propio</span>
+              </div>
+              <p>
+                Conecta tu propio servidor de música para escuchar tu colección personal desde cualquier dispositivo.
+              </p>
+            </article>
+
+            <article class="signal-item">
+              <div class="signal-item-head">
+                <h3>Letras sincronizadas y bucle A-B</h3>
+                <span class="chip">Karaoke</span>
+              </div>
+              <p>
+                Sigue cada canción en tiempo real con letras automáticas o archivos .lrc y repite cualquier fragmento con el bucle A-B.
+              </p>
+            </article>
+
+            <article class="signal-item">
+              <div class="signal-item-head">
+                <h3>Respaldos simples sin cuentas</h3>
+                <span class="chip">.aurabackup</span>
+              </div>
+              <p>
+                Exporta tus listas, favoritos e historial en un solo archivo y pásalos entre tu teléfono y tu PC sin duplicar canciones.
+              </p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="entornos" class="sec">
+    <section class="sec">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Resumen</span>
+          <h2>Pensado para durar y respetar tu equipo</h2>
+          <p>
+            Lo esencial en números claros: poco peso, cero publicidad y control total sobre tu biblioteca.
+          </p>
+        </div>
+        <div class="arch-grid rv" id="arch-specs"></div>
+      </div>
+    </section>
+
+    <section class="sec">
       <div class="wrap">
         <div class="head">
           <span class="eyebrow">Plataformas</span>
-          <h2>Explora cada entorno por separado</h2>
-          <p>Cada plataforma cuenta con su propia vista, integracion nativa con el sistema operativo y paquetes dedicados.</p>
+          <h2>Elige tu dispositivo</h2>
+          <p>
+            Cada plataforma tiene su propia página con capturas, detalles y descarga directa.
+          </p>
         </div>
         <div class="grid-3" id="env-cards"></div>
       </div>
     </section>
 
-    <section id="capturas" class="sec">
+    <section class="sec">
       <div class="wrap">
         <div class="head">
-          <span class="eyebrow">Capturas reales</span>
-          <h2>Vista previa por entorno</h2>
-          <p>Cambia entre Android, Linux PC y Windows PC para inspeccionar capturas reales de la interfaz.</p>
+          <span class="eyebrow">Descargas</span>
+          <h2>Paquetes oficiales</h2>
+          <p>
+            Elige tu sistema operativo. Si prefieres verificar el archivo antes de instalar, puedes desplegar su hash SHA-256.
+          </p>
         </div>
-        <div id="tabbed-gallery"></div>
+        <div id="home-downloads"></div>
       </div>
     </section>
 
-    <section id="caracteristicas" class="sec">
+    <section class="sec">
       <div class="wrap">
         <div class="head">
-          <span class="eyebrow">Arquitectura</span>
-          <h2>Disenado para audio serio</h2>
-          <p>Procesamiento de 64 bits, analizador forense FFT y biblioteca unificada sin dependencias en la nube.</p>
+          <span class="eyebrow">Otros proyectos</span>
+          <h2>Más herramientas independientes</h2>
+          <p>Proyectos creados con el mismo enfoque simple y sin anuncios.</p>
         </div>
-        <div class="grid-3" id="features-grid"></div>
+        <div class="grid-3" id="ecosystem-grid"></div>
       </div>
     </section>
 
-    <section id="comparativa" class="sec">
-      <div class="wrap">
-        <div class="head">
-          <span class="eyebrow">Comparativa</span>
-          <h2>LexWave frente a otras opciones</h2>
-          <p>Transparencia directa en privacidad, calidad de audio, control de archivos y multiplataforma.</p>
-        </div>
-        <div class="cmp-wrap" id="compare-table"></div>
-      </div>
-    </section>
-
-    <section id="ecosistema" class="sec">
-      <div class="wrap">
-        <div class="head">
-          <span class="eyebrow">Ecosistema</span>
-          <h2>Mas proyectos independientes</h2>
-          <p>Herramientas y aplicaciones construidas con el mismo enfoque practico y sin ruido.</p>
-        </div>
-        <div class="grid-4" id="ecosystem-grid"></div>
-      </div>
-    </section>
-
-    <section id="descargar" class="sec">
-      <div class="wrap" id="home-downloads"></div>
-    </section>
-
-    <section id="contacto" class="sec">
+    <section class="sec">
       <div class="wrap ct-grid">
         <div>
           <span class="eyebrow">Contacto</span>
-          <h2 style="font-size:clamp(1.8rem,3.6vw,2.7rem);margin-block:14px">Dudas, reportes o ideas</h2>
-          <p class="mute">Cuentanos como funciona LexWave en tu dispositivo o que mejora necesitas.</p>
+          <h2 style="font-size:clamp(1.65rem,3vw,2.3rem);margin-block:12px">Dudas, reportes o ideas</h2>
+          <p class="mute">
+            Cuéntanos cómo funciona LexWave en tu dispositivo o qué mejora te gustaría ver.
+          </p>
         </div>
         <div id="contact-form-wrap"></div>
       </div>

@@ -1,25 +1,70 @@
-/* Galeria de capturas reales (sin recrear la app en codigo) */
-import { SCREENSHOTS } from './data.js';
+/* Escaparate interactivo del Hero, galería de capturas por entorno y Lightbox */
+import { HERO_SCREENS, SCREENSHOTS } from './data.js';
 import { iconSvg } from './icons.js';
+
+export function mountHeroShowcase(containerId) {
+  const root = document.getElementById(containerId);
+  if (!root) return;
+
+  let activeId = HERO_SCREENS[0].id;
+
+  const render = () => {
+    const item = HERO_SCREENS.find((s) => s.id === activeId) || HERO_SCREENS[0];
+    root.innerHTML = `
+      <div class="showcase-tabs" role="tablist" aria-label="Vistas de LexWave">
+        ${HERO_SCREENS.map((s) => `
+          <button type="button" role="tab" aria-selected="${s.id === activeId}" class="showcase-tab ${s.id === activeId ? 'on' : ''}" data-screen="${s.id}">
+            ${s.label}
+          </button>
+        `).join('')}
+      </div>
+
+      <div class="app-window">
+        <div class="app-winbar">
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="win-title">${item.windowTitle}</span>
+          <button type="button" class="win-zoom" data-zoom-src="${item.file}" data-zoom-alt="${item.alt}">Ampliar</button>
+        </div>
+        <img src="${item.file}" alt="${item.alt}" data-zoom-src="${item.file}" data-zoom-alt="${item.alt}">
+        <div class="showcase-foot">
+          <span>${item.caption}</span>
+          <div class="chips">
+            ${item.specs.map((sp) => `<span class="chip">${sp}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-screen]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeId = btn.dataset.screen;
+        render();
+      });
+    });
+  };
+
+  render();
+}
 
 export function renderScreenshotGallery(container, envKey) {
   if (!container) return;
   const items = SCREENSHOTS[envKey] || [];
   const isAndroid = envKey === 'android';
 
+  container.classList.toggle('mobile-grid', isAndroid);
   container.innerHTML = items.map((item) => `
     <article class="cap-card rv">
       <div class="cap-frame ${isAndroid ? 'android' : 'desktop'}">
         ${isAndroid ? '' : `
           <div class="cap-winbar">
-            <span class="cap-dots"><i></i><i></i><i></i></span>
+            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span>${item.windowTitle}</span>
           </div>
         `}
-        <img class="cap-img" src="${item.file}" alt="${item.title}" loading="lazy">
+        <img class="cap-img" src="${item.file}" alt="${item.title}" loading="lazy" data-zoom-src="${item.file}" data-zoom-alt="${item.title} — ${item.desc}">
         <div class="cap-placeholder" hidden>
           <span class="ico">${iconSvg('image')}</span>
-          <strong style="font-size:.94rem">Espacio listo para captura real</strong>
+          <strong style="font-size:.88rem">Captura pendiente</strong>
           <code>${item.file}</code>
         </div>
       </div>
@@ -36,60 +81,52 @@ export function renderScreenshotGallery(container, envKey) {
       const ph = img.parentElement.querySelector('.cap-placeholder');
       if (ph) ph.hidden = false;
     });
-    img.addEventListener('click', () => openLightbox(img.src, img.alt));
   });
 }
 
-export function mountTabbedGallery(containerId) {
-  const root = document.getElementById(containerId);
-  if (!root) return;
-
-  const tabs = [
-    { id: 'android', label: 'Android', icon: 'phone' },
-    { id: 'linux', label: 'Linux PC', icon: 'terminal' },
-    { id: 'windows', label: 'Windows PC', icon: 'monitor' }
-  ];
-
-  root.innerHTML = `
-    <div class="cap-tabs" role="tablist" aria-label="Capturas por entorno">
-      ${tabs.map((t, i) => `
-        <button type="button" role="tab" aria-selected="${i === 0}" class="cap-tab ${i === 0 ? 'on' : ''}" data-env="${t.id}">
-          ${iconSvg(t.icon)} ${t.label}
-        </button>
-      `).join('')}
-    </div>
-    <div class="cap-grid" id="cap-grid-target"></div>
-  `;
-
-  const grid = root.querySelector('#cap-grid-target');
-  const setEnv = (env) => {
-    root.querySelectorAll('.cap-tab').forEach((btn) => {
-      const on = btn.dataset.env === env;
-      btn.classList.toggle('on', on);
-      btn.setAttribute('aria-selected', String(on));
-    });
-    renderScreenshotGallery(grid, env);
-    observeReveals(grid);
-  };
-
-  root.querySelectorAll('.cap-tab').forEach((btn) => {
-    btn.addEventListener('click', () => setEnv(btn.dataset.env));
+export function setupGlobalLightbox() {
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-zoom-src]');
+    if (!trigger) return;
+    openLightbox(trigger.dataset.zoomSrc, trigger.dataset.zoomAlt || '');
   });
-
-  setEnv('android');
 }
 
-function openLightbox(src, alt) {
+export function openLightbox(src, alt) {
   const lb = document.createElement('div');
   lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Vista ampliada de captura');
   lb.innerHTML = `
-    <button type="button" class="lightbox-close" aria-label="Cerrar imagen">${iconSvg('x')}</button>
-    <img src="${src}" alt="${alt}">
+    <button type="button" class="lightbox-close" aria-label="Cerrar vista ampliada">${iconSvg('x')}</button>
+    <div class="lightbox-inner">
+      <img src="${src}" alt="${alt}">
+      ${alt ? `<span class="lightbox-cap">${alt}</span>` : ''}
+    </div>
   `;
-  const close = () => lb.remove();
-  lb.querySelector('.lightbox-close').addEventListener('click', close);
-  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }, { once: true });
+  const close = () => {
+    lb.remove();
+    document.documentElement.style.overflow = '';
+  };
+  const onKey = (e) => {
+    if (e.key === 'Escape') {
+      document.removeEventListener('keydown', onKey);
+      close();
+    }
+  };
+  lb.querySelector('.lightbox-close').addEventListener('click', () => {
+    document.removeEventListener('keydown', onKey);
+    close();
+  });
+  lb.addEventListener('click', (e) => {
+    if (e.target === lb) {
+      document.removeEventListener('keydown', onKey);
+      close();
+    }
+  });
+  document.addEventListener('keydown', onKey);
+  document.documentElement.style.overflow = 'hidden';
   document.body.appendChild(lb);
 }
 

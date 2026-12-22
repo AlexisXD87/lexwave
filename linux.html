@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>LexWave Linux PC — Arch Linux y Portatil x64</title>
-  <meta name="description" content="LexWave para Linux PC: nativo sin Electron con Compose Skia GPU, motor C++17 libauraaudio, MPRIS2 y CAVA FFT.">
+  <title>LexWave para Linux PC — Arch Linux y otras distros</title>
+  <meta name="description" content="LexWave para Linux PC: aplicación nativa ligera y rápida sin Electron, con ecualizador de 64 bits, controles multimedia y paquetes para Arch y otras distribuciones.">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -17,36 +17,45 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <span class="badge"><i class="dot"></i>Linux x86_64 · v9.4.13</span>
-        <h1>LexWave para <span class="grad-t">Linux PC</span></h1>
-        <p class="lead">
-          Aplicacion nativa de escritorio sobre Skia GPU y motor C++17 (libauraaudio), sin Electron ni WebView. Arranque en menos de un segundo, MPRIS2 D-Bus y visualizador CAVA FFT.
-        </p>
-        <div class="hero-acts">
-          <a class="btn btn-p" href="https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/lexwave-9.4.13-1-x86_64.pkg.tar.zst" rel="noopener noreferrer">Arch Linux (.pkg.tar.zst)</a>
-          <a class="btn btn-s" href="https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-linux-x64.tar.zst" rel="noopener noreferrer">Linux PC portatil (.tar.zst)</a>
+        <div class="hero-left">
+          <span class="badge"><i class="dot"></i>Linux 64-bit · v9.4.13</span>
+          <h1>LexWave para Linux PC.</h1>
+          <p class="lead">
+            Aplicación nativa de escritorio que abre en menos de un segundo, sin navegador embebido ni consumo innecesario de RAM. Disponible para Arch y cualquier distro Linux.
+          </p>
+          <div class="hero-acts">
+            <a class="btn btn-p" href="https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/lexwave-9.4.13-1-x86_64.pkg.tar.zst" rel="noopener noreferrer">Descargar para Arch Linux</a>
+            <a class="btn btn-s" href="https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-linux-x64.tar.zst" rel="noopener noreferrer">Descargar versión portátil</a>
+          </div>
+          <p class="hero-meta">
+            Compatible con Arch, CachyOS, Manjaro, Ubuntu, Fedora y Debian
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="sec" style="padding-top:16px">
+    <section class="sec">
       <div class="wrap">
         <div class="head">
-          <span class="eyebrow">Arquitectura Linux</span>
-          <h2>Nativo para Arch, CachyOS y cualquier distro 64-bit</h2>
+          <span class="eyebrow">Experiencia de escritorio</span>
+          <h2>Rápido, nativo y bien integrado</h2>
         </div>
-        <div class="grid-3">
-          <article class="card spot rv">
-            <h3 style="font-size:1.22rem">Motor C++17 + Skia GPU</h3>
-            <p class="mute" style="margin-top:8px">Decodificacion FFmpeg, lectura/escritura TagLib, DSP 64-bit y renderizado GPU fluido sin navegador embebido.</p>
+
+        <div class="spec-grid rv">
+          <article class="spec-cell">
+            <span class="spec-k">Arranque rápido</span>
+            <h3>Sin Electron ni lentitud</h3>
+            <p>Abre al instante, responde con suavidad y mantiene bajo el uso de memoria incluso con bibliotecas grandes.</p>
           </article>
-          <article class="card spot rv">
-            <h3 style="font-size:1.22rem">Integracion de escritorio</h3>
-            <p class="mute" style="margin-top:8px">Control multimedia nativo MPRIS2 D-Bus, portadas exportadas al sistema, Discord RPC y respaldo compatible .aurabackup.</p>
+          <article class="spec-cell">
+            <span class="spec-k">Controles del sistema</span>
+            <h3>Integrado con tu escritorio</h3>
+            <p>Funciona con tus teclas multimedia, controles de la barra del sistema, Discord y respaldos compatibles con Android.</p>
           </article>
-          <article class="card spot rv">
-            <h3 style="font-size:1.22rem">Instalacion limpia</h3>
-            <p class="mute" style="margin-top:8px">Paquete nativo <code>pacman -U</code> para Arch/CachyOS/Manjaro o instalador portatil <code>./install.sh</code> sin sudo.</p>
+          <article class="spec-cell">
+            <span class="spec-k">Instalación simple</span>
+            <h3>Arch nativo o portátil sin sudo</h3>
+            <p>Instálalo con <code>pacman</code> en Arch y derivadas, o usa el instalador portátil en Ubuntu, Fedora y Debian.</p>
           </article>
         </div>
       </div>
@@ -55,9 +64,9 @@
     <section class="sec">
       <div class="wrap">
         <div class="head">
-          <span class="eyebrow">Capturas Linux PC</span>
-          <h2>Galeria del entorno Linux</h2>
-          <p>Imagenes reales de LexWave en Linux (coloca tus capturas en <code>assets/screenshots/linux/</code>).</p>
+          <span class="eyebrow">Capturas reales</span>
+          <h2>Así se ve LexWave en Linux</h2>
+          <p>Haz clic en cualquier imagen para verla en grande.</p>
         </div>
         <div class="cap-grid" id="env-gallery"></div>
       </div>
