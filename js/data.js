@@ -46,13 +46,13 @@ export const HERO_SCREENS = [
     specs: ['Letras en vivo', 'Bucle A-B', 'Calidad visible']
   },
   {
-    id: 'explorar',
-    label: 'Explorar',
-    windowTitle: 'LexWave v9.4.13 — Explorar',
-    file: 'assets/screenshots/linux/explorar.jpg',
-    alt: 'Sección Explorar de LexWave con géneros, lanzamientos y tendencias globales',
-    caption: 'Descubre música por género, nuevos lanzamientos y tendencias globales sin anuncios.',
-    specs: ['Lanzamientos', 'Géneros', 'Gratis']
+    id: 'biblioteca',
+    label: 'Biblioteca',
+    windowTitle: 'LexWave v9.4.13 — Biblioteca y cola',
+    file: 'assets/screenshots/linux/biblioteca.jpg',
+    alt: 'Vista de biblioteca Tus me gusta en LexWave con filtros por formato, calidad y cola activa',
+    caption: 'Filtra tus canciones por favoritas, descargadas o FLAC con calidad y cola siempre visibles.',
+    specs: ['Filtros rápidos', 'Cola en vivo', 'Calidad visible']
   },
   {
     id: 'asistente',
@@ -75,8 +75,12 @@ export const DOWNLOAD_TABS = [
     status: 'Disponible',
     statusTone: 'ok',
     title: 'LexWave para Android',
-    desc: 'Aplicación nativa rápida y ligera para Android 8.0 o superior. Sin anuncios, con ahorro de batería y audio directo por USB-C.',
+    desc: 'Aplicación nativa rápida y ligera para Android 8.0 o superior. Sin anuncios, con ahorro real de batería y audio directo por USB-C.',
     page: 'android.html',
+    previewType: 'phone',
+    previewSrc: 'assets/screenshots/android/reproductor.jpg',
+    previewAlt: 'Vista previa de LexWave en Android',
+    quickUrl: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-arm64-v8a.apk',
     files: [
       {
         name: 'Android 64-bit (Recomendado)',
@@ -86,7 +90,8 @@ export const DOWNLOAD_TABS = [
         size: '24.34 MB',
         url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-arm64-v8a.apk',
         sha256: 'b0fcab64223b6fcf61d2e3cea2d8676e8db48a50bcd6e75e58b01b163df0b776',
-        cmd: ''
+        cmd: '',
+        primary: true
       },
       {
         name: 'Android 32-bit (Equipos antiguos)',
@@ -96,13 +101,14 @@ export const DOWNLOAD_TABS = [
         size: '22.76 MB',
         url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-armeabi-v7a.apk',
         sha256: '4a2e0fdc04b54b2887ccd780efaedd8fed79782041a8ad4eeb2ee85c21bf1c82',
-        cmd: ''
+        cmd: '',
+        primary: false
       }
     ],
     steps: [
       'Descarga el archivo APK recomendado (64-bit para teléfonos modernos).',
       'Si Android lo pide, permite instalar aplicaciones desde tu navegador.',
-      'Abre el archivo descargado y elige tus carpetas de música o respaldo.'
+      'Abre el archivo y selecciona tus carpetas de música o respaldo.'
     ]
   },
   {
@@ -115,6 +121,10 @@ export const DOWNLOAD_TABS = [
     title: 'LexWave para Arch Linux',
     desc: 'Paquete nativo listo para Arch Linux, CachyOS, Manjaro y EndeavourOS. Abre en menos de un segundo, sin Electron.',
     page: 'linux.html',
+    previewType: 'desktop',
+    previewSrc: 'assets/screenshots/linux/inicio.jpg',
+    previewAlt: 'Vista previa de LexWave en Arch Linux',
+    quickUrl: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/lexwave-9.4.13-1-x86_64.pkg.tar.zst',
     files: [
       {
         name: 'Paquete nativo Arch x86_64',
@@ -124,7 +134,8 @@ export const DOWNLOAD_TABS = [
         size: '111.29 MB',
         url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/lexwave-9.4.13-1-x86_64.pkg.tar.zst',
         sha256: '8dbbd6cec25c60641a31f58b3e1bc3ccb6f5034651344395e8828ec415b93cce',
-        cmd: 'sudo pacman -U lexwave-9.4.13-1-x86_64.pkg.tar.zst'
+        cmd: 'sudo pacman -U lexwave-9.4.13-1-x86_64.pkg.tar.zst',
+        primary: true
       }
     ],
     steps: [
@@ -143,6 +154,10 @@ export const DOWNLOAD_TABS = [
     title: 'LexWave para otras distros Linux',
     desc: 'Versión portátil para Ubuntu, Fedora, Debian, Mint y cualquier distribución Linux de 64 bits sin requerir sudo.',
     page: 'linux.html',
+    previewType: 'desktop',
+    previewSrc: 'assets/screenshots/linux/radio-3d.jpg',
+    previewAlt: 'Vista previa de LexWave en Linux PC',
+    quickUrl: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-linux-x64.tar.zst',
     files: [
       {
         name: 'Paquete portátil Linux x64',
@@ -152,7 +167,8 @@ export const DOWNLOAD_TABS = [
         size: '116.21 MB',
         url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-linux-x64.tar.zst',
         sha256: '86c1eff69dd036482e3a2e247a26a2a1c103f8604ec1e1885aaba0d4488061ee',
-        cmd: 'tar -xf LexWave-v9.4.13-linux-x64.tar.zst && cd lexwave-9.4.13-linux-x64 && ./install.sh'
+        cmd: 'tar -xf LexWave-v9.4.13-linux-x64.tar.zst && cd lexwave-9.4.13-linux-x64 && ./install.sh',
+        primary: true
       }
     ],
     steps: [
@@ -171,6 +187,10 @@ export const DOWNLOAD_TABS = [
     title: 'LexWave para Windows PC',
     desc: 'Misma interfaz y estudio de sonido que en Linux, optimizada para Windows 10 y Windows 11 de 64 bits.',
     page: 'windows.html',
+    previewType: 'soon',
+    previewSrc: '',
+    previewAlt: '',
+    quickUrl: APP.releasesUrl,
     files: [
       {
         name: 'Instalador y versión portátil ZIP',
@@ -180,7 +200,8 @@ export const DOWNLOAD_TABS = [
         size: 'Próximamente',
         url: '',
         sha256: '',
-        cmd: ''
+        cmd: '',
+        primary: true
       }
     ],
     steps: [
@@ -188,6 +209,52 @@ export const DOWNLOAD_TABS = [
       'Se publicará como instalador clásico y en versión portátil ZIP.',
       'Puedes seguir el lanzamiento directamente en GitHub Releases.'
     ]
+  }
+];
+
+/* 6 pantallas interactivas de la sección dedicada al Ecualizador en android.html */
+export const ANDROID_EQ_SCREENS = [
+  {
+    id: 'capas',
+    tag: 'Capas y Modo Fácil',
+    title: 'Un ajuste para cada dispositivo o canción',
+    desc: 'Guarda perfiles automáticos por audífono, bocina o canción individual con protección anti-saturación.',
+    file: 'assets/screenshots/android/eq-capas.jpg'
+  },
+  {
+    id: 'bandas',
+    tag: '10 Bandas',
+    title: 'Control visual de sub-bajos a brillo',
+    desc: 'Ajusta cada frecuencia con etiquetas claras (Sub-bajo, Golpe, Voz, Claridad, Brillo) y presets rápidos.',
+    file: 'assets/screenshots/android/eq-10bandas.jpg'
+  },
+  {
+    id: 'parametrico',
+    tag: 'Paramétrico Pro',
+    title: 'Precisión de estudio e importación AutoEQ',
+    desc: 'Hasta 32 bandas paramétricas, preamp automático e importación directa de perfiles AutoEQ y Squig.',
+    file: 'assets/screenshots/android/eq-parametrico.jpg'
+  },
+  {
+    id: 'dinamica',
+    tag: 'Balance y 3D',
+    title: 'Compresor por entorno y sonido envolvente',
+    desc: 'Balance L/R, audio mono, modos de compresor para coche, gimnasio o noche y sonido envolvente 3D / 5.1.',
+    file: 'assets/screenshots/android/eq-dinamica.jpg'
+  },
+  {
+    id: 'morphing',
+    tag: 'Perfiles y Morphing',
+    title: 'Adapta tus audífonos con un toque',
+    desc: 'Carga perfiles .wav / .irs, prueba Headphone Morphing o calibra el sonido a la medida de cada oído.',
+    file: 'assets/screenshots/android/eq-morphing.jpg'
+  },
+  {
+    id: 'verificador',
+    tag: 'Verificador real',
+    title: 'Comprueba la calidad real de tus archivos',
+    desc: 'Gráfica visual que muestra hasta qué frecuencia llega realmente cada canción para detectar falsos FLAC.',
+    file: 'assets/screenshots/android/eq-verificador.jpg'
   }
 ];
 
@@ -257,6 +324,7 @@ export const ARCH_SPECS = [
   }
 ];
 
+/* Galerías equilibradas (6 capturas = 3×2 limpio en Linux y Android) */
 export const SCREENSHOTS = {
   linux: [
     {
@@ -314,12 +382,6 @@ export const SCREENSHOTS = {
       desc: 'Globo interactivo 3D en tu teléfono con emisoras por país y calidad FLAC.',
       file: 'assets/screenshots/android/radio.jpg',
       windowTitle: 'Android · Radio 3D'
-    },
-    {
-      title: 'Ecualizador por equipo',
-      desc: 'Capas por canción, equipo o general, modo Paramétrico Pro y más de 125 perfiles.',
-      file: 'assets/screenshots/android/ecualizador.jpg',
-      windowTitle: 'Android · Ecualizador'
     },
     {
       title: 'Biblioteca y listas inteligentes',
