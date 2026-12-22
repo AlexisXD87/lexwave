@@ -28,8 +28,17 @@ export const HERO_SCREENS = [
     specs: ['Audio 64-bit', '125+ audífonos', 'Bit-Perfect']
   },
   {
+    id: 'radio',
+    label: 'Radio Global 3D',
+    windowTitle: 'LexWave v9.4.13 — Radio Global 3D',
+    file: 'assets/screenshots/linux/radio-3d.jpg',
+    alt: 'Globo interactivo 3D de Radio Global en LexWave con más de 650 emisoras del mundo',
+    caption: 'Explora más de 650 emisoras de todo el mundo sobre un globo 3D interactivo con filtro FLAC.',
+    specs: ['650+ emisoras', 'Globo 3D', 'FLAC en vivo']
+  },
+  {
     id: 'letras',
-    label: 'Letras y reproductor',
+    label: 'Letras',
     windowTitle: 'LexWave v9.4.13 — Reproductor y letras',
     file: 'assets/screenshots/linux/reproductor-letras.jpg',
     alt: 'Reproductor principal de LexWave con letras sincronizadas y detalle de calidad de audio',
@@ -38,226 +47,213 @@ export const HERO_SCREENS = [
   },
   {
     id: 'explorar',
-    label: 'Explorar y Radio',
-    windowTitle: 'LexWave v9.4.13 — Explorar y Radio',
+    label: 'Explorar',
+    windowTitle: 'LexWave v9.4.13 — Explorar',
     file: 'assets/screenshots/linux/explorar.jpg',
-    alt: 'Sección Explorar y Radio de LexWave con géneros, lanzamientos y tendencias globales',
-    caption: 'Descubre música por género, nuevos lanzamientos y más de 650 emisoras de radio de todo el mundo.',
-    specs: ['650+ emisoras', 'Lanzamientos', 'Gratis']
+    alt: 'Sección Explorar de LexWave con géneros, lanzamientos y tendencias globales',
+    caption: 'Descubre música por género, nuevos lanzamientos y tendencias globales sin anuncios.',
+    specs: ['Lanzamientos', 'Géneros', 'Gratis']
+  },
+  {
+    id: 'asistente',
+    label: 'Asistente IA',
+    windowTitle: 'LexWave v9.4.13 — Asistente LexWave IA',
+    file: 'assets/screenshots/linux/asistente-ia.jpg',
+    alt: 'Asistente LexWave IA para explorar tu biblioteca, crear playlists inteligentes y ajustar ecualización',
+    caption: 'Crea playlists, analiza tu música descargada y pide ajustes de ecualización con tu propia clave opcional.',
+    specs: ['Opcional', 'Tu propia clave', 'Playlists IA']
   }
 ];
 
-export const PACKAGES = [
-  {
-    id: 'android-arm64',
-    platform: 'android',
-    modalGroup: 'android',
-    name: 'Android (Recomendado)',
-    badge: '64-bit',
-    badgeTone: 'accent',
-    format: 'APK · arm64-v8a',
-    fileName: 'LexWave-v9.4.13-arm64-v8a.apk',
-    size: '24.34 MB',
-    req: 'Para la mayoría de teléfonos Android modernos (Android 8.0 o superior)',
-    status: 'Disponible',
-    statusTone: 'ok',
-    url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-arm64-v8a.apk',
-    sha256: 'b0fcab64223b6fcf61d2e3cea2d8676e8db48a50bcd6e75e58b01b163df0b776',
-    cmd: ''
-  },
-  {
-    id: 'android-armv7',
-    platform: 'android',
-    modalGroup: 'android',
-    name: 'Android (Equipos antiguos)',
-    badge: '32-bit',
-    badgeTone: '',
-    format: 'APK · armeabi-v7a',
-    fileName: 'LexWave-v9.4.13-armeabi-v7a.apk',
-    size: '22.76 MB',
-    req: 'Para teléfonos Android más antiguos o de gama básica',
-    status: 'Disponible',
-    statusTone: 'ok',
-    url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-armeabi-v7a.apk',
-    sha256: '4a2e0fdc04b54b2887ccd780efaedd8fed79782041a8ad4eeb2ee85c21bf1c82',
-    cmd: ''
-  },
-  {
-    id: 'linux-arch',
-    platform: 'linux',
-    modalGroup: 'arch',
-    name: 'Arch Linux',
-    badge: 'Nativo',
-    badgeTone: 'ok',
-    format: '.pkg.tar.zst',
-    fileName: 'lexwave-9.4.13-1-x86_64.pkg.tar.zst',
-    size: '111.29 MB',
-    req: 'Arch Linux, CachyOS, Manjaro y EndeavourOS',
-    status: 'Disponible',
-    statusTone: 'ok',
-    url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/lexwave-9.4.13-1-x86_64.pkg.tar.zst',
-    sha256: '8dbbd6cec25c60641a31f58b3e1bc3ccb6f5034651344395e8828ec415b93cce',
-    cmd: 'sudo pacman -U lexwave-9.4.13-1-x86_64.pkg.tar.zst'
-  },
-  {
-    id: 'linux-portable',
-    platform: 'linux',
-    modalGroup: 'linux',
-    name: 'Linux PC (Otras distros)',
-    badge: 'Portátil',
-    badgeTone: 'ok',
-    format: '.tar.zst',
-    fileName: 'LexWave-v9.4.13-linux-x64.tar.zst',
-    size: '116.21 MB',
-    req: 'Ubuntu, Fedora, Debian, Mint y cualquier Linux de 64 bits',
-    status: 'Disponible',
-    statusTone: 'ok',
-    url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-linux-x64.tar.zst',
-    sha256: '86c1eff69dd036482e3a2e247a26a2a1c103f8604ec1e1885aaba0d4488061ee',
-    cmd: 'tar -xf LexWave-v9.4.13-linux-x64.tar.zst && cd lexwave-9.4.13-linux-x64 && ./install.sh'
-  },
-  {
-    id: 'windows-x64',
-    platform: 'windows',
-    modalGroup: 'windows',
-    name: 'Windows PC',
-    badge: 'Próximamente',
-    badgeTone: 'warn',
-    format: 'Windows 10 / 11',
-    fileName: 'Instalador y versión portátil en preparación',
-    size: 'Próximamente',
-    req: 'Windows 10 y Windows 11 de 64 bits',
-    status: 'Próximamente',
-    statusTone: 'warn',
-    url: '',
-    sha256: '',
-    cmd: ''
-  }
-];
-
-export const MODAL_PLATFORMS = [
+/* 4 pestañas de descarga por dispositivo para descargas.html */
+export const DOWNLOAD_TABS = [
   {
     id: 'android',
     label: 'Android',
-    page: 'android.html',
-    arch: 'APK · 64-bit',
-    size: '24.34 MB',
+    short: 'APK · 24.34 MB',
+    icon: 'phone',
+    status: 'Disponible',
     statusTone: 'ok',
-    url: PACKAGES[0].url,
-    altLabel: 'Versión para teléfonos antiguos (32-bit · 22.76 MB)',
-    altUrl: PACKAGES[1].url,
-    sha256: PACKAGES[0].sha256,
-    cmd: '',
+    title: 'LexWave para Android',
+    desc: 'Aplicación nativa rápida y ligera para Android 8.0 o superior. Sin anuncios, con ahorro de batería y audio directo por USB-C.',
+    page: 'android.html',
+    files: [
+      {
+        name: 'Android 64-bit (Recomendado)',
+        badge: 'arm64-v8a',
+        badgeTone: 'accent',
+        sub: 'Para la mayoría de teléfonos Android modernos.',
+        size: '24.34 MB',
+        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-arm64-v8a.apk',
+        sha256: 'b0fcab64223b6fcf61d2e3cea2d8676e8db48a50bcd6e75e58b01b163df0b776',
+        cmd: ''
+      },
+      {
+        name: 'Android 32-bit (Equipos antiguos)',
+        badge: 'armeabi-v7a',
+        badgeTone: '',
+        sub: 'Para teléfonos Android más antiguos o de gama básica.',
+        size: '22.76 MB',
+        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-armeabi-v7a.apk',
+        sha256: '4a2e0fdc04b54b2887ccd780efaedd8fed79782041a8ad4eeb2ee85c21bf1c82',
+        cmd: ''
+      }
+    ],
     steps: [
-      'Descarga el archivo APK de LexWave.',
-      'Si tu teléfono lo pide, permite instalar aplicaciones desde el navegador.',
-      'Toca el archivo descargado para instalarlo.',
-      'Abre LexWave y elige tus carpetas de música o importa tu respaldo.'
+      'Descarga el archivo APK recomendado (64-bit para teléfonos modernos).',
+      'Si Android lo pide, permite instalar aplicaciones desde tu navegador.',
+      'Abre el archivo descargado y elige tus carpetas de música o respaldo.'
     ]
   },
   {
     id: 'arch',
     label: 'Arch Linux',
-    page: 'linux.html',
-    arch: '.pkg.tar.zst',
-    size: '111.29 MB',
+    short: '.pkg.tar.zst · 111 MB',
+    icon: 'terminal',
+    status: 'Disponible',
     statusTone: 'ok',
-    url: PACKAGES[2].url,
-    sha256: PACKAGES[2].sha256,
-    cmd: PACKAGES[2].cmd,
+    title: 'LexWave para Arch Linux',
+    desc: 'Paquete nativo listo para Arch Linux, CachyOS, Manjaro y EndeavourOS. Abre en menos de un segundo, sin Electron.',
+    page: 'linux.html',
+    files: [
+      {
+        name: 'Paquete nativo Arch x86_64',
+        badge: '.pkg.tar.zst',
+        badgeTone: 'ok',
+        sub: 'Instala y resuelve dependencias automáticamente con pacman.',
+        size: '111.29 MB',
+        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/lexwave-9.4.13-1-x86_64.pkg.tar.zst',
+        sha256: '8dbbd6cec25c60641a31f58b3e1bc3ccb6f5034651344395e8828ec415b93cce',
+        cmd: 'sudo pacman -U lexwave-9.4.13-1-x86_64.pkg.tar.zst'
+      }
+    ],
     steps: [
-      'Descarga el paquete para Arch Linux.',
-      'Instálalo con el comando de pacman de abajo.',
+      'Descarga el archivo lexwave-9.4.13-1-x86_64.pkg.tar.zst.',
+      'Ejecuta el comando de pacman en tu terminal.',
       'Abre LexWave desde tu menú de aplicaciones.'
     ]
   },
   {
     id: 'linux',
     label: 'Linux portátil',
-    page: 'linux.html',
-    arch: '.tar.zst',
-    size: '116.21 MB',
+    short: '.tar.zst · 116 MB',
+    icon: 'layers',
+    status: 'Disponible',
     statusTone: 'ok',
-    url: PACKAGES[3].url,
-    sha256: PACKAGES[3].sha256,
-    cmd: PACKAGES[3].cmd,
+    title: 'LexWave para otras distros Linux',
+    desc: 'Versión portátil para Ubuntu, Fedora, Debian, Mint y cualquier distribución Linux de 64 bits sin requerir sudo.',
+    page: 'linux.html',
+    files: [
+      {
+        name: 'Paquete portátil Linux x64',
+        badge: '.tar.zst',
+        badgeTone: 'ok',
+        sub: 'Incluye instalador rápido ./install.sh sin permisos de administrador.',
+        size: '116.21 MB',
+        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-linux-x64.tar.zst',
+        sha256: '86c1eff69dd036482e3a2e247a26a2a1c103f8604ec1e1885aaba0d4488061ee',
+        cmd: 'tar -xf LexWave-v9.4.13-linux-x64.tar.zst && cd lexwave-9.4.13-linux-x64 && ./install.sh'
+      }
+    ],
     steps: [
-      'Descarga el paquete para Linux.',
-      'Descomprime el archivo y ejecuta ./install.sh (no pide contraseña de administrador).',
+      'Descarga el archivo comprimido LexWave-v9.4.13-linux-x64.tar.zst.',
+      'Descomprime y ejecuta el comando ./install.sh.',
       'Abre LexWave desde tu menú de aplicaciones.'
     ]
   },
   {
     id: 'windows',
     label: 'Windows PC',
-    page: 'windows.html',
-    arch: 'Windows 10 / 11',
-    size: 'Próximamente',
+    short: 'Windows 10 / 11',
+    icon: 'monitor',
+    status: 'Próximamente',
     statusTone: 'warn',
-    url: '',
-    sha256: '',
-    cmd: '',
+    title: 'LexWave para Windows PC',
+    desc: 'Misma interfaz y estudio de sonido que en Linux, optimizada para Windows 10 y Windows 11 de 64 bits.',
+    page: 'windows.html',
+    files: [
+      {
+        name: 'Instalador y versión portátil ZIP',
+        badge: 'Próximamente',
+        badgeTone: 'warn',
+        sub: 'En preparación final para publicarse en GitHub Releases.',
+        size: 'Próximamente',
+        url: '',
+        sha256: '',
+        cmd: ''
+      }
+    ],
     steps: [
-      'La versión de Windows tendrá exactamente las mismas funciones que Linux.',
+      'Tendrá exactamente las mismas funciones que la versión de Linux.',
       'Se publicará como instalador clásico y en versión portátil ZIP.',
-      'Puedes revisar el avance en la página de Windows o en GitHub Releases.'
+      'Puedes seguir el lanzamiento directamente en GitHub Releases.'
     ]
   }
 ];
 
 export const DSP_SPECS = [
   {
+    ic: 'sliders',
     code: 'Audio de 64 bits',
     title: 'Sonido limpio y sin saturación',
-    desc: 'Procesamiento interno de alta precisión con nivelación automática de volumen para que ninguna canción distorsione al subir los graves.'
+    desc: 'Procesamiento interno de alta precisión con ajuste automático de volumen para que ninguna canción distorsione.'
   },
   {
-    code: 'Ecualizador completo',
-    title: '5, 10 o 32 bandas y perfiles de audífonos',
-    desc: 'Ajusta el sonido a tu gusto o elige entre más de 125 perfiles listos para audífonos populares, además de modo independiente por oído.'
+    ic: 'activity',
+    code: '125+ perfiles',
+    title: 'Ecualizador completo y perfiles',
+    desc: 'Elige entre modo fácil, 10 o 32 bandas, Paramétrico Pro y perfiles listos para más de 125 audífonos.'
   },
   {
+    ic: 'cpu',
     code: 'USB-C directo',
-    title: 'Calidad original en audífonos y DACs',
-    desc: 'En Android envía el audio directo a adaptadores y DACs USB-C sin que el sistema reduzca la calidad.'
+    title: 'Calidad original en audífonos',
+    desc: 'Envía el audio directo a adaptadores y DACs USB-C en Android sin que el sistema altere el sonido.'
   },
   {
-    code: 'Verificador de calidad',
+    ic: 'shield',
+    code: 'Verificador real',
     title: 'Detecta archivos FLAC falsos',
-    desc: 'Analiza tus archivos de música para saber si realmente tienen calidad sin pérdida o si son un MP3 convertido.'
+    desc: 'Analiza tus canciones para saber si tienen calidad sin pérdida real o si son un MP3 convertido.'
   }
 ];
 
 export const ARCH_SPECS = [
   {
+    ic: 'cpu',
     metric: '24 MB',
     title: 'Ligero y muy rápido',
-    desc: 'Ocupa muy poco espacio en tu teléfono y abre en menos de un segundo en computadora, sin consumir memoria de más.'
+    desc: 'Ocupa muy poco espacio en tu teléfono y abre en menos de un segundo en computadora.'
   },
   {
+    ic: 'shield',
     metric: '0 anuncios',
     title: 'Sin cuentas ni rastreadores',
-    desc: 'No te pide iniciar sesión, no muestra publicidad y tiene Modo Offline real para escuchar tu música sin internet.'
+    desc: 'No te pide iniciar sesión, no muestra publicidad y funciona sin internet con Modo Offline real.'
   },
   {
-    metric: 'Todos los formatos',
-    title: 'Reproduce tus archivos sin límites',
-    desc: 'Compatible con FLAC, MP3, OPUS, WAV, AAC, M4A y OGG, conservando tus portadas y etiquetas.'
+    ic: 'disc',
+    metric: 'FLAC · MP3 · OPUS',
+    title: 'Todos tus formatos',
+    desc: 'Reproduce FLAC, MP3, OPUS, WAV, AAC, M4A y OGG sin restricciones y con tus portadas HD.'
   },
   {
+    ic: 'sliders',
     metric: '64 bits',
     title: 'Estudio de sonido incluido',
-    desc: 'Ecualizador avanzado, más de 125 perfiles de audífonos y verificador de calidad disponibles sin pagar suscripciones.'
+    desc: 'Ecualizador avanzado, perfiles por audífono o canción y verificador de calidad gratis.'
   },
   {
-    metric: 'Sin pausas',
-    title: 'Mezcla fluida y Radio Global',
-    desc: 'Une tus canciones con transiciones suaves tipo DJ, escucha álbumes sin cortes y explora más de 650 radios del mundo.'
+    ic: 'globe',
+    metric: '650+ radios',
+    title: 'Radio Global 3D y mezclas',
+    desc: 'Globo interactivo con emisoras de todo el mundo, filtro FLAC y transiciones fluidas tipo DJ.'
   },
   {
+    ic: 'layers',
     metric: 'Móvil y PC',
     title: 'Tus listas siempre contigo',
-    desc: 'Usa la misma aplicación en Android, Linux y Windows y mueve tus listas y favoritos con un solo archivo de respaldo.'
+    desc: 'Usa la misma aplicación en Android, Linux y Windows y mueve todo con un archivo de respaldo.'
   }
 ];
 
@@ -276,42 +272,72 @@ export const SCREENSHOTS = {
       windowTitle: 'LexWave · Estudio DSP'
     },
     {
+      title: 'Radio Global 3D',
+      desc: 'Globo interactivo con más de 650 emisoras de todo el mundo y filtro FLAC.',
+      file: 'assets/screenshots/linux/radio-3d.jpg',
+      windowTitle: 'LexWave · Radio Global 3D'
+    },
+    {
       title: 'Reproductor y letras',
       desc: 'Letras sincronizadas en pantalla completa, bucle A-B y calidad de audio visible.',
       file: 'assets/screenshots/linux/reproductor-letras.jpg',
       windowTitle: 'LexWave · Reproductor'
     },
     {
-      title: 'Explorar y Radio',
-      desc: 'Géneros musicales, nuevos lanzamientos, tendencias y acceso a Radio Global 3D.',
+      title: 'Explorar',
+      desc: 'Géneros musicales, nuevos lanzamientos y tendencias globales sin anuncios.',
       file: 'assets/screenshots/linux/explorar.jpg',
       windowTitle: 'LexWave · Explorar'
+    },
+    {
+      title: 'Asistente LexWave IA',
+      desc: 'Explora tu biblioteca descargada, crea playlists y ajusta el sonido usando tu propia clave opcional.',
+      file: 'assets/screenshots/linux/asistente-ia.jpg',
+      windowTitle: 'LexWave · Asistente IA'
     }
   ],
   android: [
     {
-      title: 'Reproductor principal',
-      desc: 'Colores que se adaptan a cada portada, letras en vivo y controles fluidos.',
-      file: 'assets/screenshots/android/reproductor.png',
-      windowTitle: 'Android · Reproductor'
-    },
-    {
-      title: 'Ecualizador y audífonos',
-      desc: 'Modo fácil, 10 bandas y más de 125 perfiles listos para audífonos.',
-      file: 'assets/screenshots/android/ecualizador.png',
-      windowTitle: 'Android · Ecualizador'
-    },
-    {
-      title: 'Inicio y Mixes',
-      desc: 'Ambientes, mixes automáticos y acceso directo a tus canciones sin anuncios.',
-      file: 'assets/screenshots/android/inicio.png',
+      title: 'Inicio y ambientes',
+      desc: 'Accede a tus ambientes, selección rápida y descubrimientos sin anuncios.',
+      file: 'assets/screenshots/android/inicio.jpg',
       windowTitle: 'Android · Inicio'
     },
     {
+      title: 'Reproductor principal',
+      desc: 'Fondo dinámico de portada, ruta de señal visible y acceso rápido a letras.',
+      file: 'assets/screenshots/android/reproductor.jpg',
+      windowTitle: 'Android · Reproductor'
+    },
+    {
       title: 'Radio Global 3D',
-      desc: 'Globo interactivo con más de 650 emisoras de todo el mundo.',
-      file: 'assets/screenshots/android/radio.png',
+      desc: 'Globo interactivo 3D en tu teléfono con emisoras por país y calidad FLAC.',
+      file: 'assets/screenshots/android/radio.jpg',
       windowTitle: 'Android · Radio 3D'
+    },
+    {
+      title: 'Ecualizador por equipo',
+      desc: 'Capas por canción, equipo o general, modo Paramétrico Pro y más de 125 perfiles.',
+      file: 'assets/screenshots/android/ecualizador.jpg',
+      windowTitle: 'Android · Ecualizador'
+    },
+    {
+      title: 'Biblioteca y listas inteligentes',
+      desc: 'Tus playlists, importación rápida, filtros de FLAC verificados y asistente.',
+      file: 'assets/screenshots/android/biblioteca.jpg',
+      windowTitle: 'Android · Biblioteca'
+    },
+    {
+      title: 'Podcasts y libros',
+      desc: 'Sección separada para tus podcasts favoritos y audiolibros sin mezclar tu música.',
+      file: 'assets/screenshots/android/podcasts.jpg',
+      windowTitle: 'Android · Podcasts'
+    },
+    {
+      title: 'Playlists completas',
+      desc: 'Importa tus playlists, descárgalas y organiza tu colección fácilmente.',
+      file: 'assets/screenshots/android/playlist.jpg',
+      windowTitle: 'Android · Playlist'
     }
   ],
   windows: [
@@ -329,34 +355,6 @@ export const SCREENSHOTS = {
     }
   ]
 };
-
-export const ECOSYSTEM = [
-  {
-    name: 'Mercalex',
-    tag: 'Web',
-    icon: 'store',
-    desc: 'Marketplace web para comprar y vender por estado, ciudad y tienda local.',
-    chips: ['Compras', 'Tiendas locales'],
-    url: 'https://mercalexapp.com',
-    external: true
-  },
-  {
-    name: 'LexCore Utilities',
-    tag: 'En construcción',
-    icon: 'wrench',
-    desc: 'Herramientas web simples para convertir archivos y trabajar con PDFs sin anuncios.',
-    chips: ['Archivos', 'PDFs', 'Sin anuncios']
-  },
-  {
-    name: 'LexMind',
-    tag: 'Estudio',
-    icon: 'cap',
-    desc: 'Guías de estudio interactivas con tarjetas, mapas visuales y simuladores de examen.',
-    chips: ['Tarjetas', 'Simuladores'],
-    url: 'https://lexmind-guias.vercel.app',
-    external: true
-  }
-];
 
 export const CHANGELOG = [
   {

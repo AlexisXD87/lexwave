@@ -1,51 +1,42 @@
-/* Inicialización de vistas, detección de plataforma, fichas, descargas y contacto */
-import { APP, PACKAGES, DSP_SPECS, ARCH_SPECS, ECOSYSTEM, CHANGELOG } from './data.js';
+/* Inicialización de vistas, pestañas de descargas por dispositivo, fichas y contacto */
+import { APP, DOWNLOAD_TABS, DSP_SPECS, ARCH_SPECS, CHANGELOG } from './data.js';
 import { iconSvg } from './icons.js';
-import { mountLayout, detectVisitorPlatform } from './layout.js';
-import { mountHeroShowcase, renderScreenshotGallery, setupGlobalLightbox, observeReveals } from './screenshots.js';
+import { mountLayout, detectVisitorTab } from './layout.js';
+import { mountHeroShowcase, renderScreenshotGallery, setupGlobalLightbox } from './screenshots.js';
 
 export function initPage(pageId) {
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('anim');
-  }
-
   mountLayout(pageId);
   setupGlobalLightbox();
   setupCopyButtons();
 
   if (pageId === 'inicio') {
-    setupHeroDownloadButton();
+    setupHeroDownloadLink();
     mountHeroShowcase('hero-showcase');
     mountDspSpecs('dsp-specs');
     mountArchSpecs('arch-specs');
     mountEnvironmentCards('env-cards');
-    mountPackageList('home-downloads', 'all', pageId);
-    mountEcosystem('ecosystem-grid');
-    mountContactForm('contact-form-wrap');
   } else if (['android', 'linux', 'windows'].includes(pageId)) {
     const galleryEl = document.getElementById('env-gallery');
     if (galleryEl) renderScreenshotGallery(galleryEl, pageId);
-    const dlEl = document.getElementById('env-download');
-    if (dlEl) mountPackageList('env-download', pageId, pageId);
   } else if (pageId === 'descargas') {
-    mountPackageList('all-downloads', 'all', pageId);
+    mountDownloadTabs('downloads-hub');
     mountChangelog('changelog-list');
+  } else if (pageId === 'contacto') {
+    mountContactForm('contact-form-wrap');
   }
-
-  observeReveals(document);
 }
 
-function setupHeroDownloadButton() {
-  const btn = document.getElementById('hero-dl-btn');
-  if (!btn) return;
-  const detected = detectVisitorPlatform();
+function setupHeroDownloadLink() {
+  const link = document.getElementById('hero-dl-link');
+  if (!link) return;
+  const tab = detectVisitorTab();
   const labels = {
     android: 'Descargar para Android',
     arch: 'Descargar para Linux',
     windows: 'Ver versión para Windows'
   };
-  btn.innerHTML = `${iconSvg('download')} ${labels[detected] || 'Descargar LexWave'}`;
-  btn.dataset.openDl = detected;
+  link.innerHTML = `${iconSvg('download')} ${labels[tab] || 'Descargar LexWave'}`;
+  link.href = `descargas.html?os=${tab}`;
 }
 
 function setupCopyButtons() {
@@ -63,8 +54,11 @@ function mountDspSpecs(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.innerHTML = DSP_SPECS.map((s) => `
-    <article class="spec-cell">
-      <span class="spec-k">${s.code}</span>
+    <article class="card card-lift bento-card">
+      <div class="bento-head">
+        <span class="ico">${iconSvg(s.ic)}</span>
+        <span class="bento-k">${s.code}</span>
+      </div>
       <h3>${s.title}</h3>
       <p>${s.desc}</p>
     </article>
@@ -75,8 +69,11 @@ function mountArchSpecs(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.innerHTML = ARCH_SPECS.map((a) => `
-    <article class="arch-cell">
-      <span class="arch-val">${a.metric}</span>
+    <article class="card card-lift bento-card">
+      <div class="bento-head">
+        <span class="metric-val">${a.metric}</span>
+        <span class="ico">${iconSvg(a.ic)}</span>
+      </div>
       <h3>${a.title}</h3>
       <p>${a.desc}</p>
     </article>
@@ -93,8 +90,8 @@ function mountEnvironmentCards(id) {
       icon: 'phone',
       badge: 'Disponible · APK',
       tone: 'ok',
-      desc: 'Interfaz fluida y oscura para ahorrar batería, audio directo por USB-C, Android Auto y widgets.',
-      cta: 'Ver versión Android'
+      desc: 'Interfaz fluida y oscura para cuidar la batería, audio directo por USB-C, Radio 3D, Podcasts y Android Auto.',
+      cta: 'Explorar Android'
     },
     {
       title: 'Linux PC',
@@ -103,7 +100,7 @@ function mountEnvironmentCards(id) {
       badge: 'Disponible · x64',
       tone: 'ok',
       desc: 'Aplicación nativa rápida y ligera para Arch, Ubuntu, Fedora y otras distros, con controles del sistema.',
-      cta: 'Ver versión Linux PC'
+      cta: 'Explorar Linux PC'
     },
     {
       title: 'Windows PC',
@@ -111,13 +108,13 @@ function mountEnvironmentCards(id) {
       icon: 'monitor',
       badge: 'Próximamente',
       tone: 'warn',
-      desc: 'Misma experiencia que en Linux para Windows 10 y 11, con teclas multimedia y Discord.',
-      cta: 'Ver versión Windows PC'
+      desc: 'Misma experiencia que en Linux para Windows 10 y 11, con teclas multimedia y estado en Discord.',
+      cta: 'Explorar Windows PC'
     }
   ];
 
   el.innerHTML = envs.map((env) => `
-    <a class="card env-card rv" href="${env.href}">
+    <a class="card card-lift env-card" href="${env.href}">
       <div class="env-top">
         <span class="ico">${iconSvg(env.icon)}</span>
         <span class="chip ${env.tone}">${env.badge}</span>
@@ -132,106 +129,114 @@ function mountEnvironmentCards(id) {
   `).join('');
 }
 
-function mountPackageList(id, filter = 'all', pageId = 'inicio') {
-  const el = document.getElementById(id);
-  if (!el) return;
+function mountDownloadTabs(id) {
+  const root = document.getElementById(id);
+  if (!root) return;
 
-  const list = filter === 'all'
-    ? PACKAGES
-    : PACKAGES.filter((p) => p.platform === filter);
+  const params = new URLSearchParams(window.location.search);
+  const queryOs = params.get('os');
+  const validIds = DOWNLOAD_TABS.map((t) => t.id);
+  let activeId = validIds.includes(queryOs) ? queryOs : detectVisitorTab();
 
-  const titleMap = {
-    all: `Descargas oficiales — v${APP.version}`,
-    android: `Descargas para Android — v${APP.version}`,
-    linux: `Descargas para Linux PC — v${APP.version}`,
-    windows: `Versión para Windows PC — v${APP.version}`
-  };
+  const render = () => {
+    const tab = DOWNLOAD_TABS.find((t) => t.id === activeId) || DOWNLOAD_TABS[0];
 
-  el.innerHTML = `
-    <div class="pkg-panel rv in">
-      <div class="pkg-head">
-        <div>
-          <h3>${titleMap[filter] || titleMap.all}</h3>
-          <p>Descarga directa y sin anuncios. Incluye verificación opcional SHA-256 para comprobar cada archivo.</p>
-        </div>
-        <div class="chips">
-          <span class="chip accent">v${APP.version}</span>
-          <a class="btn btn-g btn-sm" href="${APP.changelogUrl}" target="_blank" rel="noopener noreferrer">Notas de versión ${iconSvg('external')}</a>
-        </div>
-      </div>
-
-      <div class="pkg-list">
-        ${list.map((p) => `
-          <div class="pkg-row">
-            <div class="pkg-main">
-              <div class="pkg-info">
-                <div class="pkg-title">
-                  <strong>${p.name}</strong>
-                  <span class="chip ${p.badgeTone}">${p.badge}</span>
-                  <span class="chip">${p.format}</span>
-                </div>
-                <span class="pkg-sub">${p.req}</span>
-              </div>
-              <div class="pkg-meta">
-                <span class="pkg-size">${p.size}</span>
-                ${p.url
-                  ? `<a class="btn btn-p btn-sm" href="${p.url}" rel="noopener noreferrer">${iconSvg('download')} Descargar</a>`
-                  : `<a class="btn btn-s btn-sm" href="${APP.releasesUrl}" target="_blank" rel="noopener noreferrer">GitHub Releases ${iconSvg('external')}</a>`}
-              </div>
-            </div>
-
-            ${p.cmd ? `
-              <div class="cmd-box">
-                <code>${p.cmd}</code>
-                <button type="button" class="copy-btn" data-copy="${p.cmd.replace(/"/g, '&quot;')}">Copiar comando</button>
-              </div>
-            ` : ''}
-
-            ${p.sha256 ? `
-              <details class="sha-details">
-                <summary>Verificar SHA-256</summary>
-                <div class="sha-box">
-                  <code>${p.sha256}</code>
-                  <button type="button" class="copy-btn" data-copy="${p.sha256}">Copiar hash</button>
-                </div>
-              </details>
-            ` : ''}
-          </div>
+    root.innerHTML = `
+      <div class="dl-tabs" role="tablist" aria-label="Elegir dispositivo">
+        ${DOWNLOAD_TABS.map((t) => `
+          <button type="button" role="tab" aria-selected="${t.id === activeId}" class="dl-tab ${t.id === activeId ? 'on' : ''}" data-dl-tab="${t.id}">
+            <span class="ico">${iconSvg(t.icon)}</span>
+            <span>
+              <strong>${t.label}</strong>
+              <small>${t.short}</small>
+            </span>
+          </button>
         `).join('')}
       </div>
 
-      <div class="pkg-foot">
-        <span>Sin cuentas · Sin suscripciones · Sin anuncios</span>
-        ${pageId === 'descargas'
-          ? `<a class="btn btn-g btn-sm" href="${APP.releasesUrl}" target="_blank" rel="noopener noreferrer">Ver en GitHub Releases ${iconSvg('external')}</a>`
-          : `<a class="btn btn-g btn-sm" href="descargas.html">Ver historial de cambios ${iconSvg('arrow')}</a>`}
-      </div>
-    </div>
-  `;
-}
+      <div class="dl-stage" role="tabpanel">
+        <div class="dl-stage-top">
+          <div>
+            <span class="badge"><i class="dot ${tab.statusTone === 'warn' ? 'warn' : ''}"></i>v${APP.version} · ${tab.status}</span>
+            <h2>${tab.title}</h2>
+            <p class="mute" style="margin-top:6px;max-width:58ch">${tab.desc}</p>
+          </div>
+          <a class="btn btn-s btn-sm" href="${tab.page}">Ver detalles de ${tab.label} ${iconSvg('arrow')}</a>
+        </div>
 
-function mountEcosystem(id) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.innerHTML = ECOSYSTEM.map((item) => `
-    <article class="card rv" style="display:flex;flex-direction:column;gap:12px">
-      <div class="env-top">
-        <span class="ico">${iconSvg(item.icon)}</span>
-        <span class="chip">${item.tag}</span>
+        <div class="dl-stage-grid">
+          <div class="dl-links-stack">
+            ${tab.files.map((f) => `
+              <div class="dl-link-card">
+                <div class="dl-link-row">
+                  <div>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px">
+                      <strong style="font-size:1rem">${f.name}</strong>
+                      <span class="chip ${f.badgeTone}">${f.badge}</span>
+                    </div>
+                    <p class="mute" style="font-size:.85rem">${f.sub}</p>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px">
+                    <span class="mono" style="font-size:.82rem;color:var(--fg-secondary)">${f.size}</span>
+                    ${f.url
+                      ? `<a class="btn btn-p btn-sm" href="${f.url}" rel="noopener noreferrer">${iconSvg('download')} Descargar</a>`
+                      : `<a class="btn btn-s btn-sm" href="${APP.releasesUrl}" target="_blank" rel="noopener noreferrer">GitHub Releases ${iconSvg('external')}</a>`}
+                  </div>
+                </div>
+
+                ${f.cmd ? `
+                  <div class="cmd-box">
+                    <code>${f.cmd}</code>
+                    <button type="button" class="copy-btn" data-copy="${f.cmd.replace(/"/g, '&quot;')}">Copiar comando</button>
+                  </div>
+                ` : ''}
+
+                ${f.sha256 ? `
+                  <details class="sha-details">
+                    <summary>Verificar SHA-256</summary>
+                    <div class="sha-box">
+                      <code>${f.sha256}</code>
+                      <button type="button" class="copy-btn" data-copy="${f.sha256}">Copiar hash</button>
+                    </div>
+                  </details>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card" style="background:rgba(7,9,13,0.55)">
+            <span class="eyebrow" style="margin-bottom:14px">Instalación rápida</span>
+            <ol class="steps-list">
+              ${tab.steps.map((s) => `<li>${s}</li>`).join('')}
+            </ol>
+            <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px">
+              <a class="btn btn-g btn-sm" href="${APP.changelogUrl}" target="_blank" rel="noopener noreferrer">Notas v${APP.version} ${iconSvg('external')}</a>
+              <a class="btn btn-g btn-sm" href="${APP.releasesUrl}" target="_blank" rel="noopener noreferrer">Todos los archivos ${iconSvg('external')}</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <h3 style="font-size:1.06rem">${item.name}</h3>
-      <p class="mute" style="font-size:.88rem;flex:1">${item.desc}</p>
-      <div class="chips">${item.chips.map((c) => `<span class="chip">${c}</span>`).join('')}</div>
-      ${item.url ? `<a class="btn btn-s btn-sm" style="margin-top:4px;align-self:flex-start" href="${item.url}" ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>Abrir ${item.name} ${iconSvg('external')}</a>` : ''}
-    </article>
-  `).join('');
+    `;
+
+    root.querySelectorAll('[data-dl-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeId = btn.dataset.dlTab;
+        const url = new URL(window.location.href);
+        url.searchParams.set('os', activeId);
+        window.history.replaceState({}, '', url);
+        render();
+      });
+    });
+  };
+
+  render();
 }
 
 function mountChangelog(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.innerHTML = CHANGELOG.map((item) => `
-    <article class="cl-item rv">
+    <article class="card cl-item">
       <div class="cl-top">
         <h4>LexWave v${item.v} — ${item.title}</h4>
         <span class="chip ${item.date === 'Actual' ? 'accent' : ''}">${item.date}</span>
@@ -283,7 +288,7 @@ function mountContactForm(id) {
         </div>
         <div class="fld">
           <label for="ct-t">Mensaje</label>
-          <textarea id="ct-t" class="inp" rows="4" required></textarea>
+          <textarea id="ct-t" class="inp" rows="5" required></textarea>
           <span class="err-txt" id="err-t"></span>
         </div>
         <button type="submit" class="btn btn-p" id="ct-sub">${iconSvg('send')} Enviar mensaje</button>

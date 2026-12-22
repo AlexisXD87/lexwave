@@ -11,12 +11,14 @@ export function mountHeroShowcase(containerId) {
   const render = () => {
     const item = HERO_SCREENS.find((s) => s.id === activeId) || HERO_SCREENS[0];
     root.innerHTML = `
-      <div class="showcase-tabs" role="tablist" aria-label="Vistas de LexWave">
-        ${HERO_SCREENS.map((s) => `
-          <button type="button" role="tab" aria-selected="${s.id === activeId}" class="showcase-tab ${s.id === activeId ? 'on' : ''}" data-screen="${s.id}">
-            ${s.label}
-          </button>
-        `).join('')}
+      <div class="showcase-tabs-wrap">
+        <div class="showcase-tabs" role="tablist" aria-label="Vistas de LexWave">
+          ${HERO_SCREENS.map((s) => `
+            <button type="button" role="tab" aria-selected="${s.id === activeId}" class="showcase-tab ${s.id === activeId ? 'on' : ''}" data-screen="${s.id}">
+              ${s.label}
+            </button>
+          `).join('')}
+        </div>
       </div>
 
       <div class="app-window">
@@ -53,7 +55,7 @@ export function renderScreenshotGallery(container, envKey) {
 
   container.classList.toggle('mobile-grid', isAndroid);
   container.innerHTML = items.map((item) => `
-    <article class="cap-card rv">
+    <article class="card card-lift cap-card">
       <div class="cap-frame ${isAndroid ? 'android' : 'desktop'}">
         ${isAndroid ? '' : `
           <div class="cap-winbar">
@@ -128,21 +130,4 @@ export function openLightbox(src, alt) {
   document.addEventListener('keydown', onKey);
   document.documentElement.style.overflow = 'hidden';
   document.body.appendChild(lb);
-}
-
-export function observeReveals(scope = document) {
-  const els = scope.querySelectorAll('.rv');
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    els.forEach((el) => el.classList.add('in'));
-    return;
-  }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-  els.forEach((el) => io.observe(el));
 }

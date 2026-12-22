@@ -1,25 +1,25 @@
-/* Components — Anchored Navbar, App Showcase, DSP Engineering, Signal Path, Downloads, Modal, Footer */
+/* Components — Navbar, Studio Hero, Device Frames, Radio 3D Stage, Downloads Tabs, Contact, Footer */
 
 /* ============================================================
-   NAVBAR ANCLADA (sin cápsula flotante ni atajos de ancla)
+   NAVBAR ANCLADA (Páginas separadas + botón único Descargar)
    ============================================================ */
 .nav {
   position: sticky;
   top: 0;
   z-index: 70;
-  background: rgba(11, 13, 17, 0.92);
-  backdrop-filter: blur(12px);
+  background: rgba(8, 10, 15, 0.86);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
 .nav-in {
-  max-width: 1160px;
+  max-width: 1180px;
   margin-inline: auto;
-  height: 60px;
+  height: 62px;
   padding-inline: clamp(16px, 4vw, 32px);
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .logo {
@@ -35,14 +35,15 @@
 }
 
 .tile {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
   flex: none;
-  background: var(--surface-2);
+  background: linear-gradient(180deg, #1E2534 0%, #111520 100%);
   border: 1px solid var(--border-strong);
+  box-shadow: var(--specular);
 }
 
 .tile img {
@@ -59,7 +60,6 @@
 .links > a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   text-decoration: none;
   white-space: nowrap;
   padding: 6px 12px;
@@ -73,7 +73,7 @@
 
 .links > a:hover {
   color: var(--fg);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .links > a.on {
@@ -102,7 +102,7 @@
 
 .mobile-menu {
   border-top: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--bg-elevated);
   padding: 12px clamp(16px, 4vw, 32px) 16px;
   display: grid;
   gap: 4px;
@@ -142,10 +142,31 @@
 }
 
 /* ============================================================
-   HERO CENTRADO EN EL PRODUCTO REAL
+   HERO CON TEXTURA ARQUITECTÓNICA Y PROFUNDIDAD DE ESTUDIO
    ============================================================ */
 .hero {
-  padding-block: clamp(44px, 6.5vw, 80px) clamp(44px, 6vw, 76px);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(48px, 6.5vw, 84px) clamp(52px, 6.5vw, 88px);
+  background:
+    radial-gradient(ellipse 68% 42% at 50% -4%, rgba(82, 134, 194, 0.16), transparent 72%),
+    var(--bg);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 62% at 50% 18%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 62% at 50% 18%, #000 30%, transparent 100%);
+}
+
+.hero > .wrap {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-center {
@@ -155,19 +176,31 @@
 }
 
 .hero-left {
-  max-width: 760px;
+  max-width: 720px;
+}
+
+.hero-split {
+  display: grid;
+  gap: clamp(30px, 4.5vw, 56px);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero-split {
+    grid-template-columns: 1fr 1.05fr;
+  }
 }
 
 .hero h1 {
-  font-size: clamp(2.15rem, 4.8vw, 3.5rem);
+  font-size: clamp(2.25rem, 5vw, 3.65rem);
   margin-block: 16px 16px;
   letter-spacing: -0.035em;
 }
 
 .hero .lead {
-  font-size: clamp(1rem, 1.45vw, 1.14rem);
+  font-size: clamp(1.02rem, 1.45vw, 1.16rem);
   color: var(--fg-muted);
-  max-width: 58ch;
+  max-width: 56ch;
   margin-bottom: 26px;
 }
 
@@ -179,7 +212,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .hero-center .hero-acts {
@@ -190,7 +223,6 @@
   font-family: var(--mono);
   font-size: 0.78rem;
   color: var(--fg-subtle);
-  letter-spacing: 0.01em;
 }
 
 .hero-meta a {
@@ -206,19 +238,28 @@
 }
 
 /* ============================================================
-   VENTANA PROTAGONISTA DE LA APP (Hero Showcase + Tabs)
+   MARCOS REALISTAS DE DISPOSITIVOS (Desktop + Phone Bezel)
    ============================================================ */
 .showcase {
-  margin-top: clamp(32px, 4.5vw, 48px);
+  margin-top: clamp(34px, 4.5vw, 52px);
 }
 
 .showcase-tabs {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin-bottom: 14px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-md);
+  background: rgba(12, 15, 22, 0.9);
+  border: 1px solid var(--border);
+  box-shadow: var(--specular);
+  margin-bottom: 18px;
+}
+
+.showcase-tabs-wrap {
+  display: flex;
+  justify-content: center;
 }
 
 .showcase-tab {
@@ -227,17 +268,16 @@
   gap: 7px;
   padding: 7px 14px;
   border-radius: var(--r-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: transparent;
   color: var(--fg-muted);
   font-size: 0.84rem;
   font-weight: 500;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .showcase-tab:hover {
   color: var(--fg);
-  border-color: var(--border-strong);
 }
 
 .showcase-tab.on {
@@ -248,10 +288,10 @@
 
 .app-window {
   border-radius: var(--r-xl);
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(255, 255, 255, 0.13);
   background: var(--surface-inset);
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-device), 0 0 90px -28px rgba(72, 134, 196, 0.22);
 }
 
 .app-winbar {
@@ -261,10 +301,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: #0F1219;
+  background: linear-gradient(180deg, #161B26 0%, #10141C 100%);
   border-bottom: 1px solid var(--border);
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   color: var(--fg-muted);
 }
 
@@ -278,7 +318,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
   display: block;
 }
 
@@ -289,19 +329,20 @@
 }
 
 .win-zoom {
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 5px;
   border: 1px solid var(--border);
-  background: transparent;
+  background: rgba(255, 255, 255, 0.03);
   color: var(--fg-muted);
   font-family: var(--mono);
   font-size: 0.7rem;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .win-zoom:hover {
   color: var(--fg);
   border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .app-window img {
@@ -317,60 +358,176 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 12px 16px;
-  background: #0D1016;
+  padding: 13px 18px;
+  background: #0D1017;
   border-top: 1px solid var(--border);
-  font-size: 0.84rem;
-  color: var(--fg-muted);
+  font-size: 0.85rem;
+  color: var(--fg-secondary);
+}
+
+/* Chasis de teléfono realista para capturas Android */
+.phone-frame {
+  width: min(100%, 248px);
+  padding: 8px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #222938 0%, #11151E 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--specular-strong), var(--shadow-device);
+  flex: none;
+}
+
+.phone-screen {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #05070B;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  aspect-ratio: 9 / 19.5;
+}
+
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  cursor: zoom-in;
+}
+
+/* Abanico de 3 teléfonos en el Hero de Android */
+.phone-fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-block: 10px;
+}
+
+.phone-fan .phone-frame {
+  width: clamp(140px, 24vw, 198px);
+  transition: transform 0.25s ease;
+}
+
+.phone-fan .phone-side-l {
+  transform: translateX(26px) scale(0.9) rotate(-4deg);
+  opacity: 0.86;
+  z-index: 1;
+}
+
+.phone-fan .phone-center {
+  z-index: 3;
+  box-shadow: var(--specular-strong), 0 34px 86px -14px rgba(0, 0, 0, 0.92), 0 0 70px -20px var(--globe-glow);
+}
+
+.phone-fan .phone-side-r {
+  transform: translateX(-26px) scale(0.9) rotate(4deg);
+  opacity: 0.86;
+  z-index: 1;
+}
+
+.phone-fan .phone-side-l:hover {
+  transform: translateX(18px) scale(0.93) rotate(-2deg);
+  opacity: 1;
+}
+
+.phone-fan .phone-side-r:hover {
+  transform: translateX(-18px) scale(0.93) rotate(2deg);
+  opacity: 1;
 }
 
 /* ============================================================
-   SECCIÓN ESTRELLA — INGENIERÍA DE AUDIO (DSP 64-bit)
+   COMPOSICIÓN MULTI-DISPOSITIVO (Desktop + Android juntos)
    ============================================================ */
-.dsp-stage {
+.stage-halo {
+  position: relative;
+}
+
+.stage-halo::before {
+  content: "";
+  position: absolute;
+  inset: -40px 5% auto;
+  height: 360px;
+  pointer-events: none;
+  background: radial-gradient(ellipse 65% 65% at 50% 45%, var(--globe-glow), transparent 72%);
+  z-index: 0;
+}
+
+.stage-halo > * {
+  position: relative;
+  z-index: 1;
+}
+
+.duo-stage {
   display: grid;
   gap: 24px;
+  align-items: center;
 }
 
-.spec-grid {
-  display: grid;
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+@media (min-width: 920px) {
+  .duo-stage {
+    grid-template-columns: 1fr auto;
+    gap: 28px;
+  }
 }
 
-.spec-cell {
-  background: var(--surface);
-  padding: 20px 22px;
+.duo-stage .phone-frame {
+  margin-inline: auto;
+}
+
+/* ============================================================
+   TARJETAS BENTO DE ESTUDIO DSP Y RESUMEN
+   ============================================================ */
+.bento-4 {
   display: grid;
-  gap: 8px;
+  gap: 16px;
+  margin-top: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+}
+
+.bento-card {
+  display: grid;
+  gap: 10px;
   align-content: start;
 }
 
-.spec-k {
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  color: var(--accent-text);
-  letter-spacing: 0.02em;
+.bento-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.spec-cell h3 {
-  font-size: 1.02rem;
-  font-weight: 600;
+.bento-k {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--accent-bright);
+}
+
+.bento-card h3 {
+  font-size: 1.04rem;
   letter-spacing: -0.02em;
 }
 
-.spec-cell p {
+.bento-card p {
   font-size: 0.89rem;
   color: var(--fg-muted);
-  line-height: 1.55;
+  line-height: 1.56;
+}
+
+.bento-6 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+
+.metric-val {
+  font-family: var(--mono);
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: var(--fg);
+  letter-spacing: -0.03em;
 }
 
 /* ============================================================
-   TRANSPARENCIA DE SEÑAL Y CADENA DE AUDIO
+   REPRODUCTOR, SEÑAL Y BIBLIOTECA
    ============================================================ */
 .signal-layout {
   display: grid;
@@ -378,20 +535,21 @@
   align-items: start;
 }
 
-@media (min-width: 920px) {
+@media (min-width: 940px) {
   .signal-layout {
     grid-template-columns: 1.15fr 0.85fr;
   }
 }
 
 .signal-chain {
-  margin-top: 16px;
+  margin-top: 18px;
   padding: 16px 18px;
   border-radius: var(--r-lg);
-  background: var(--surface-inset);
+  background: linear-gradient(180deg, #0E121B 0%, #090C12 100%);
   border: 1px solid var(--border-strong);
+  box-shadow: var(--specular);
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .signal-chain-head {
@@ -415,7 +573,7 @@
 }
 
 .signal-node {
-  flex: 1 1 135px;
+  flex: 1 1 130px;
   padding: 10px 12px;
   border-radius: var(--r-md);
   background: var(--surface);
@@ -431,7 +589,7 @@
 
 .signal-node small {
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--fg-muted);
@@ -453,16 +611,12 @@
 
 .signal-list {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .signal-item {
-  padding: 18px 20px;
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .signal-item-head {
@@ -473,8 +627,7 @@
 }
 
 .signal-item h3 {
-  font-size: 0.98rem;
-  letter-spacing: -0.02em;
+  font-size: 1rem;
 }
 
 .signal-item p {
@@ -483,61 +636,13 @@
 }
 
 /* ============================================================
-   FICHA DE ARQUITECTURA (Reemplaza tabla comparativa)
-   ============================================================ */
-.arch-grid {
-  display: grid;
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
-}
-
-.arch-cell {
-  background: var(--surface);
-  padding: 22px 24px;
-  display: grid;
-  gap: 10px;
-  align-content: start;
-}
-
-.arch-val {
-  font-family: var(--mono);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--fg);
-  letter-spacing: -0.02em;
-}
-
-.arch-cell h3 {
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: var(--accent-text);
-  letter-spacing: -0.01em;
-}
-
-.arch-cell p {
-  font-size: 0.88rem;
-  color: var(--fg-muted);
-  line-height: 1.55;
-}
-
-/* ============================================================
-   TARJETAS DE ENTORNOS (Links a páginas dedicadas)
+   TARJETAS DE ENTORNOS (Android, Linux, Windows)
    ============================================================ */
 .env-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   text-decoration: none;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-
-.env-card:hover {
-  border-color: var(--border-hover);
-  background: var(--surface-2);
 }
 
 .env-top {
@@ -548,7 +653,7 @@
 }
 
 .env-card h3 {
-  font-size: 1.18rem;
+  font-size: 1.2rem;
 }
 
 .env-card p {
@@ -561,11 +666,39 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
-  font-size: 0.85rem;
-  color: var(--accent-text);
+  font-size: 0.86rem;
+  color: var(--accent-bright);
   font-weight: 500;
+}
+
+/* ============================================================
+   BANNER COMPACTO DE ACCIÓN (Páginas de plataforma)
+   ============================================================ */
+.cta-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(22px, 3.5vw, 34px);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(ellipse 60% 100% at 100% 0%, rgba(82, 134, 194, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--surface-top) 0%, var(--surface) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--specular), var(--shadow-card);
+}
+
+.cta-banner h3 {
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  margin-bottom: 6px;
+}
+
+.cta-banner p {
+  color: var(--fg-muted);
+  font-size: 0.94rem;
 }
 
 /* ============================================================
@@ -573,22 +706,19 @@
    ============================================================ */
 .cap-grid {
   display: grid;
-  gap: 18px;
+  gap: 20px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
 }
 
 .cap-grid.mobile-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
 }
 
 .cap-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  gap: 14px;
+  padding: 16px;
 }
 
 .cap-frame {
@@ -600,12 +730,20 @@
 }
 
 .cap-frame.android {
-  aspect-ratio: 9 / 16;
-  max-height: 400px;
+  aspect-ratio: 9 / 19;
+  max-height: 410px;
   margin-inline: auto;
   width: 100%;
-  max-width: 230px;
-  border-radius: 16px;
+  max-width: 215px;
+  padding: 6px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #222938 0%, #11151E 100%);
+}
+
+.cap-frame.android img.cap-img {
+  height: 100%;
+  border-radius: 18px;
+  object-position: top;
 }
 
 .cap-frame.desktop {
@@ -619,7 +757,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #0F1219;
+  background: #121620;
   border-bottom: 1px solid var(--border);
   font-family: var(--mono);
   font-size: 0.7rem;
@@ -631,10 +769,6 @@
   height: calc(100% - 28px);
   object-fit: cover;
   cursor: zoom-in;
-}
-
-.cap-frame.android img.cap-img {
-  height: 100%;
 }
 
 .cap-placeholder {
@@ -666,23 +800,22 @@
 }
 
 .cap-meta h4 {
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   margin-bottom: 4px;
-  letter-spacing: -0.015em;
 }
 
 .cap-meta p {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--fg-muted);
 }
 
-/* Lightbox sobrio */
+/* Lightbox */
 .lightbox {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(6, 8, 12, 0.92);
-  backdrop-filter: blur(6px);
+  background: rgba(5, 7, 11, 0.93);
+  backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -692,6 +825,7 @@
   display: grid;
   gap: 10px;
   max-width: min(95vw, 1280px);
+  justify-items: center;
 }
 
 .lightbox img {
@@ -699,7 +833,7 @@
   max-height: 84vh;
   border-radius: var(--r-lg);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.9);
 }
 
 .lightbox-cap {
@@ -724,92 +858,114 @@
 }
 
 /* ============================================================
-   BLOQUE DE DESCARGAS PROFESIONAL (Paquetes + SHA-256 desplegable)
+   CENTRO DE DESCARGAS CON PESTAÑAS POR DISPOSITIVO (descargas.html)
    ============================================================ */
-.pkg-panel {
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  background: var(--surface);
-  overflow: hidden;
+.dl-tabs {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  margin-bottom: 22px;
 }
 
-.pkg-head {
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--border);
+.dl-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--surface-top) 0%, var(--surface) 100%);
+  box-shadow: var(--specular);
+  color: var(--fg-muted);
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.dl-tab:hover {
+  color: var(--fg);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.dl-tab.on {
+  color: var(--fg);
+  border-color: var(--accent-border);
+  background: linear-gradient(180deg, rgba(111, 152, 196, 0.18) 0%, rgba(111, 152, 196, 0.06) 100%);
+  box-shadow: var(--specular-strong), 0 10px 28px -10px rgba(0, 0, 0, 0.7);
+}
+
+.dl-tab strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--fg);
+}
+
+.dl-tab small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  color: var(--fg-muted);
+}
+
+.dl-stage {
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(ellipse 65% 80% at 100% 0%, rgba(82, 134, 194, 0.12), transparent 68%),
+    linear-gradient(180deg, var(--surface-top) 0%, var(--surface) 100%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--specular), var(--shadow-card);
+  padding: clamp(22px, 3.5vw, 34px);
+  display: grid;
+  gap: 22px;
+}
+
+.dl-stage-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
-}
-
-.pkg-head h3 {
-  font-size: 1.24rem;
-}
-
-.pkg-head p {
-  font-size: 0.88rem;
-  color: var(--fg-muted);
-  margin-top: 4px;
-}
-
-.pkg-list {
-  display: grid;
-}
-
-.pkg-row {
-  padding: 18px 24px;
+  gap: 16px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
+}
+
+.dl-stage-top h2 {
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  margin-top: 10px;
+}
+
+.dl-stage-grid {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .dl-stage-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+}
+
+.dl-links-stack {
   display: grid;
   gap: 12px;
 }
 
-.pkg-row:last-child {
-  border-bottom: 0;
+.dl-link-card {
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  background: rgba(7, 9, 13, 0.72);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
 }
 
-.pkg-main {
+.dl-link-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-}
-
-.pkg-info {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-}
-
-.pkg-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.pkg-title strong {
-  font-size: 0.98rem;
-  font-weight: 600;
-}
-
-.pkg-sub {
-  font-size: 0.84rem;
-  color: var(--fg-muted);
-}
-
-.pkg-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.pkg-size {
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  color: var(--fg-secondary);
+  gap: 12px;
 }
 
 .cmd-box {
@@ -818,7 +974,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 9px 12px;
-  border-radius: var(--r-md);
+  border-radius: var(--r-sm);
   background: var(--surface-inset);
   border: 1px solid var(--border);
   font-family: var(--mono);
@@ -842,7 +998,6 @@
   color: var(--fg-secondary);
   white-space: nowrap;
   flex: none;
-  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .copy-btn:hover {
@@ -850,10 +1005,9 @@
   border-color: var(--border-hover);
 }
 
-/* SHA-256 desplegable */
 .sha-details {
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--fg-muted);
 }
 
@@ -862,7 +1016,6 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--fg-muted);
   user-select: none;
   list-style: none;
 }
@@ -872,7 +1025,7 @@
 }
 
 .sha-details summary:hover {
-  color: var(--accent-text);
+  color: var(--accent-bright);
 }
 
 .sha-box {
@@ -889,58 +1042,15 @@
 }
 
 .sha-box code {
-  font-size: 0.74rem;
-  color: var(--accent-text);
+  font-size: 0.73rem;
+  color: var(--accent-bright);
   word-break: break-all;
-}
-
-.pkg-foot {
-  padding: 14px 24px;
-  background: #0D1016;
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 0.84rem;
-  color: var(--fg-muted);
-}
-
-/* Selector de tabs en Modal */
-.ptabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-block: 14px;
-}
-
-.ptab {
-  padding: 6px 12px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--border);
-  background: var(--surface-inset);
-  color: var(--fg-muted);
-  font-size: 0.83rem;
-  font-weight: 500;
-}
-
-.ptab:hover {
-  color: var(--fg);
-  border-color: var(--border-strong);
-}
-
-.ptab.on {
-  background: var(--accent-soft);
-  color: var(--fg);
-  border-color: var(--accent-border);
 }
 
 .steps-list {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   counter-reset: st;
-  margin-block: 14px;
 }
 
 .steps-list li {
@@ -948,37 +1058,33 @@
   display: flex;
   gap: 10px;
   align-items: baseline;
-  color: var(--fg-muted);
-  font-size: 0.89rem;
+  color: var(--fg-secondary);
+  font-size: 0.9rem;
 }
 
 .steps-list li::before {
   content: counter(st);
-  width: 20px;
-  height: 20px;
-  border-radius: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
   display: grid;
   place-items: center;
   flex: none;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.73rem;
   font-weight: 600;
   background: var(--accent-soft);
   border: 1px solid var(--accent-border);
-  color: var(--accent-text);
+  color: var(--accent-bright);
 }
 
 /* Changelog */
 .cl-list {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .cl-item {
-  padding: 20px 22px;
-  border-radius: var(--r-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
   display: grid;
   gap: 8px;
 }
@@ -992,8 +1098,7 @@
 }
 
 .cl-item h4 {
-  font-size: 1rem;
-  letter-spacing: -0.015em;
+  font-size: 1.02rem;
 }
 
 .cl-item p {
@@ -1001,7 +1106,9 @@
   color: var(--fg-muted);
 }
 
-/* Formulario de contacto */
+/* ============================================================
+   CONTACTO (contacto.html)
+   ============================================================ */
 .ct-grid {
   display: grid;
   gap: 28px;
@@ -1012,6 +1119,39 @@
     grid-template-columns: 0.85fr 1.15fr;
     align-items: start;
   }
+}
+
+.ct-channels {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ct-channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--surface-top) 0%, var(--surface) 100%);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: border-color 0.16s ease;
+}
+
+.ct-channel:hover {
+  border-color: var(--border-hover);
+}
+
+.ct-channel strong {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.ct-channel span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--fg-muted);
 }
 
 .fld {
@@ -1028,7 +1168,7 @@
 
 .inp {
   width: 100%;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border-radius: var(--r-md);
   border: 1px solid var(--border-strong);
   background: var(--surface-inset);
@@ -1047,75 +1187,34 @@
   color: var(--err);
 }
 
-/* Modal de descarga */
-.modal-ov {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(6, 8, 12, 0.82);
-  backdrop-filter: blur(6px);
-  display: grid;
-  place-items: center;
-  padding: 16px;
-}
-
-.modal-box {
-  position: relative;
-  width: min(100%, 560px);
-  max-height: 90vh;
-  overflow-y: auto;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--r-xl);
-  padding: clamp(20px, 3.5vw, 28px);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
-}
-
-.modal-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--r-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--surface-inset);
-  color: var(--fg-muted);
-  display: grid;
-  place-items: center;
-}
-
-.modal-close:hover {
-  color: var(--fg);
-  border-color: var(--border-hover);
-}
-
-/* Footer */
+/* ============================================================
+   FOOTER (con Más herramientas integrado)
+   ============================================================ */
 .foot {
   border-top: 1px solid var(--border);
-  padding-block: 44px 36px;
-  background: var(--bg);
+  padding-block: 52px 38px;
+  background: linear-gradient(180deg, var(--bg-elevated) 0%, #06080C 100%);
 }
 
 .fg {
   display: grid;
-  gap: 28px;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  margin-bottom: 28px;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  margin-bottom: 32px;
 }
 
 .fg h5 {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--fg-muted);
+  color: var(--fg-secondary);
   margin-bottom: 12px;
 }
 
 .fg ul {
   display: grid;
-  gap: 8px;
+  gap: 9px;
 }
 
 .fg a {
@@ -1129,11 +1228,21 @@
   color: var(--fg);
 }
 
+.foot-tool {
+  display: grid;
+  gap: 2px;
+}
+
+.foot-tool small {
+  font-size: 0.78rem;
+  color: var(--fg-subtle);
+}
+
 .legal {
   font-size: 0.78rem;
   color: var(--fg-subtle);
   border-top: 1px solid var(--border);
-  padding-top: 18px;
+  padding-top: 20px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
