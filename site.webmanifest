@@ -1,0 +1,21 @@
+{
+  "name": "LexWave",
+  "short_name": "LexWave",
+  "description": "Reproductor de audio nativo de 64 bits sin anuncios ni cuentas para Android, Linux y Windows.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080A0F",
+  "theme_color": "#080A0F",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
