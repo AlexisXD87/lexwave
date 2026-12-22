@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://lexwave.vercel.app/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://lexwave.vercel.app/assets/screenshots/linux/inicio.jpg</image:loc>
+      <image:title>LexWave — Reproductor de audio nativo de 64 bits</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lexwave.vercel.app/assets/screenshots/linux/radio-3d.jpg</image:loc>
+      <image:title>Radio Global 3D en LexWave con mas de 650 emisoras</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lexwave.vercel.app/assets/screenshots/linux/estudio-dsp.jpg</image:loc>
+      <image:title>Estudio de sonido DSP de 64 bits en LexWave</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lexwave.vercel.app/descargas.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lexwave.vercel.app/android.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://lexwave.vercel.app/assets/screenshots/android/reproductor.jpg</image:loc>
+      <image:title>LexWave para Android — Reproductor principal</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lexwave.vercel.app/assets/screenshots/android/inicio.jpg</image:loc>
+      <image:title>LexWave para Android — Pantalla de inicio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lexwave.vercel.app/assets/screenshots/android/eq-10bandas.jpg</image:loc>
+      <image:title>LexWave para Android — Ecualizador de 10 bandas</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lexwave.vercel.app/linux.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://lexwave.vercel.app/assets/screenshots/linux/inicio.jpg</image:loc>
+      <image:title>LexWave para Linux PC — Interfaz nativa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lexwave.vercel.app/assets/screenshots/linux/estudio-dsp.jpg</image:loc>
+      <image:title>LexWave para Linux PC — Estudio DSP 64-bit</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lexwave.vercel.app/windows.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lexwave.vercel.app/contacto.html</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

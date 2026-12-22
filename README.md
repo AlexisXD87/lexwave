@@ -77,7 +77,9 @@ lexwave/
 │   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.4.13, 22.76 MB)
 │   └── changelogs/                        # Historial público fragmentado por versión
 ├── LexWave.apk                            # Split arm64-v8a estable vigente (v9.4.13, 24.34 MB)
-├── index.html                             # Landing web interactiva
+├── index.html                             # Landing web interactiva (https://lexwave.vercel.app)
+├── sitemap.xml                            # Mapa XML del sitio para indexacion SEO
+├── robots.txt                             # Directivas de rastreo y referencia a sitemap.xml
 ├── favicon.png                            # Ícono web
 └── README.md                              # Documentación pública principal
 ```
