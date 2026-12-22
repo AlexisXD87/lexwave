@@ -1,0 +1,32 @@
+/* Design Tokens - LexWave Web */
+:root {
+  --bg: #000000;
+  --s1: #070913;
+  --s2: #0D1120;
+  --card: #111118;
+  --card2: #161622;
+  --line: rgba(255, 255, 255, 0.08);
+  --line2: rgba(255, 255, 255, 0.16);
+  --fg: #F8FAFC;
+  --mute: #94A3B8;
+  --violet: #8B5CF6;
+  --violet2: #9333EA;
+  --blue: #3B82F6;
+  --cyan: #06B6D4;
+  --teal: #2DD4BF;
+  --violet-t: #A78BFA;
+  --blue-t: #60A5FA;
+  --cyan-t: #22D3EE;
+  --warn: #FBBF24;
+  --ok: #34D399;
+  --err: #FB7185;
+  --topglow: #180929;
+  --grad: linear-gradient(100deg, #8B5CF6 0%, #3B82F6 52%, #22D3EE 100%);
+  --grad-soft: linear-gradient(100deg, #A78BFA, #60A5FA, #22D3EE);
+  --font: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --p: 0;
+  color-scheme: dark;
+}

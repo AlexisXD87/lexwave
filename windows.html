@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>LexWave Windows PC — Nativo x64 C++17 + WASAPI</title>
+  <meta name="description" content="LexWave para Windows 10 y 11 x64: paridad 1:1 con Linux, audio WASAPI, teclas SMTC y Discord RPC.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="badge"><i class="dot warn"></i>Windows 10 / 11 x64 · Proximamente en Releases</span>
+        <h1>LexWave para <span class="grad-t">Windows PC</span></h1>
+        <p class="lead">
+          Paridad exacta 1:1 con la version de Linux sobre Skia GPU y motor nativo C++17 (`auraconv.dll` y `auraaudio.dll`) con salida WASAPI y teclas multimedia SMTC.
+        </p>
+        <div class="hero-acts">
+          <a class="btn btn-p" href="https://github.com/AlexisXD87/lexwave/releases/latest" target="_blank" rel="noopener noreferrer">Ver GitHub Releases</a>
+          <a class="btn btn-s" href="descargas.html">Todas las descargas</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:16px">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Arquitectura Windows</span>
+          <h2>Integracion nativa Win32 / WASAPI</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card spot rv">
+            <h3 style="font-size:1.22rem">Audio WASAPI y DSP 64-bit</h3>
+            <p class="mute" style="margin-top:8px">Mismo motor C++17 de 64 bits con AutoEQ Harman, limitador True-Peak y analizador forense FFT 4096.</p>
+          </article>
+          <article class="card spot rv">
+            <h3 style="font-size:1.22rem">SMTC y Discord Named Pipes</h3>
+            <p class="mute" style="margin-top:8px">Teclas multimedia globales de Windows, dialogo nativo del Explorador y presencia en Discord sin conexion extra.</p>
+          </article>
+          <article class="card spot rv">
+            <h3 style="font-size:1.22rem">Portable ZIP e Instalador MSI</h3>
+            <p class="mute" style="margin-top:8px">Empaquetado autocontenido con runtime Java, FFmpeg y TagLib UTF-16 para rutas con acentos o Unicode.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Capturas Windows PC</span>
+          <h2>Galeria del entorno Windows</h2>
+          <p>Imagenes reales de LexWave en Windows 11 (coloca tus capturas en <code>assets/screenshots/windows/</code>).</p>
+        </div>
+        <div class="cap-grid" id="env-gallery"></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap" id="env-download"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initPage } from './js/main.js';
+    initPage('windows');
+  </script>
+</body>
+</html>

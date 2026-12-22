@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Descargas y Novedades — LexWave v9.4.13</title>
+  <meta name="description" content="Centro de descargas oficiales de LexWave v9.4.13 para Android, Arch Linux, Linux PC y Windows, con hashes SHA-256 e historial.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <main>
+    <section class="hero" style="padding-bottom:28px">
+      <div class="wrap">
+        <span class="badge"><i class="dot"></i>Centro de Descargas · v9.4.13</span>
+        <h1>Descarga <span class="grad-t">LexWave</span></h1>
+        <p class="lead">
+          Paquetes oficiales compilados sin rastreadores ni anuncios. Verifica la integridad de cada binario con su hash SHA-256.
+        </p>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top:12px">
+      <div class="wrap" id="all-downloads"></div>
+    </section>
+
+    <section class="sec" style="padding-top:12px">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Historial</span>
+          <h2>Novedades por version</h2>
+        </div>
+        <div class="cl-list" id="changelog-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initPage } from './js/main.js';
+    initPage('descargas');
+  </script>
+</body>
+</html>

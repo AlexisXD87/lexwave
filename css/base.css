@@ -1,0 +1,365 @@
+/* Base Reset & Layout - LexWave Web */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan-t);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+
+.mute {
+  color: var(--mute);
+}
+
+.grad-t {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Fondo ambiental */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(ellipse 90% 45% at 50% -8%, var(--topglow), transparent 70%);
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.28;
+}
+
+.b1 {
+  width: 680px;
+  height: 680px;
+  left: -240px;
+  top: 8vh;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.7), transparent 65%);
+}
+
+.b2 {
+  width: 640px;
+  height: 640px;
+  right: -240px;
+  top: 44vh;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.55), transparent 65%);
+  opacity: 0.2;
+}
+
+.progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: 90;
+  background: var(--grad);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p));
+}
+
+main {
+  display: block;
+  padding-top: 96px;
+}
+
+.sec {
+  padding-block: clamp(56px, 8vw, 108px);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan-t);
+  font-weight: 600;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad);
+}
+
+.head {
+  display: grid;
+  gap: 14px;
+  max-width: 780px;
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.head h2 {
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+}
+
+.head p {
+  color: var(--mute);
+  font-size: 1.05rem;
+  max-width: 64ch;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.22s, box-shadow 0.22s, background 0.22s;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-p {
+  background: var(--grad-soft);
+  color: #040612;
+  box-shadow: 0 10px 36px -10px rgba(139, 92, 246, 0.7);
+}
+
+.btn-p:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 44px -10px rgba(34, 211, 238, 0.55);
+}
+
+.btn-s {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line2);
+  color: var(--fg);
+}
+
+.btn-s:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-sm {
+  padding: 9px 17px;
+  font-size: 0.88rem;
+}
+
+.btn svg, .ico svg, .chip svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* Chips & Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line2);
+  font-size: 0.82rem;
+  color: var(--fg);
+}
+
+.badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+}
+
+.badge .dot.warn {
+  background: var(--warn);
+  box-shadow: 0 0 10px var(--warn);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line2);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.chip.cy {
+  border-color: rgba(45, 212, 191, 0.45);
+  color: var(--cyan-t);
+}
+
+.chip.vi {
+  border-color: rgba(167, 139, 250, 0.45);
+  color: var(--violet-t);
+}
+
+.chip.ok {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--ok);
+}
+
+.chip.warn {
+  border-color: rgba(251, 191, 36, 0.45);
+  color: var(--warn);
+}
+
+/* Tarjetas */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(22, 22, 34, 0.88), rgba(13, 17, 32, 0.88));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: clamp(20px, 3vw, 30px);
+  min-width: 0;
+}
+
+.spot {
+  overflow: hidden;
+}
+
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(139, 92, 246, 0.18), transparent 62%);
+}
+
+.spot:hover::before {
+  opacity: 1;
+}
+
+.ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, rgba(139, 92, 246, 0.25), rgba(6, 182, 212, 0.18));
+  border: 1px solid var(--line2);
+  color: var(--cyan-t);
+  flex: none;
+}
+
+/* Scroll reveal */
+html.anim .rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
+}
+
+html.anim .rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Grids utilitarios */
+.grid-2 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+.grid-3 {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.grid-4 {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
