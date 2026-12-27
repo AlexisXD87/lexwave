@@ -1,37 +1,36 @@
-﻿# LexWave — Reproductor Audiófilo Offline-First para Android y Linux PC (`v9.4.14`)
+﻿# LexWave — Reproductor Audiófilo Offline-First para Android y Linux PC (`v9.4.15`)
 
 **LexWave** *(anteriormente AuraMusic)* es un reproductor de música, radio FLAC, podcasts y audiolibros de arquitectura **Offline-First** escrito en **Kotlin + Jetpack Compose / Compose Multiplatform Desktop + C++17**, disponible de forma nativa para **Android** (`arm64-v8a` y `armeabi-v7a`, `AMOLED 120 Hz`, **Android 15 / SDK 35**, `minSdk 26`) y **PC Linux (`x86_64`, sin Electron ni WebView)**.
 
 Cuenta con motor **DSP de 64 bits zero-allocation** + núcleo nativo **C++17 (`libauraconv`)** con **Convolver FIR de 2 etapas (`pffft`)**, **Headphone Morphing (`±12 dB`)**, **Signalsmith Stretch (`±12 st`)**, **Aura Earprint L/R** con monitor orientativo **SPL**, ecualizador **Paramétrico Pro de hasta 32 bandas** con importador **AutoEQ / Squig.link**, catálogo offline de **125+ perfiles Harman**, cascada **USB-C Bit-Perfect de 3 niveles** (`CS43131`, `ES9281`, `CX31993`, `Apple USB-C`), **Súper DJ v2 Armónico (Rueda de Camelot) Ping-Pong de 0 ms**, **Forense FFT 4096 + Duplicados Acústicos 64-bit**, **Asistente LexWave BYO API Key opcional con permisos granulares**, **Radio global FLAC**, módulo aislado de **Podcasts y Audiolibros abiertos (LibriVox + Internet Archive + YouTube Modo Voz)** con AdBlock multicapa, **Android Auto (`MediaLibraryService`)**, **MPRIS2 D-Bus en Linux** y **Widgets AMOLED `4×1` / `4×2`**.
 
-* **Versión estable:** **[`v9.4.14` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 111`)
+* **Versión estable:** **[`v9.4.15` — Ver en GitHub Releases](https://github.com/AlexisXD87/lexwave/releases/latest)** (`versionCode = 112`)
 * **Landing web interactiva:** [`index.html`](./index.html)
 * **Changelogs por versión:** **[`releases/changelogs/`](./releases/changelogs/README.md)**
 * **Calidad verificada:** **Pruebas unitarias JVM**, base de datos **Room `v13`** (`v1 → v13`) + SQLite parametrizado en escritorio, y **0 anuncios / 0 rastreadores / sin cuenta obligatoria**.
 
 ---
 
-## Descargas (`v9.4.14` estable)
+## Descargas (`v9.4.15` estable)
 
 | Plataforma / Arquitectura | Dispositivos | Descarga | Tamaño |
 | :--- | :--- | :---: | :---: |
-| **Android `arm64-v8a`** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.4.14` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.14/LexWave-v9.4.14-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `24.31 MB` |
-| **Android `armeabi-v7a`** | Android 32-bit / gama de entrada | **[Descargar `v9.4.14` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.14/LexWave-v9.4.14-armeabi-v7a.apk)** | `22.72 MB` |
+| **Android `arm64-v8a`** *(Recomendado)* | Android 64-bit modernos | **[Descargar `v9.4.15` (`arm64-v8a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.15/LexWave-v9.4.15-arm64-v8a.apk)** · [`LexWave.apk`](./LexWave.apk) | `24.35 MB` |
+| **Android `armeabi-v7a`** | Android 32-bit / gama de entrada | **[Descargar `v9.4.15` (`armeabi-v7a`)](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.15/LexWave-v9.4.15-armeabi-v7a.apk)** | `22.77 MB` |
 | **Arch Linux (`x86_64`)** *(v9.4.13)* | Arch, CachyOS, Manjaro, EndeavourOS | **[Descargar `.pkg.tar.zst`](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/lexwave-9.4.13-1-x86_64.pkg.tar.zst)** | `111.29 MB` |
 | **Linux PC portátil (`x64`)** *(v9.4.13)* | Cualquier distro Linux 64-bit | **[Descargar `.tar.zst`](https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-linux-x64.tar.zst)** | `116.21 MB` |
 | **Windows PC (`x64`)** | Nativo C++17 + Compose Desktop | Próximamente en Releases | — |
 
 ---
 
-## Novedades de `v9.4.14`
+## Novedades de `v9.4.15`
 
-* **Arranque instantáneo cacheado y carátulas inmediatas (Android):** Inicio, Biblioteca, playlists, 8 ambientes y Daily Mixes se restauran desde caché local en `0 ms`, las portadas `.webp` se pre-cargan a memoria antes del primer cuadro, las miniaturas se piden en `144` / `360` px y los procesos de fondo esperan `4.5 s` para dar prioridad total a la interfaz.
-* **8 ambientes sin contaminación de género + Daily Mixes cerrados:** nuevos ambientes *Flow urbano* y *Regional y raíz*, puerta estricta de género (las favoritas ni el indie/post-punk se cuelan en ambientes ajenos) y Daily Mixes más precisos sin mixes *Otros*.
-* **Recomendaciones estilo YouTube Music + mejor UX:** semillas reales contra radio `RDAMVM` y pestaña oficial *Relacionadas* (incluso para canciones locales), acceso directo a **Tus playlists** debajo de *Selección rápida* y retiro del modo video en Android.
-* **Respaldos universales `lexwave.backup` y carpetas persistentes:** formato universal interoperable Android ↔ Escritorio (retrocompatible con `.aurabackup`), `hasFragileUserData="true"` y almacenamiento público persistente para que desinstalar jamás borre tus carpetas ni respaldos.
-* **Descargas resilientes y audio estable:** prioridad `ANDROID_VR`, auto-descarga a **6 escuchas** (con soporte de respaldo), reconciliación de cola al reabrir, micro-rampa anti-clic en DSP y recuperación automática de audio y streaming.
+* **Selección rápida y Radio Infinita continua:** pulsar una canción en *Selección rápida* o *Descubrimientos* arma una cola coherente sobre toda tu biblioteca y extiende proactivamente la Radio Infinita cuando quedan `<= 4` pistas (con paginación `RDAMVM`, pestaña *Relacionadas* y rotación automática de semillas) para no repetir tras 10 canciones.
+* **Ambientes de mínimo 100 canciones (fin al bug de 5 pistas):** los 8 ambientes se recalculan al recibir la biblioteca completa de Room y se enriquecen en segundo plano hasta al menos **100 pistas** coherentes sin cortar la reproducción.
+* **Clasificación rigurosa y cero Phonk en Flow urbano:** motor compartido con límites estrictos de palabra, bloqueo absoluto de Phonk / Drift Phonk (incluyendo cirílico `фонк`) en *Flow urbano*, corrección del falso positivo `"tumbado"` en títulos y reparación automática de etiquetas previas.
+* **Grafo de transiciones 1+2 saltos y filtro YouTube reforzado:** propagación de vecinos de segundo salto con PMI Bayesiano + Lift horario, bloqueo ampliado de ruido en YouTube Music y puerta de compatibilidad estricta respetando el ambiente activo.
 
-> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.4.14`).
+> Ver historial completo fragmentado por versión en **[`releases/changelogs/README.md`](./releases/changelogs/README.md)** (`v5.1` → `v9.4.15`).
 
 ---
 
@@ -73,10 +72,10 @@ lexwave/
 ├── .github/workflows/publish-release.yml  # Publicación automática de GitHub Releases por tag v*
 ├── releases/
 │   ├── README.md                          # Índice público de releases
-│   ├── v9.4.14.md                         # Notas y tabla de descarga de v9.4.14 (Android + Linux PC)
-│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.4.14, 22.72 MB)
+│   ├── v9.4.15.md                         # Notas y tabla de descarga de v9.4.15 (Android + Linux PC)
+│   ├── latest/LexWave-armeabi-v7a.apk     # Split ARMv7 vigente (v9.4.15, 22.77 MB)
 │   └── changelogs/                        # Historial público fragmentado por versión
-├── LexWave.apk                            # Split arm64-v8a estable vigente (v9.4.14, 24.31 MB)
+├── LexWave.apk                            # Split arm64-v8a estable vigente (v9.4.15, 24.35 MB)
 ├── index.html                             # Landing web interactiva (https://lexwave.vercel.app)
 ├── sitemap.xml                            # Mapa XML del sitio para indexacion SEO
 ├── robots.txt                             # Directivas de rastreo y referencia a sitemap.xml
