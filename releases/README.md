@@ -2,6 +2,6 @@
 
 Esta carpeta almacena las notas oficiales de cada lanzamiento y el historial público fragmentado por versión.
 
-* **Última Release Estable:** **[GitHub Releases — `v9.4.13`](https://github.com/AlexisXD87/lexwave/releases/latest)**
-* **Notas de lanzamiento estable `v9.4.13`:** [`v9.4.13.md`](./v9.4.13.md)
+* **Última Release Estable:** **[GitHub Releases — `v9.4.14`](https://github.com/AlexisXD87/lexwave/releases/latest)**
+* **Notas de lanzamiento estable `v9.4.14`:** [`v9.4.14.md`](./v9.4.14.md)
 * **Historial completo fragmentado por versión:** [`changelogs/README.md`](./changelogs/README.md)

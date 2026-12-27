@@ -1,9 +1,9 @@
-/* Datos centralizados de LexWave Web (v9.4.13) */
+/* Datos centralizados de LexWave Web (v9.4.14) */
 export const APP = {
   name: 'LexWave',
-  version: '9.4.13',
+  version: '9.4.14',
   releasesUrl: 'https://github.com/AlexisXD87/lexwave/releases/latest',
-  changelogUrl: 'https://github.com/AlexisXD87/lexwave/releases/tag/v9.4.13',
+  changelogUrl: 'https://github.com/AlexisXD87/lexwave/releases/tag/v9.4.14',
   repoUrl: 'https://github.com/AlexisXD87/lexwave',
   contactEmail: 'mercalexapp@gmail.com'
 };
@@ -74,7 +74,7 @@ export const MOBILE_HERO_SCREENS = [
     right: 'assets/screenshots/android/radio.jpg',
     alt: 'Reproductor principal de LexWave en Android',
     caption: 'Fondo dinámico de portada, calidad visible en vivo y controles fluidos para el día a día.',
-    specs: ['Sin anuncios', '24.34 MB', 'Audio directo']
+    specs: ['Sin anuncios', '24.31 MB', 'Audio directo']
   },
   {
     id: 'inicio',
@@ -113,8 +113,8 @@ export const MOBILE_HERO_SCREENS = [
     left: 'assets/screenshots/android/playlist.jpg',
     right: 'assets/screenshots/android/inicio.jpg',
     alt: 'Biblioteca y listas inteligentes de LexWave en Android',
-    caption: 'Playlists, importación rápida, listas inteligentes y respaldo portátil .aurabackup.',
-    specs: ['Listas inteligentes', '.aurabackup', 'Local + stream']
+    caption: 'Playlists, importación rápida, listas inteligentes y respaldo universal lexwave.backup.',
+    specs: ['Listas inteligentes', 'lexwave.backup', 'Local + stream']
   }
 ];
 
@@ -123,26 +123,26 @@ export const DOWNLOAD_TABS = [
   {
     id: 'android',
     label: 'Android',
-    short: 'APK · 24.34 MB',
+    short: 'APK · 24.31 MB',
     icon: 'phone',
     status: 'Disponible',
     statusTone: 'ok',
     title: 'LexWave para Android',
-    desc: 'Aplicación nativa rápida y ligera para Android 8.0 o superior. Sin anuncios, con ahorro real de batería y audio directo por USB-C.',
+    desc: 'Aplicación nativa rápida y ligera para Android 8.0 o superior. Sin anuncios, con arranque instantáneo, 8 ambientes, ahorro real de batería y audio directo por USB-C.',
     page: 'android.html',
     previewType: 'phone',
     previewSrc: 'assets/screenshots/android/reproductor.jpg',
     previewAlt: 'Vista previa de LexWave en Android',
-    quickUrl: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-arm64-v8a.apk',
+    quickUrl: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.14/LexWave-v9.4.14-arm64-v8a.apk',
     files: [
       {
         name: 'Android 64-bit (Recomendado)',
         badge: 'arm64-v8a',
         badgeTone: 'accent',
         sub: 'Para la mayoría de teléfonos Android modernos.',
-        size: '24.34 MB',
-        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-arm64-v8a.apk',
-        sha256: 'b0fcab64223b6fcf61d2e3cea2d8676e8db48a50bcd6e75e58b01b163df0b776',
+        size: '24.31 MB',
+        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.14/LexWave-v9.4.14-arm64-v8a.apk',
+        sha256: '10176604048d49795f6ee44c823d3326398c1e78c133c2db43452ea40914cc78',
         cmd: '',
         primary: true
       },
@@ -151,9 +151,9 @@ export const DOWNLOAD_TABS = [
         badge: 'armeabi-v7a',
         badgeTone: '',
         sub: 'Para teléfonos Android más antiguos o de gama básica.',
-        size: '22.76 MB',
-        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.13/LexWave-v9.4.13-armeabi-v7a.apk',
-        sha256: '4a2e0fdc04b54b2887ccd780efaedd8fed79782041a8ad4eeb2ee85c21bf1c82',
+        size: '22.72 MB',
+        url: 'https://github.com/AlexisXD87/lexwave/releases/download/v9.4.14/LexWave-v9.4.14-armeabi-v7a.apk',
+        sha256: '6dd6c4338139eb13956e6f283fd9fb918e9d0eada56b55e5fec7b6f7878a0cd0',
         cmd: '',
         primary: false
       }
@@ -473,8 +473,15 @@ export const SCREENSHOTS = {
 
 export const CHANGELOG = [
   {
-    v: '9.4.13',
+    v: '9.4.14',
     date: 'Actual',
+    title: 'Arranque instantáneo, 8 ambientes y respaldos universales',
+    desc: 'Inicio y carátulas cacheadas al instante en Android, nuevos ambientes Flow urbano y Regional y raíz sin mezcla de géneros incompatibles, acceso a Tus playlists en Inicio, recomendaciones estilo YouTube Music, respaldos universales lexwave.backup, carpetas persistentes al desinstalar y descargas más estables.',
+    chips: ['Android', 'Arranque 0 ms', 'lexwave.backup']
+  },
+  {
+    v: '9.4.13',
+    date: 'Anterior',
     title: 'Más estabilidad, ahorro de batería y mejoras en PC',
     desc: 'Elimina canciones duplicadas al importar respaldos, ahorra batería cuando la música está en pausa en Android, mejora el verificador de calidad, acelera el inicio en Linux a menos de 1 segundo y suma más de 650 emisoras en Radio Global 3D.',
     chips: ['Android', 'Linux PC', 'Sin duplicados']
